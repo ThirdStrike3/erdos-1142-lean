@@ -7,12 +7,15 @@ import sys
 root = Path(__file__).resolve().parent
 os.chdir(root)
 tools = root / ".tools"
-os.environ["PATH"] = os.pathsep.join([str(tools / "lean-4.30.0-windows/bin"),
-                                     str(tools / "cmd"), os.environ["PATH"]])
+local_toolchain = {"linux": "lean-4.30.0-linux", "win32": "lean-4.30.0-windows"}
+toolchain = local_toolchain.get(sys.platform)
+paths = [str(tools / toolchain / "bin")] if toolchain else []
+os.environ["PATH"] = os.pathsep.join([*paths, str(tools / "cmd"), os.environ["PATH"]])
 os.environ["MATHLIB_CACHE_DIR"] = str(tools / "cache")
 subprocess.run([sys.executable, "-m", "unittest", "-v"], check=True)
 subprocess.run(["lake", "build"], check=True)
 if "--replay" in sys.argv:
     subprocess.run(["lake", "env", "leanchecker", "-v", "Sieve", "Certificate",
-                    "Segment", "Certificate52", "Proof"],
+                    "Segment", "Certificate52", "Certificate53", "Certificate59",
+                    "Certificate61", "Extension64", "Certificate66", "Proof"],
                    check=True)

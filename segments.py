@@ -1,7 +1,6 @@
 """Segmented search on the multipliers of the last forced product."""
 from search import prime
 from generate import code
-from pathlib import Path
 
 M = 43730115
 START = (2**44 - 1)//M + 1
@@ -9,22 +8,25 @@ STOP = 2**52//M + 1
 WIDTH = 2**21
 K = 43
 
-def rows():
+def rows(m=M, k_max=K):
     for p in range(2, 501):
-        if not prime(p) or M % p == 0:
+        if not prime(p) or m % p == 0:
             continue
-        excluded = {pow(2, k, p) for k in range(1, K+1)}
-        z = sum(1 << i for i in range(p) if M*i % p not in excluded)
+        excluded = {pow(2, k, p) for k in range(1, k_max+1)}
+        z = sum(1 << i for i in range(p) if m*i % p not in excluded)
         d = ((WIDTH + p - 1)//p).bit_length()
         yield p, z, d
+
+def tiled(p, z, depth):
+    for j in range(depth):
+        z |= z << (p << j)
+    return z
 
 def sieve():
     blocks = [(a, min(WIDTH, STOP-a)) for a in range(START, STOP, WIDTH)]
     live = [(1 << length)-1 for _, length in blocks]
     for p,z,d in rows():
-        t = z
-        for j in range(d):
-            t |= t << (p << j)
+        t = tiled(p, z, d)
         new = [v & (t >> (a % p)) for v,(a,_) in zip(live, blocks)]
         if new != live:
             live = new

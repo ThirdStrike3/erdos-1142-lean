@@ -1,5 +1,6 @@
 import Mathlib.Data.Nat.Prime.Basic
-import Certificate52
+import Extension64
+import Certificate66
 
 namespace Erdos1142
 open Sieve
@@ -106,6 +107,50 @@ theorem classification52 {n : ℕ} (hi : n ≤ 2^52) :
     simp [a, b]
     omega
 
+theorem exclusion64 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^64) : ¬ A067526 n :=
+  fun h => exclude64 (clear_of_mem h) lo hi
+
+theorem strict_exclusion64 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^64) : ¬ Strict n :=
+  fun h => exclusion64 lo hi (weaken h)
+
+theorem classification64 {n : ℕ} (hi : n ≤ 2^64) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification52 (by omega)
+  · have a := exclusion64 (by omega : 105 < n) hi
+    have b := strict_exclusion64 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- The endpoint itself still uses the forced product through 61. -/
+theorem exclusion66 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^66+67) : ¬ A067526 n := by
+  intro membership
+  by_cases old : n ≤ 2^64
+  · exact exclusion64 lo old membership
+  have h := clear_of_mem membership
+  obtain ⟨i, rfl⟩ := dvd8341388245905 h (by omega)
+  exact cover66 i (by omega) (by omega) h
+
+theorem strict_exclusion66 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^66+67) : ¬ Strict n :=
+  fun h => exclusion66 lo hi (weaken h)
+
+theorem classification66 {n : ℕ} (hi : n ≤ 2^66+67) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification64 (by omega)
+  · have a := exclusion66 (by omega : 105 < n) hi
+    have b := strict_exclusion66 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+#print axioms exclusion66
+#print axioms strict_exclusion66
+#print axioms classification66
+#print axioms exclusion64
+#print axioms strict_exclusion64
+#print axioms classification64
 #print axioms exclusion52
 #print axioms strict_exclusion52
 #print axioms classification52

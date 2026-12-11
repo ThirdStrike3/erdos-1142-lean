@@ -89,3 +89,34 @@ Run `python segments.py` for counts after each filter. Run `python generate52.py
 ### Replay completed
 
 The full verify.py --replay process exited 0. Leanchecker replayed Proof, Certificate52, Segment, Certificate and Sieve. This resolves the earlier question about segmented shifts through 2^52. Further work could bridge the short interval to 2^52 + 53, then certify the new forced product including 53. No larger bound or unbounded conclusion is claimed.
+
+## 2026-12-11 — segmented extension through 2^64 inclusive
+
+The Cloud checkout matched main at f1524c034c4a454cf83e9b7d4591b5f69c6b454d.
+The existing 2^52 build passed with the saved Lean 4.30.0 toolchain before the extension.
+
+The bridge (2^52, 2^52+53] retains the forced divisor 43,730,115. The consecutive multiples with indices 102,986,228 and 102,986,229 are 4,503,599,593,856,220 and 4,503,599,637,586,335. They lie below and above the bridge, respectively. Lean proves the absence of a multiple directly from the two interval inequalities.
+
+The new certificates use `Sieve.force` to check every nonzero residue for each q = 53, 59, 61 using exponents 1 through q−1. Each restriction requires n > 2^(q−1)+q. `Extension64.lean` combines each new factor with its coprime predecessor and assigns the threshold itself to the preceding interval. After substituting n = m i, Lean derives first ≤ i < stop from the original inequalities. The joins in each certificate check adjacency, and the final joined theorem fixes both multiplier endpoints.
+
+| Lower exclusive | Upper inclusive | m | First inclusive | Stop exclusive | K | Full blocks | Final block length | Filters | Largest p |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2^52+53 | 2^58+59 | 2317696095 | 1943137 | 124360730 | 51 | 58 | 782777 | 32 | 173 |
+| 2^58+59 | 2^60+61 | 136744069605 | 2107809 | 8431236 | 57 | 3 | 31971 | 29 | 163 |
+| 2^60+61 | 2^64 | 8341388245905 | 138217 | 2211472 | 59 | 0 | 2073255 | 30 | 173 |
+
+`python3 generate64.py` derives the multiplier bounds by integer division and selects the shortest prefix of eligible filters that empties every block. Lean checks all packed witnesses, threshold and span inequalities, and every zero-block equality with `decide +kernel`. The independent test uses only the selected moduli from the generator. It computes forbidden multiplier classes by modular inversion, strikes arithmetic progressions in a byte array of at most 2^21 entries, and checks every block for survivors. It also checks that each final filter is needed by at least one block. A separate test checks the critical residues, bridge, rounding and adjacency against the proposed parameters. The first boundary-test run added the new prime twice at two transitions. The corrected test compares every lower endpoint both to the preceding upper endpoint and to 2^(q−1)+q.
+
+The 601-job Lake build passed. `Erdos1142.classification64`, `Erdos1142.exclusion64` and `Erdos1142.strict_exclusion64` give the same lists through 18,446,744,073,709,551,616 inclusive. Their axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`. The three new critical-prime restrictions and the bridge depend only on `propext` and `Quot.sound`. The existence of further terms above this bound remains open in this work.
+
+`python3 verify.py --replay` exited 0. All eight tests passed, including byte-for-byte regeneration of the new certificates, and Leanchecker replayed all nine local modules.
+
+## 2026-12-11 — extension to the critical threshold for 67
+
+The next checkpoint is 2^66+67 = 73,786,976,294,838,206,531 inclusive. The exploratory residue check for 67 found all 66 nonzero classes within exponents 1–66. The new proof only needs the already checked product through 61, since 67's critical restriction would apply strictly above this endpoint.
+
+For (2^64, 2^66+67], m = 8,341,388,245,905 gives the half-open multiplier interval [2,211,472, 8,845,887). With K = 63, the generator found 25 filters through p = 149. Lean checked three full blocks of width 2^21 and a final block of 342,959 positions, including the rounding from the original endpoints and the adjacency of the four blocks. The Python test independently strikes the forbidden progressions in each block using the moduli and checks exact source regeneration. Run `python3 generate66.py` to reproduce the certificate.
+
+The 602-job Lake build passed. The axiom audit of `Erdos1142.exclusion66`, `Erdos1142.strict_exclusion66` and `Erdos1142.classification66` reports only `propext`, `Classical.choice` and `Quot.sound`. The extension covers the threshold itself and leaves values above it outside the checked range.
+
+`python3 verify.py --replay` exited 0 with all nine tests passing and all ten local modules replayed.
