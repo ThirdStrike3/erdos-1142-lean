@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Prime.Basic
 import Extension64
 import Certificate66
+import Certificate77
 
 namespace Erdos1142
 open Sieve
@@ -145,6 +146,28 @@ theorem classification66 {n : ℕ} (hi : n ≤ 2^66+67) :
     simp [a, b]
     omega
 
+theorem exclusion77 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^77) : ¬ A067526 n := by
+  intro membership
+  by_cases old : n ≤ 2^66+67
+  · exact exclusion66 lo old membership
+  exact exclude77Band (clear_of_mem membership) (by omega) hi
+
+theorem strict_exclusion77 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^77) : ¬ Strict n :=
+  fun h => exclusion77 lo hi (weaken h)
+
+theorem classification77 {n : ℕ} (hi : n ≤ 2^77) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification66 (by omega)
+  · have a := exclusion77 (by omega : 105 < n) hi
+    have b := strict_exclusion77 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+#print axioms exclusion77
+#print axioms strict_exclusion77
+#print axioms classification77
 #print axioms exclusion66
 #print axioms strict_exclusion66
 #print axioms classification66

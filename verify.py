@@ -17,5 +17,6 @@ subprocess.run(["lake", "build"], check=True)
 if "--replay" in sys.argv:
     subprocess.run(["lake", "env", "leanchecker", "-v", "Sieve", "Certificate",
                     "Segment", "Certificate52", "Certificate53", "Certificate59",
-                    "Certificate61", "Extension64", "Certificate66", "Proof"],
+                    "Certificate61", "Extension64", "Certificate66", "Certificate77",
+                    "Proof"],
                    check=True)

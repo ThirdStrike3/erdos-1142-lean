@@ -120,3 +120,21 @@ For (2^64, 2^66+67], m = 8,341,388,245,905 gives the half-open multiplier interv
 The 602-job Lake build passed. The axiom audit of `Erdos1142.exclusion66`, `Erdos1142.strict_exclusion66` and `Erdos1142.classification66` reports only `propext`, `Classical.choice` and `Quot.sound`. The extension covers the threshold itself and leaves values above it outside the checked range.
 
 `python3 verify.py --replay` exited 0 with all nine tests passing and all ten local modules replayed.
+
+## 2026-12-11 — classification through 2^77 inclusive
+
+The saved Cloud image had a clean checkout at f1524c034c4a454cf83e9b7d4591b5f69c6b454d. Fetched the requested public commit and confirmed HEAD at 7d8e599234812cfb1a6c146ac5468377bae457cd. Before extending the proof, `python3 verify.py --replay` exited 0 with the saved Lean 4.30.0 toolchain, all nine tests, a 602-job build and replay of all ten local modules. The manifest and toolchain pins were retained.
+
+`Sieve.dvd67` checks a separate seven-bit table for every nonzero residue modulo 67. The six-bit encoding fails for exponents 64, 65 and 66, corresponding to residues 17, 34 and 1. Lean rejects the table with any one of those witnesses removed. The residue match at the threshold itself gives a difference of exactly 67, so the new divisibility theorem requires the strict inequality `2^66 + 67 < n`. The earlier proof still covers equality.
+
+| Lower exclusive | Upper inclusive | Forced divisor | Multiplier interval | Full blocks | Final block length | Filters | Last modulus |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 2^66 + 67 | 2^77 | 558,873,012,475,635 | [132,029, 270,393,675) | 128 | 1,826,190 | 45 | 263 |
+
+`python3 generate77.py` reproduces `Certificate77.lean`. Lean proves the multiplier interval is equivalent to the original inequalities after substitution. It checks the filter witnesses, strict proper-divisor thresholds, tile spans, block widths, adjacency, and all 129 empty-block equalities. The segment filters still use six-bit exponents through 63. The Python test independently strikes progressions by modular inversion using one live-position bytearray of at most 2^21 bytes per block. It also checks rounding at both ends, the final block, the force table by repeated modular doubling, and byte-for-byte regeneration.
+
+With modulus 263 omitted, the independent sieve finds exactly one surviving multiplier, 32,333,257. A kernel-checked computation agrees that the corresponding block has exactly its bit set with the first 44 filters. With all 45 filters every block is empty. The exploratory band parameters agreed with these checks.
+
+`Erdos1142.exclusion77`, `Erdos1142.strict_exclusion77` and `Erdos1142.classification77` audit to `propext`, `Classical.choice` and `Quot.sound`. The new force theorem uses only `propext` and `Quot.sound`. The classification lists at the top of this log are complete through 151,115,727,451,828,646,838,272 inclusive. Whether either definition has further terms above this finite bound remains outside the result.
+
+`python3 verify.py --replay` exited 0 with all 12 tests, a 603-job build and Leanchecker replay of all eleven local modules, including `Certificate77` and `Proof`.

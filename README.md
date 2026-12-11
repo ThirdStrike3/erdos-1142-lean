@@ -1,15 +1,15 @@
-# A Lean proof for OEIS A067526 through 2^66 + 67
+# A Lean proof for OEIS A067526 through 2^77
 
-**There are no further terms between 106 and 73,786,976,294,838,206,531 inclusive.** The Lean 4 theorem [`Erdos1142.classification66`](Proof.lean) gives both complete lists through this endpoint.
+**There are no further terms between 106 and 151,115,727,451,828,646,838,272 inclusive.** The Lean 4 theorem [`Erdos1142.classification77`](Proof.lean) gives both complete lists through this endpoint.
 
 For an integer $n>2$, consider every difference $n-2^k$ with $k$ a positive integer and $2^k<n$.
 
-| Condition on every difference | All qualifying integers through $2^{66}+67$ |
+| Condition on every difference | All qualifying integers through $2^{77}$ |
 | --- | --- |
 | [OEIS A067526](https://oeis.org/A067526) allows a prime or 1 | 3, 4, 5, 7, 9, 15, 21, 45, 75, 105 |
 | [Erdős problem 1142](https://www.erdosproblems.com/1142) requires a prime | 4, 7, 15, 21, 45, 75, 105 |
 
-The theorem `exact_relation` proves that the definitions differ only at 3, 5 and 9, without an upper bound. The existence of a further term above $2^{66}+67$ remains outside this proof.
+The theorem `exact_relation` proves that the definitions differ only at 3, 5 and 9, without an upper bound. The existence of a further term above $2^{77} = 151{,}115{,}727{,}451{,}828{,}646{,}838{,}272$ remains outside this proof.
 
 ## Verify the result
 
@@ -20,10 +20,10 @@ git clone https://github.com/ThirdStrike3/erdos-1142-lean.git
 cd erdos-1142-lean
 lake exe cache get Mathlib.Data.Nat.Prime.Basic
 lake build
-lake env leanchecker -v Sieve Certificate Segment Certificate52 Certificate53 Certificate59 Certificate61 Extension64 Certificate66 Proof
+lake env leanchecker -v Sieve Certificate Segment Certificate52 Certificate53 Certificate59 Certificate61 Extension64 Certificate66 Certificate77 Proof
 ```
 
-The cache step speeds up compilation. The build checks the proofs and prints the axiom dependencies of the main theorems. The final command replays all ten local modules with Lean's kernel against their imports. The reported dependencies for `exclusion66`, `strict_exclusion66` and `classification66` are `propext`, `Classical.choice` and `Quot.sound`.
+The cache step speeds up compilation. The build checks the proofs and prints the axiom dependencies of the main theorems. The final command replays all eleven local modules with Lean's kernel against their imports. The reported dependencies for `exclusion77`, `strict_exclusion77` and `classification77` are `propext`, `Classical.choice` and `Quot.sound`.
 
 For the additional search tests, use Python 3.10 or newer with the standard library. Run `python3 verify.py --replay` to test all certificates, build and replay. On Windows use `python` in place of `python3`. Python is optional for checking the committed Lean proofs.
 
@@ -44,7 +44,9 @@ For the additional search tests, use Python 3.10 or newer with the standard libr
 
 6. **Reach the next critical threshold.** From just above $2^{64}$ through $2^{66}+67$, the same product through 61 still applies. [Certificate66.lean](Certificate66.lean) checks 25 filters across four adjoining blocks using exponents through 63.
 
-The certificate computations use `decide +kernel`. Python searches for witnesses, and Lean checks that they suffice. Run `python3 generate.py`, `python3 generate52.py`, `python3 generate64.py` and `python3 generate66.py` to regenerate the certificates, or `python3 -m unittest -v` to compare them without overwriting anything.
+7. **Extend through $2^{77}$ inclusive.** Above $2^{66}+67$, [Certificate77.lean](Certificate77.lean) forces divisibility by 67 using a separate seven-bit witness table. Exponents 64, 65 and 66 cover residues 17, 34 and 1, respectively. The combined divisor is 558,873,012,475,635. Lean checks that the new band corresponds exactly to multiplier indices in [132,029, 270,393,675), then checks 45 filters through modulus 263 over 129 adjoining blocks of width at most $2^{21}$. The segment filters use exponents through 63.
+
+The certificate computations use `decide +kernel`. Python searches for witnesses, and Lean checks that they suffice. Run `python3 generate.py`, `python3 generate52.py`, `python3 generate64.py`, `python3 generate66.py` and `python3 generate77.py` to regenerate the certificates, or `python3 -m unittest -v` to compare them without overwriting anything.
 
 ## Background and provenance
 

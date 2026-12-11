@@ -3,7 +3,7 @@ defaultTargets = ["Proof"]
 
 [[lean_lib]]
 name = "Proof"
-roots = ["Sieve", "Certificate", "Segment", "Certificate52", "Certificate53", "Certificate59", "Certificate61", "Extension64", "Certificate66", "Proof"]
+roots = ["Sieve", "Certificate", "Segment", "Certificate52", "Certificate53", "Certificate59", "Certificate61", "Extension64", "Certificate66", "Certificate77", "Proof"]
 
 [[require]]
 name = "mathlib"
