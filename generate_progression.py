@@ -8,7 +8,8 @@ MODULI = tuple(p for p in range(2, 470)
                if all(p % d for d in range(2, isqrt(p) + 1)))
 BASE = 558873012475635
 CRITICAL = (83, 101, 107)
-BANDS = range(77, 109)
+BANDS = range(77, 114)
+EXTRA_SPLITS = {109: 7, 110: 17, 111: 17, 112: 41, 113: 149}
 
 
 def row(multiplier, exponent, p):
@@ -96,10 +97,20 @@ def tile_limit(bit):
     return 1 << 19
 
 
+def band_plan(bit, multiplier, exponent, width):
+    if bit not in EXTRA_SPLITS:
+        return band_data(multiplier, exponent, width, tile_limit(bit))
+    rows, splits, stride = band_data(multiplier, exponent, width, 1 << (bit-83))
+    extra = next(row for row in rows[len(splits):] if row[0] == EXTRA_SPLITS[bit])
+    p, residues, _ = extra
+    terminal = [row for row in rows[len(splits):] if row[0] != p]
+    return (rows[:len(splits)] + [extra] + terminal,
+            splits + [(p, residues, pow(stride, -1, p))], stride*p)
+
+
 def band_source(bit):
     lower, upper, multiplier, exponent, first, stop = band_parameters(bit)
-    rows, splits, stride = band_data(
-        multiplier, exponent, stop-first, tile_limit(bit))
+    rows, splits, stride = band_plan(bit, multiplier, exponent, stop-first)
     width = (stop-first+stride-1)//stride
     lines = ["import CriticalPrimes", * (["import ProgressionFast"] if bit >= 94 else []), "", "namespace Sieve",
              "set_option maxRecDepth 8192", "set_option maxHeartbeats 0", "",

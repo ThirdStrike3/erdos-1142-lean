@@ -34,6 +34,11 @@ import CertificateFrom105
 import CertificateFrom106
 import CertificateFrom107
 import CertificateFrom108
+import CertificateFrom109
+import CertificateFrom110
+import CertificateFrom111
+import CertificateFrom112
+import CertificateFrom113
 
 namespace Erdos1142
 open Sieve
@@ -413,6 +418,38 @@ theorem classification109 {n : ℕ} (hi : n ≤ 2^109) :
     simp [a, b]
     omega
 
+/-- Adjoining progression certificates extend the classification to 2^114. -/
+theorem exclusion114 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^114) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^109
+  · exact exclusion109 lo previous membership
+  have clear := clear_of_mem membership
+  by_cases upper109 : n ≤ 2^110
+  · exact excludeFrom109 clear (by omega) (by omega)
+  by_cases upper110 : n ≤ 2^111
+  · exact excludeFrom110 clear (by omega) (by omega)
+  by_cases upper111 : n ≤ 2^112
+  · exact excludeFrom111 clear (by omega) (by omega)
+  by_cases upper112 : n ≤ 2^113
+  · exact excludeFrom112 clear (by omega) (by omega)
+  exact excludeFrom113 clear (by omega) (by omega)
+
+theorem strict_exclusion114 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^114) : ¬ Strict n :=
+  fun h => exclusion114 lo hi (weaken h)
+
+theorem classification114 {n : ℕ} (hi : n ≤ 2^114) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification109 (by omega)
+  · have a := exclusion114 (by omega : 105 < n) hi
+    have b := strict_exclusion114 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+#print axioms exclusion114
+#print axioms strict_exclusion114
+#print axioms classification114
 #print axioms exclusion109
 #print axioms strict_exclusion109
 #print axioms classification109

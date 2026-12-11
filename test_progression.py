@@ -3,7 +3,7 @@ import unittest
 from math import gcd, prod
 from pathlib import Path
 
-from generate_progression import (BASE, BANDS, CRITICAL, band_data, band_parameters, tile_limit,
+from generate_progression import (BASE, BANDS, CRITICAL, band_plan, band_parameters,
                                   band_source, critical_source)
 
 
@@ -78,8 +78,7 @@ class ProgressionTests(unittest.TestCase):
         for bit in BANDS:
             with self.subTest(bit=bit):
                 _, _, m, exponent, first, stop = band_parameters(bit)
-                rows, splits, _ = band_data(
-                    m, exponent, stop-first, tile_limit(bit))
+                rows, splits, _ = band_plan(bit, m, exponent, stop-first)
                 split_moduli = tuple(p for p, _, _ in splits)
                 terminal_moduli = tuple(p for p, _, _ in rows[len(splits):])
                 check = survivors_bits if bit >= 89 else survivors

@@ -217,3 +217,18 @@ The modulus-149 plan passed a standalone Lean check for (2^113, 2^114] in 176.64
 | 2^106 + 107 | 2^109 | 501,298,473,603,407,557,935 | [161838989518, 1294711916140) |
 
 The gap for the full project replay is (2^109, 2^128]. The standalone Lean certificates cover five adjoining intervals through 2^114. The interval (2^114, 2^128] remains outside those certificates and has 678,760,490,307,607,848 candidate multipliers before the extra CRT filters. The next experiment is to choose split moduli by measured branch and mask costs, then compare the audited sparse terminal checker on matched CRT leaves. The uppermost slice alone requires roughly 19.5 core-hours at the measured sample rate for the wide short-circuit checker, before replay. That estimate is the practical obstacle to scaling the present checker to 2^128.
+
+## Standalone check through the next band after 2^114
+
+The dyadic interval (2^114, 2^115] passed a standalone Lean check for
+`Sieve.excludeFrom114`. It uses the product through 107 and CRT split moduli
+2, 131, 139 and 149. The plan has 14,875 leaves and at most 7,635,207 positions
+per leaf. The run used 30 minutes 10 seconds of user CPU time, and
+`#print axioms` returned only propext, Classical.choice and Quot.sound.
+This certificate and its log are preserved under the `next-115` checkpoint.
+The complete project replay for this band is still pending.
+
+## Replayed through 2^114 inclusive
+
+The Lean theorem `Erdos1142.classification114` establishes both finite classifications through 2^114 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 53 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
+The five adjoining certificates retain their tested CRT plans. The remaining project replay gap is (2^114, 2^128].

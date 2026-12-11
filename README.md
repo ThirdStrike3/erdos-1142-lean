@@ -1,6 +1,6 @@
-# A Lean proof for OEIS A067526 through 2^109
+# A Lean proof for OEIS A067526 through 2^114
 
-`Erdos1142.classification109` gives both lists through **2^109 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module.
+`Erdos1142.classification114` gives both lists through **2^114 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module.
 
 The extension uses the repository's Lean 4.30.0 and Mathlib pins. `verify.py` defaults to one Lean worker to fit the Cloud memory limit. Fetching the optional binary cache for `Mathlib.Data.Nat.Prime.Basic` and `Mathlib.Data.Nat.ModEq` can shorten a clean build. If the cache is unavailable, Lake can build the pinned dependencies from source.
 
@@ -62,4 +62,6 @@ OpenAI Codex generated the Lean formalisation, search programs, tests and docume
 
 ## Release verification evidence
 
-The complete output from `python3 verify.py --replay` is included in [the verification log](verification/erdos-109-replay.log). The run passed 17 tests, built the project, and completed kernel replay of all 48 local modules.
+The Lean theorem `Erdos1142.classification114` establishes both finite classifications through 2^114 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 53 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
+
+[Complete replay log](verification/erdos-114-replay.log)
