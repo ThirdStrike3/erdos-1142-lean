@@ -2,6 +2,38 @@ import Mathlib.Data.Nat.Prime.Basic
 import Extension64
 import Certificate66
 import Certificate77
+import CertificateFrom77
+import CertificateFrom78
+import CertificateFrom79
+import CertificateFrom80
+import CertificateFrom81
+import CertificateFrom82
+import CertificateFrom83
+import CertificateFrom84
+import CertificateFrom85
+import CertificateFrom86
+import CertificateFrom87
+import CertificateFrom88
+import CertificateFrom89
+import CertificateFrom90
+import CertificateFrom91
+import CertificateFrom92
+import CertificateFrom93
+import CertificateFrom94
+import CertificateFrom95
+import CertificateFrom96
+import CertificateFrom97
+import CertificateFrom98
+import CertificateFrom99
+import CertificateFrom100
+import CertificateFrom101
+import CertificateFrom102
+import CertificateFrom103
+import CertificateFrom104
+import CertificateFrom105
+import CertificateFrom106
+import CertificateFrom107
+import CertificateFrom108
 
 namespace Erdos1142
 open Sieve
@@ -165,6 +197,246 @@ theorem classification77 {n : ℕ} (hi : n ≤ 2^77) :
     simp [a, b]
     omega
 
+/-- Contiguous exclusion assembled from the published bound and the adjoining bands. -/
+theorem exclusion87 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^87) : ¬ A067526 n := by
+  intro membership
+  by_cases old : n ≤ 2^77
+  · exact exclusion77 lo old membership
+  have clear := clear_of_mem membership
+  by_cases upper77 : n ≤ 2^78
+  · exact excludeFrom77 clear (by omega) (by omega)
+  by_cases upper78 : n ≤ 2^79
+  · exact excludeFrom78 clear (by omega) (by omega)
+  by_cases upper79 : n ≤ 2^80
+  · exact excludeFrom79 clear (by omega) (by omega)
+  by_cases upper80 : n ≤ 2^81
+  · exact excludeFrom80 clear (by omega) (by omega)
+  by_cases upper81 : n ≤ 2^82 + 83
+  · exact excludeFrom81 clear (by omega) (by omega)
+  by_cases upper82 : n ≤ 2^83
+  · exact excludeFrom82 clear (by omega) (by omega)
+  by_cases upper83 : n ≤ 2^84
+  · exact excludeFrom83 clear (by omega) (by omega)
+  by_cases upper84 : n ≤ 2^85
+  · exact excludeFrom84 clear (by omega) (by omega)
+  by_cases upper85 : n ≤ 2^86
+  · exact excludeFrom85 clear (by omega) (by omega)
+  exact excludeFrom86 clear (by omega) (by omega)
+
+theorem strict_exclusion87 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^87) : ¬ Strict n :=
+  fun h => exclusion87 lo hi (weaken h)
+
+theorem classification87 {n : ℕ} (hi : n ≤ 2^87) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification77 (by omega)
+  · have a := exclusion87 (by omega : 105 < n) hi
+    have b := strict_exclusion87 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Contiguous exclusion assembled from the published bound and the adjoining bands. -/
+theorem exclusion94 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^94) : ¬ A067526 n := by
+  intro membership
+  by_cases old : n ≤ 2^87
+  · exact exclusion87 lo old membership
+  have clear := clear_of_mem membership
+  by_cases upper87 : n ≤ 2^88
+  · exact excludeFrom87 clear (by omega) (by omega)
+  by_cases upper88 : n ≤ 2^89
+  · exact excludeFrom88 clear (by omega) (by omega)
+  by_cases upper89 : n ≤ 2^90
+  · exact excludeFrom89 clear (by omega) (by omega)
+  by_cases upper90 : n ≤ 2^91
+  · exact excludeFrom90 clear (by omega) (by omega)
+  by_cases upper91 : n ≤ 2^92
+  · exact excludeFrom91 clear (by omega) (by omega)
+  by_cases upper92 : n ≤ 2^93
+  · exact excludeFrom92 clear (by omega) (by omega)
+  exact excludeFrom93 clear (by omega) (by omega)
+
+theorem strict_exclusion94 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^94) : ¬ Strict n :=
+  fun h => exclusion94 lo hi (weaken h)
+
+theorem classification94 {n : ℕ} (hi : n ≤ 2^94) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification77 (by omega)
+  · have a := exclusion94 (by omega : 105 < n) hi
+    have b := strict_exclusion94 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^96. -/
+theorem exclusion96 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^96) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^94
+  · exact exclusion94 lo previous membership
+  have clear := clear_of_mem membership
+  by_cases upper94 : n ≤ 2^95
+  · exact excludeFrom94 clear (by omega) (by omega)
+  exact excludeFrom95 clear (by omega) (by omega)
+
+theorem strict_exclusion96 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^96) : ¬ Strict n :=
+  fun h => exclusion96 lo hi (weaken h)
+
+theorem classification96 {n : ℕ} (hi : n ≤ 2^96) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification94 (by omega)
+  · have a := exclusion96 (by omega : 105 < n) hi
+    have b := strict_exclusion96 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^100 + 101. -/
+theorem exclusion100 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^100 + 101) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^96
+  · exact exclusion96 lo previous membership
+  have clear := clear_of_mem membership
+  by_cases upper96 : n ≤ 2^97
+  · exact excludeFrom96 clear (by omega) (by omega)
+  by_cases upper97 : n ≤ 2^98
+  · exact excludeFrom97 clear (by omega) (by omega)
+  by_cases upper98 : n ≤ 2^99
+  · exact excludeFrom98 clear (by omega) (by omega)
+  exact excludeFrom99 clear (by omega) (by omega)
+
+theorem strict_exclusion100 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^100 + 101) : ¬ Strict n :=
+  fun h => exclusion100 lo hi (weaken h)
+
+theorem classification100 {n : ℕ} (hi : n ≤ 2^100 + 101) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification96 (by omega)
+  · have a := exclusion100 (by omega : 105 < n) hi
+    have b := strict_exclusion100 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^106 + 107. -/
+theorem exclusion106 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^106 + 107) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^100 + 101
+  · exact exclusion100 lo previous membership
+  have clear := clear_of_mem membership
+  by_cases upper100 : n ≤ 2^101
+  · exact excludeFrom100 clear (by omega) (by omega)
+  by_cases upper101 : n ≤ 2^102
+  · exact excludeFrom101 clear (by omega) (by omega)
+  by_cases upper102 : n ≤ 2^103
+  · exact excludeFrom102 clear (by omega) (by omega)
+  by_cases upper103 : n ≤ 2^104
+  · exact excludeFrom103 clear (by omega) (by omega)
+  by_cases upper104 : n ≤ 2^105
+  · exact excludeFrom104 clear (by omega) (by omega)
+  exact excludeFrom105 clear (by omega) (by omega)
+
+theorem strict_exclusion106 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^106 + 107) : ¬ Strict n :=
+  fun h => exclusion106 lo hi (weaken h)
+
+theorem classification106 {n : ℕ} (hi : n ≤ 2^106 + 107) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification100 (by omega)
+  · have a := exclusion106 (by omega : 105 < n) hi
+    have b := strict_exclusion106 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^107. -/
+theorem exclusion107 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^107) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^106 + 107
+  · exact exclusion106 lo previous membership
+  have clear := clear_of_mem membership
+  exact excludeFrom106 clear (by omega) (by omega)
+
+theorem strict_exclusion107 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^107) : ¬ Strict n :=
+  fun h => exclusion107 lo hi (weaken h)
+
+theorem classification107 {n : ℕ} (hi : n ≤ 2^107) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification106 (by omega)
+  · have a := exclusion107 (by omega : 105 < n) hi
+    have b := strict_exclusion107 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^108. -/
+theorem exclusion108 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^108) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^107
+  · exact exclusion107 lo previous membership
+  have clear := clear_of_mem membership
+  exact excludeFrom107 clear (by omega) (by omega)
+
+theorem strict_exclusion108 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^108) : ¬ Strict n :=
+  fun h => exclusion108 lo hi (weaken h)
+
+theorem classification108 {n : ℕ} (hi : n ≤ 2^108) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification107 (by omega)
+  · have a := exclusion108 (by omega : 105 < n) hi
+    have b := strict_exclusion108 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^109. -/
+theorem exclusion109 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^109) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^108
+  · exact exclusion108 lo previous membership
+  have clear := clear_of_mem membership
+  exact excludeFrom108 clear (by omega) (by omega)
+
+theorem strict_exclusion109 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^109) : ¬ Strict n :=
+  fun h => exclusion109 lo hi (weaken h)
+
+theorem classification109 {n : ℕ} (hi : n ≤ 2^109) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification108 (by omega)
+  · have a := exclusion109 (by omega : 105 < n) hi
+    have b := strict_exclusion109 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+#print axioms exclusion109
+#print axioms strict_exclusion109
+#print axioms classification109
+#print axioms exclusion108
+#print axioms strict_exclusion108
+#print axioms classification108
+#print axioms exclusion107
+#print axioms strict_exclusion107
+#print axioms classification107
+#print axioms exclusion106
+#print axioms strict_exclusion106
+#print axioms classification106
+#print axioms exclusion100
+#print axioms strict_exclusion100
+#print axioms classification100
+#print axioms exclusion96
+#print axioms strict_exclusion96
+#print axioms classification96
+#print axioms exclusion94
+#print axioms strict_exclusion94
+#print axioms classification94
+#print axioms exclusion87
+#print axioms strict_exclusion87
+#print axioms classification87
 #print axioms exclusion77
 #print axioms strict_exclusion77
 #print axioms classification77

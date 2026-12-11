@@ -1,4 +1,10 @@
-# A Lean proof for OEIS A067526 through 2^77
+# A Lean proof for OEIS A067526 through 2^109
+
+`Erdos1142.classification109` gives both lists through **2^109 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module.
+
+The extension uses the repository's Lean 4.30.0 and Mathlib pins. `verify.py` defaults to one Lean worker to fit the Cloud memory limit. Fetching the optional binary cache for `Mathlib.Data.Nat.Prime.Basic` and `Mathlib.Data.Nat.ModEq` can shorten a clean build. If the cache is unavailable, Lake can build the pinned dependencies from source.
+
+## Published 2^77 baseline
 
 **There are no further terms between 106 and 151,115,727,451,828,646,838,272 inclusive.** The Lean 4 theorem [`Erdos1142.classification77`](Proof.lean) gives both complete lists through this endpoint.
 
@@ -53,3 +59,7 @@ The certificate computations use `decide +kernel`. Python searches for witnesses
 The critical-prime method follows [Uchiyama and Yorinaga, *Notes on a conjecture of P. Erdős*, pp. 129–140](https://www.math.okayama-u.ac.jp/mjou/mjou1-46/mjou_pdf/mjou_19/mjou_19_129.pdf). Earlier computations report larger bounds. This project makes no claim to a numerical record or a solution of the unbounded problem.
 
 OpenAI Codex generated the Lean formalisation, search programs, tests and documentation under human direction. See the [research log](RESEARCH_LOG.md) for sources, failed attempts, checks and limitations.
+
+## Release verification evidence
+
+The complete output from `python3 verify.py --replay` is included in [the verification log](verification/erdos-109-replay.log). The run passed 17 tests, built the project, and completed kernel replay of all 48 local modules.
