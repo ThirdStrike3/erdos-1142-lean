@@ -1,0 +1,56 @@
+import Certificate
+namespace Sieve
+
+/-- One periodic filter, with a packed witness table and a tiling depth. -/
+structure Row where
+  p : Nat
+  z : Nat
+  code : Nat
+  depth : Nat
+
+def valid (m k first width : Nat) (r : Row) : Bool :=
+  decide (1 < r.p ∧ 2^k + r.p < m * first ∧ width + r.p ≤ r.p * 2^r.depth) &&
+    check m r.p k r.z r.code
+
+/-- Bit j refers to multiplier a+j. Only the phase of a is needed. -/
+def block (a len : Nat) : List Row → Nat
+  | [] => 2^len - 1
+  | r :: rs => (tile r.p r.z r.depth >>> (a % r.p)) &&& block a len rs
+
+theorem survives {m k first width a len j : Nat} {rs : List Row}
+    (ok : rs.all (valid m k first width)) (ha : first ≤ a)
+    (hl : len ≤ width) (hj : j < len) (h : Clear (m * (a+j))) :
+    (block a len rs).testBit j := by
+  induction rs with
+  | nil => simp [block, hj]
+  | cons r rs ih =>
+    rw [List.all_cons, Bool.and_eq_true] at ok
+    obtain ⟨hv, tail⟩ := ok
+    simp only [valid, Bool.and_eq_true, decide_eq_true_eq] at hv
+    obtain ⟨⟨hp, ht, span⟩, hc⟩ := hv
+    rw [block, Nat.testBit_and, Bool.and_eq_true, Nat.testBit_shiftRight]
+    refine ⟨bit_tile ?_ ?_, ih tail⟩
+    · have := Nat.mod_lt a (show 0 < r.p by omega)
+      omega
+    · rw [Nat.mod_add_mod]
+      exact passes h hp (Nat.lt_of_lt_of_le ht (Nat.mul_le_mul_left m (by omega))) hc
+
+def Covered (m a b : Nat) : Prop :=
+  ∀ i, a ≤ i → i < b → Clear (m*i) → False
+
+theorem segment {m k first width : Nat} {rs : List Row}
+    (ok : rs.all (valid m k first width)) (a b : Nat)
+    (ha : first ≤ a) (hl : b-a ≤ width) (zero : block a (b-a) rs = 0) :
+    Covered m a b := by
+  intro i lo hi h
+  have h' : Clear (m * (a + (i-a))) := by rwa [Nat.add_sub_of_le lo]
+  exact dead (survives ok ha hl (show i-a < b-a by omega) h') zero
+
+theorem join {m a b c : Nat} (left : Covered m a b) (right : Covered m b c) :
+    Covered m a c := by
+  intro i lo hi h
+  by_cases e : i < b
+  · exact left i lo e h
+  · exact right i (by omega) hi h
+
+end Sieve
