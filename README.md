@@ -1,39 +1,39 @@
-# OEIS A067526 and Erdős problem 1142 through $2^{116}$
+# Prime differences from powers in bases 2, 3, 4 and 5
 
-**Neither list has a further term from 106 through 83,076,749,736,557,242,056,487,941,267,521,536 inclusive.** The Lean theorem [`Erdos1142.classification116`](Proof.lean) proves both lists. Whether a larger term exists remains open in this formalisation.
+[Findings to check against OEIS](RESULTS.md) · [Research log](RESEARCH_LOG.md) · [GitHub releases](https://github.com/ThirdStrike3/erdos-1142-lean/releases) · [Zenodo versions](https://doi.org/10.5281/zenodo.25106975)
 
-For each integer $n>2$, consider every difference $n-2^k$ with $k$ a positive integer and $2^k<n$.
+For n > b consider each difference n − b^k with k positive and b^k < n. **Strict** requires a prime. **Relaxed** also permits 1. Each endpoint is inclusive. None of these finite searches settles finiteness.
 
-| Condition on every difference | Complete list through $2^{116}$ |
-| --- | --- |
-| [OEIS A067526](https://oeis.org/A067526) allows a prime or 1 | 3, 4, 5, 7, 9, 15, 21, 45, 75, 105 |
-| [Erdős problem 1142](https://www.erdosproblems.com/1142) requires a prime | 4, 7, 15, 21, 45, 75, 105 |
+| OEIS | Definition | Lean through | Search through | Terms | Last found | Proof |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [A039669](https://oeis.org/A039669) | Base 2 strict | 2^116 | 2^129 | 7 | 105 | [classification116](Proof.lean) |
+| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^116 | 2^129 | 10 | 105 | [classification116](Proof.lean) |
+| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^43 | 3^50 | 20 | 1,330 | [A067527](Ternary.lean) |
+| [A100348](https://oeis.org/A100348) | Base 4 strict | 4^18 | 4^18 | 100 | 5,833,497 | [A100348](Base4.lean) |
+| [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^18 | 4^18 | 102 | 5,833,497 | [A067528](Base4.lean) |
+| [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 | 5^20 | 66 | 7,726,572 | [A067529](Base5.lean) |
 
-The theorem `exact_relation` proves that the two definitions differ only at 3, 5 and 9, without an upper bound.
+Two counting sequences have **unbounded** equality tests for n ≥ 4. Write L = floor(log2(n−2)).
 
-## Additional bases and counting sequences
+| OEIS | Exponents counted | When is the count L? | Proof |
+| --- | --- | --- | --- |
+| [A397307](https://oeis.org/A397307) | Positive | Exactly at A067526 members in this range | [full_count](RepresentationCounts.lean) |
+| [A109925](https://oeis.org/A109925) | Nonnegative | Same inputs with 4 replaced by 6 | [full_count_zero](RepresentationCounts.lean) |
 
-[PowerRelations.lean](PowerRelations.lean) proves **without any upper bound** that [A067528](https://oeis.org/A067528) consists of [A100348](https://oeis.org/A100348) together with 5 and 17. For base 3, permitting a difference of 1 adds exactly 4 and 10 to [A067527](https://oeis.org/A067527). For base 5 it adds just 6 to [A067529](https://oeis.org/A067529). These identities leave finiteness open.
+Both counts are strictly below L for 105 < n ≤ 2^116 in Lean. Together with the base 2 search the identities extend this conclusion numerically through 2^129. The [results register](RESULTS.md) explains the exceptional cases and lists the evidence for each sequence.
 
-**Base 3 is certified through $3^{43}$ inclusive.** [PowerCover.A067527](Ternary.lean) proves the 20 strict terms are exactly
+## Lists and unrestricted relations
 
-```text
-5, 6, 8, 14, 16, 20, 22, 26, 32, 40, 46, 50, 56, 70, 110, 140, 260, 470, 1190, 1330
-```
+| Base | Strict terms or complete table through the Lean endpoint | Extra terms when 1 is allowed, at any height |
+| --- | --- | --- |
+| 2 | 4, 7, 15, 21, 45, 75, 105 | [3, 5, 9](Proof.lean) |
+| 3 | 5, 6, 8, 14, 16, 20, 22, 26, 32, 40, 46, 50, 56, 70, 110, 140, 260, 470, 1190, 1330 | [4, 10](PowerRelations.lean) |
+| 4 | [100 terms](Base4Terms.lean) | [5, 17](PowerRelations.lean) |
+| 5 | [66 terms](Base5Terms.lean) | [6](PowerRelations.lean) |
 
-The Lean proof checks small terms through 1,330, then excludes the remaining integers in 37 consecutive bands. [PowerCover.lean](PowerCover.lean) proves the CRT filter and checks explicit proper divisors for sparse surviving bits. [TernarySmall.lean](TernarySmall.lean) proves why trial divisors through 36 suffice in the initial interval.
+## Reproduce the searches and certificates
 
-Two independent Python calculations reached the endpoints below. The extension from $3^{43}$ to $3^{45}$ and the base-4 and base-5 searches are computational results without Lean certificates. Each search starts at $b+1$ and includes its upper endpoint. Both conventions gave the same last term in each row.
-
-| Base | Inclusive endpoint | Strict count | Count allowing 1 | Last term found |
-| --- | ---: | ---: | ---: | ---: |
-| 3 | $3^{45}=2954312706550833698643$ | 20 | 22 | 1,330 |
-| 4 | $4^{18}=68719476736$ | 100 | 102 | 5,833,497 |
-| 5 | $5^{20}=95367431640625$ | 66 | 67 | 7,726,572 |
-
-[RepresentationCounts.lean](RepresentationCounts.lean) proves that for $n\ge 4$, [A397307](https://oeis.org/A397307) attains $\lfloor\log_2(n-2)\rfloor$ exactly at members of A067526. For $105<n\le 2^{116}$ both A397307 and [A109925](https://oeis.org/A109925) are strictly below that quantity. The second count includes exponent zero.
-
-### Reproduce the additional searches
+Follow the [base 2 extension instructions](verification/base2/) for the computation above 2^116. The [base 3 extension](verification/base3/) follows the Python checks through 3^45 and covers the rest through 3^50. Run `python3 generate_listed.py --check` to regenerate the base 4 and 5 Lean sources in memory and check every byte. The [packed checker](ListedCover.lean) verifies both inclusions for each table.
 
 Run the following separately from the Lean verification. Compare the first three outputs line by line with the [saved bands](verification/powers). Each hit is a pair containing the integer and a status, with 2 for strict membership and 1 for relaxed membership only. The last command independently enumerates the full ranges and checks the saved hit lists and endpoints.
 
@@ -44,7 +44,7 @@ python3 power_search.py 5 20
 python3 verification/check_powers.py
 ```
 
-To compare all nine generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check only the latest numerical extension and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
+To compare all nine generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check the earlier base 3 numerical extension through 3^45 and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
 
 ## Verify the proof on main
 
@@ -57,9 +57,9 @@ lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq
 python3 verify.py --replay
 ```
 
-On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 104 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
+On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 117 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
 
-## How the proof works
+## How the base 2 proof works
 
 1. **Find a proper divisor.** If $p>1$, $n>2^k+p$ and $n$ agrees with $2^k$ modulo $p$, then $n-2^k$ is composite. Equality at the threshold would be unsafe. For example, $7-4=3$ is prime.
 2. **Force divisibility.** When the first $q-1$ positive powers of 2 cover every nonzero residue modulo a prime $q$, any qualifying $n>2^{q-1}+q$ must be divisible by $q$. [Sieve.lean](Sieve.lean) checks these witnesses. [Certificate.lean](Certificate.lean) combines the forced factors below $2^{44}$.
@@ -69,7 +69,7 @@ On Windows use `python` for `python3`. The cache command is optional. [verify.py
 
 ### Why the certificates are smaller
 
-For a filter prime $p$, Lean checks an inverse of the multiplier modulo $p$. It reconstructs forbidden residues from $m^{-1}2^k \bmod p$ and checks that these bits together with the supplied mask cover every residue. The strict threshold is checked separately. This lets the generator omit packed exponents for these filters. The 90 Lean files total 1,596,682 bytes with LF line endings, down 38.3% from the [audited release](https://doi.org/10.5281/zenodo.25125477). This measures source size only.
+For a filter prime $p$, Lean checks an inverse of the multiplier modulo $p$. It reconstructs forbidden residues from $m^{-1}2^k \bmod p$ and checks that these bits together with the supplied mask cover every residue. The strict threshold is checked separately. This lets the generator omit packed exponents for these filters. The 90 Lean files in the compact base 2 snapshot total 1,596,682 bytes with LF line endings, down 38.3% from the [audited release](https://doi.org/10.5281/zenodo.25125477). This measures source size only.
 
 ### Reproduce the certificates
 
@@ -84,6 +84,8 @@ Run `python3 -m unittest -v` for the search and regeneration checks without over
 Python proposes witnesses. Lean checks them using `decide +kernel`. The [research log](RESEARCH_LOG.md) records the experiments and the limitations of the timing comparisons.
 
 ## Releases and citation
+
+For the latest project snapshot see the [Zenodo series](https://doi.org/10.5281/zenodo.25106975). The [base 3 milestone](https://doi.org/10.5281/zenodo.25135451) contains the earlier proof through 3^43.
 
 **[Download or cite the earlier base-2 snapshot on Zenodo](https://doi.org/10.5281/zenodo.25127567)** for [commit `66be43c`](https://github.com/ThirdStrike3/erdos-1142-lean/commit/66be43ca9e68e237b5f3660cae010735b774aefd). To reproduce this snapshot after cloning, run `git switch --detach 66be43c`. All 17 tests passed on Windows. The archive includes checksums and the kernel replay log for the parent commit, whose 90 Lean files are byte-for-byte identical.
 

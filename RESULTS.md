@@ -1,0 +1,43 @@
+# Results and OEIS reporting status
+
+This register covers eight entries for four bases. A strict term has every eligible difference prime. A relaxed term may also have a difference of 1. In both cases we take n > b and positive k with b^k < n. All project endpoints below are inclusive. A last observed term need not be the final term.
+
+## Findings to check against OEIS before reporting
+
+Compared on 12 December 2026 with the public [OEIS data mirror](https://github.com/oeis/oeisdata/tree/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq). Each entry links to the pinned text used for comparison. The README links to live entries. These are omissions I found in that snapshot. Pending drafts, recent edits and other publications may contain the results. These advances concern bounds and proofs. All listed terms were already known. No claim of priority is intended.
+
+| Entry | What the entry already reports | Result to consider reporting |
+| --- | --- | --- |
+| [A067527](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067527.seq) | Max Alekseyev excludes additional terms below 3^36. | Exactly 20 through 3^43 in Lean and through 3^50 numerically. Allowing 1 adds only 4 and 10 for all n > 3. |
+| [A067528](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067528.seq) | T. D. Noe lists 102 terms with no others below 2 × 10^9. | Exactly 102 through 4^18. The unrestricted identity with A100348 now has a formal proof. |
+| [A100348](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A100/A100348.seq) | Michel Marcus lists 100 terms. The entry excludes others below 10^9. The comment already identifies 5 and 17 as the extra terms in A067528. | Exactly 100 through 4^18. Cite the original observation when describing the proof. |
+| [A067529](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067529.seq) | Michel Marcus lists 66 terms. T. D. Noe suggests 7726572 as the last term. | Exactly 66 through 5^20. Allowing 1 adds only 6 for all n > 5. |
+| [A397307](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A397/A397307.seq) | Counts prime differences with positive exponents and compares the count with A109925. | For n ≥ 4 equality with floor(log2(n−2)) characterizes A067526 exactly. |
+| [A109925](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A109/A109925.seq) | Includes exponent zero and references the Erdős conjecture. | For n ≥ 4 the same equality set loses 4 and gains 6. This holds without an upper bound. |
+
+## Base 2 extension and draft activity
+
+| Entry | Reporting status | Project contribution |
+| --- | --- | --- |
+| [A067526](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067526.seq) | Adam Whiteley proposed a [draft](https://oeis.org/draft/A067526) on 12 December. Check the draft before further edits. | Lean certifies 10 terms through 2^116. Both searches now reach 2^129. Allowing 1 adds exactly 3, 5 and 9 at any height. |
+| [A039669](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A039/A039669.seq) | Alekseyev reports no other terms below 2^120. A [working report](https://www.erdosproblemaday.com/report/1142) also discusses larger numerical searches. | Lean certifies 7 terms through 2^116. Both traversals exclude additional terms through 2^129. This goes beyond the interval discussed in that report. |
+
+The [numerical logs](verification/base2/) cover 13 consecutive bands starting immediately after 2^116. The final band alone visits 55,665,225 leaves in one traversal and 85,353,345 in the other. Neither has an unresolved candidate. The 2^129 result was absent from both entries in the snapshot. Check the draft and subsequent publications before reporting.
+
+## Why the counting identities work
+
+Write L = floor(log2(n−2)). Only exponents 1 through L can give a prime difference. If a further power lies below n it must equal n−1, which contributes the allowed difference 1. Thus A397307(n) = L exactly when n belongs to A067526.
+
+Including exponent zero adds one if n−1 is prime. For odd n ≥ 5 this cannot happen. For even n ≥ 8, the two differences n−2 and n−4 are both composite, so one extra contribution cannot restore equality. At n = 4 the count rises from 1 to 2 while L = 1. At n = 6 it rises from 1 to 2 while L = 2. See [full_count and full_count_zero](RepresentationCounts.lean).
+
+Through 2^116 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9, 15, 21, 45, 75, 105. For A109925 they are 5, 6, 7, 9, 15, 21, 45, 75, 105. Both counts are strictly below L from 106 through 2^116 by Lean. Combining the identities with the numerical base 2 exclusion extends the inequality computationally through 2^129.
+
+## How to verify the lists
+
+* **Base 2** — [Proof.lean](Proof.lean) proves the two finite lists and the unrestricted relation. [Numerical extension](verification/base2/) covers the subsequent search.
+* **Base 3** — [TernarySmall.lean](TernarySmall.lean) checks all small terms. [Ternary.lean](Ternary.lean) joins the exclusion bands. The [numerical extension](verification/base3/) checks through 3^50 after the Python run through 3^45.
+* **Base 4** — [Base4Terms.lean](Base4Terms.lean) holds the 100 strict terms. [Base4.lean](Base4.lean) proves both classifications. Insert 5 and 17 for the relaxed list.
+* **Base 5** — [Base5Terms.lean](Base5Terms.lean) holds the 66 strict terms. [Base5.lean](Base5.lean) proves both classifications. Insert 6 for the relaxed list.
+* [PowerRelations.lean](PowerRelations.lean) proves the unrestricted identities for bases 3, 4 and 5. [Saved searches](verification/powers/) record both conventions separately via status codes.
+
+The [listed-term checker](ListedCover.lean) validates each positive difference by a gcd with a factorial through min(n−1, 2800), where n here denotes the difference. A composite below 2801² has a proper prime factor at most 2800. For exclusions the checker uses [modular filters](PowerCover.lean) followed by packed 53-bit records. Each surviving position must point to a listed term, a unit difference or a checked proper divisor. Lean checks the resulting bitmap against the survivors, so the lookup tree needs no trust.

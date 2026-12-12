@@ -402,3 +402,15 @@ For the Lean proof, we check all inputs up to 1,330 with a bounded trial-divisor
 The original CRT proof now carries an arbitrary predicate on the candidate through the recursive splits. Its earlier interface follows by taking this predicate to be True. Here we preserve membership under the relaxed convention. For a progression a + dj, the step mask strikes indices congruent to (3^i-a)/d modulo each filter prime, using a checked inverse of d. Splits and filters only need to preserve possible terms. If a mask is nonempty, its bits must exactly equal the marked indices for that start. Each mark is checked separately by verifying a divisor greater than one and strictly less than the difference. With k ≥ 37, stopping after 65 terminal filters keeps the bit operations bounded while allowing a small residual list. None of the search code, proposed masks or divisor witnesses are trusted by the Lean theorem.
 
 The release retains the 90 original base-2 modules, the two cross-base and count modules, and twelve further modules for the base-3 certificate. The extra numerical search records and the reproducibility commands are in the README.
+
+## Four bases and two representation counts
+
+See the [sequence register](RESULTS.md) for the OEIS comparison and pending draft. All endpoints include the stated power.
+
+* **Base 2** — [Two traversals](verification/base2/) cover (2^116, 2^129] in 13 bands. The log audit recomputes the exact multiplier endpoints and leaf counts. No candidate survives. Lean ends at 2^116.
+* **Base 3** — [Two filter configurations](verification/base3/) cover (3^45, 3^50] in 78 bands. Each covers 6,185,068,524,605 CRT positions. Both exclude every residual by proper divisors. Lean ends at 3^43 and the earlier Python checks bridge to 3^45.
+* **Base 4** — The [classification](Base4.lean) joins 18 adjacent bands through 4^18 and verifies 100 strict terms. The unrestricted identity adds 5 and 17.
+* **Base 5** — The [classification](Base5.lean) joins 20 adjacent bands through 5^20 and verifies 66 strict terms. The unrestricted identity adds 6.
+* **Counts** — [full_count_zero](RepresentationCounts.lean) uses the two composite even differences already available at n = 8 to extend the equality comparison to all n ≥ 4. Lean checks 4 and 6 separately.
+
+The generated base 4 and 5 files reuse the ternary CRT proof layout. Each 53-bit record stores an index, exponent and divisor. Lean validates the decoded arithmetic even if the lookup tree returns a record for the wrong start. The term tables come from the archived searches and are independently certified in Lean. Search code and logs do not enter the trusted kernel.

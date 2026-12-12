@@ -1,0 +1,9 @@
+test_control_survivor_and_divisor (__main__.SearchTest.test_control_survivor_and_divisor) ... ok
+test_critical_product_and_rounding (__main__.SearchTest.test_critical_product_and_rounding) ... ok
+test_edges (__main__.SearchTest.test_edges) ... ok
+test_full_128_bit_endpoint (__main__.SearchTest.test_full_128_bit_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.377s
+
+OK
