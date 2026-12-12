@@ -50,9 +50,11 @@ Python proposes witnesses. Lean checks them using `decide +kernel`. The [researc
 
 ## Releases and citation
 
+**[Download or cite the cleaned source on Zenodo](https://doi.org/10.5281/zenodo.25127567)** for [commit `66be43c`](https://github.com/ThirdStrike3/erdos-1142-lean/commit/66be43ca9e68e237b5f3660cae010735b774aefd). To reproduce this snapshot after cloning, run `git switch --detach 66be43c`. All 17 tests passed on Windows. The archive includes checksums and the kernel replay log for the parent commit, whose 90 Lean files are byte-for-byte identical.
+
 The [compact release](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/proof-2p116-compact) passed 17 Python tests and kernel replay of all 90 modules. [Zenodo 25127513](https://doi.org/10.5281/zenodo.25127513) contains its source ZIP, [complete replay log](https://zenodo.org/records/25127513/files/erdos-116-compact-replay.log) and SHA-256 checksums. That log covers commit `9773bfd`. For a Windows checkout of that historical tag, use LF line endings and Python UTF-8 mode.
 
-The [Zenodo series](https://doi.org/10.5281/zenodo.25106975) lists published versions. For reproducibility, cite the DOI for the version you used and check out its matching [GitHub tag](https://github.com/ThirdStrike3/erdos-1142-lean/tags). The [earlier replay logs and audit data](https://github.com/ThirdStrike3/erdos-1142-lean/tree/proof-2p116-audited/verification) remain available at the audited tag.
+The [Zenodo series](https://doi.org/10.5281/zenodo.25106975) lists published versions. For reproducibility, cite the DOI for the version you used and check out its recorded commit or matching [GitHub tag](https://github.com/ThirdStrike3/erdos-1142-lean/tags). The [earlier replay logs and audit data](https://github.com/ThirdStrike3/erdos-1142-lean/tree/proof-2p116-audited/verification) remain available at the audited tag.
 
 ## Background and provenance
 
