@@ -6,7 +6,7 @@ The extension uses the repository's Lean 4.30.0 and Mathlib pins. `verify.py` de
 
 ## Compact certificates
 
-Across all 90 Lean modules, the source now occupies 1,596,957 bytes, down 38.3% from the audited release. The bound remains unchanged. The earlier replay logs below refer to their named releases.
+Across all 90 Lean modules, the source now occupies 1,596,682 bytes, down 38.3% from the audited release. The bound remains unchanged. The earlier replay logs below refer to their named releases.
 
 For each segmented or CRT filter, Lean verifies an inverse of the multiplier modulo the filter prime. It reconstructs the forbidden residues by setting the bit at $m^{-1}2^k \bmod p$ for each permitted exponent. The union of these bits and the supplied mask must cover all residues. The strict threshold is checked independently. This replaces the packed exponent field in each filter, including its duplicate in the strided tile table.
 
