@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "user_cpu_seconds_at_least": 1350.79,
+  "system_cpu_seconds_at_least": 19.49,
+  "cloud_memory_bytes": 8494424064,
+  "cloud_memory_limit_bytes": 8589934592,
+  "reason": "Stopped the isolated baseline to preserve memory for the full optimized project replay"
+}

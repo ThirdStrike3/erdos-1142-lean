@@ -9,8 +9,9 @@ MODULI = tuple(p for p in range(2, 470)
 BASE = 558873012475635
 CRITICAL = (83, 101, 107)
 BANDS = range(77, 116)
-PREFIX_MODULE_DEPTHS = {115: 2}
-EXTRA_SPLITS = {109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 115: 7}
+PREFIX_MODULE_DEPTHS = {114: 2, 115: 2}
+EXTRA_SPLITS = {108: 7, 109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 114: 7, 115: 7}
+EXTRA_SPLIT_POSITIONS = {108: 2}
 
 
 def row(multiplier, exponent, p):
@@ -101,13 +102,18 @@ def tile_limit(bit):
 def band_plan(bit, multiplier, exponent, width):
     if bit not in EXTRA_SPLITS:
         return band_data(multiplier, exponent, width, tile_limit(bit))
-    max_tile_bits = 1 << (bit-83) if bit < 115 else 1 << 28
-    rows, splits, stride = band_data(multiplier, exponent, width, max_tile_bits)
-    extra = next(row for row in rows[len(splits):] if row[0] == EXTRA_SPLITS[bit])
-    p, residues, _ = extra
-    terminal = [row for row in rows[len(splits):] if row[0] != p]
-    return (rows[:len(splits)] + [extra] + terminal,
-            splits + [(p, residues, pow(stride, -1, p))], stride*p)
+    max_tile_bits = 1 << (bit-83) if bit < 114 else 1 << 28
+    rows, splits, _ = band_data(multiplier, exponent, width, max_tile_bits)
+    split_rows, terminal = rows[:len(splits)], rows[len(splits):]
+    extra = next(row for row in terminal if row[0] == EXTRA_SPLITS[bit])
+    split_rows.insert(EXTRA_SPLIT_POSITIONS.get(bit, len(split_rows)), extra)
+    terminal.remove(extra)
+    stride = 1
+    splits = []
+    for prime, residues, _ in split_rows:
+        splits.append((prime, residues, pow(stride, -1, prime)))
+        stride *= prime
+    return split_rows + terminal, splits, stride
 
 
 def band_source(bit, prefix_modules=None):

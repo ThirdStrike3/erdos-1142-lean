@@ -254,3 +254,51 @@ a wider tile cap than intended and was discarded before the project build.
 
 The Lean theorem `Erdos1142.classification116` establishes both finite classifications through 2^116 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 72 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
 The adjoining band uses individually checked CRT prefix modules and moduli 2, 131, 139, 149 and 7. The remaining project replay gap is (2^116, 2^128].
+
+## Reducing the cost of older certificates
+
+The theorem statements for (2^108, 2^109] and (2^114, 2^115] are
+unchanged. Both replacement plans split on modulus 7. The first
+places 7 before 139 to reduce source size and share larger groups of
+terminal checks. Lean checks every
+residue witness, every retained branch, and their exact recombination. `Proof.lean` is
+byte-identical to the 2^116 release.
+
+| Band | Prior terminal leaves | Replacement terminal leaves | Replacement max mask width |
+| --- | ---: | ---: | ---: |
+| (2^108, 2^109] | 29,233 | 2,852 | 2,539,388 bits |
+| (2^114, 2^115] | 728,875 | 59,500 | 1,090,744 bits |
+
+For the first band, the modulus-7 plan used 51.36 user CPU seconds
+in an earlier standalone check. The previous plan used 94.86 in a
+separate standalone run. Reordering the same split constraints reduced the
+replacement source from 197,390 to 93,624 bytes and the standalone check
+used 32.73 user CPU seconds. Isolated kernel replay of this band took
+80.70 user CPU seconds for the published certificate and 26.72 for
+the replacement. The new band after 2^114 uses 17 CRT prefix
+modules, shared data, and an aggregate. These prefix and aggregate
+checks used 327.50 user CPU seconds in total, plus the shared-data
+check. The previous published module's recorded build took 1,711
+seconds elapsed. These standalone build measurements span different
+levels of CPU contention. The replacement's terminal checks use wider
+masks, so leaf counts alone do not measure replay cost.
+
+Bounded samples also compared alternative split moduli for the bands
+starting at 2^106, 2^107, 2^111, 2^112 and 2^113. Those plans multiply
+the number of terminal checks, and the samples did not establish a
+total cost reduction. The original plans for those bands are retained.
+The sample sources, timings and memory-bounded baseline and replacement
+replay logs are tracked in the Cloud `optimize-older` checkpoint.
+
+The replacement for (2^114, 2^115] completed isolated kernel replay in
+289.31 user CPU seconds. I stopped the isolated baseline after it had
+used at least 1,350.79 user CPU seconds because the full project replay
+and baseline were approaching the 8 GiB Cloud memory limit. This gives
+a speedup lower bound of 4.66 times. The original certificate was
+already fully replayed in the preceding release. The interrupted
+benchmark supplies a timing lower bound.
+
+## Full replay with the cheaper CRT certificates
+
+Both classifications still hold through 2^116 inclusive. Two older CRT certificates use fewer terminal checks. Isolated kernel replay of (2^108, 2^109] took 26.7 user CPU seconds, down from 80.7. The (2^114, 2^115] band took 289.3, compared with at least 1350.8 before it was stopped near the Cloud memory limit for the original. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 90 local modules. `Erdos1142.classification116` uses only propext, Classical.choice and Quot.sound.
+Both isolated measurements used the pinned leanchecker and the same local Cloud environment. The original command was `lake env leanchecker -v CertificateFrom114`. The replacement command replayed the data module, prefixes 0 through 16, and the aggregate.

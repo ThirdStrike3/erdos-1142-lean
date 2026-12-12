@@ -1,0 +1,379 @@
+test_boundaries_and_critical_primes (test_extension64.Extension64.test_boundaries_and_critical_primes) ... ok
+test_independent_sieve_and_regeneration (test_extension64.Extension64.test_independent_sieve_and_regeneration) ... ok
+test_next_threshold (test_extension64.Extension64.test_next_threshold) ... ok
+test_endpoints (test_extension77.Extension77.test_endpoints) ... ok
+test_force_table_and_negative_controls (test_extension77.Extension77.test_force_table_and_negative_controls) ... ok
+test_independent_sieve_and_regeneration (test_extension77.Extension77.test_independent_sieve_and_regeneration) ... ok
+test_boundaries_and_regeneration (test_progression.ProgressionTests.test_boundaries_and_regeneration) ... ok
+test_critical_tables_and_negative_controls (test_progression.ProgressionTests.test_critical_tables_and_negative_controls) ... ok
+test_independent_methods_agree_with_scalar_search (test_progression.ProgressionTests.test_independent_methods_agree_with_scalar_search) ... ok
+test_independent_progressions (test_progression.ProgressionTests.test_independent_progressions) ... ok
+test_toy_example_and_removed_filter (test_progression.ProgressionTests.test_toy_example_and_removed_filter) ... ok
+test_boundaries_and_masks (test_search.Tests.test_boundaries_and_masks) ... ok
+test_direct (test_search.Tests.test_direct) ... ok
+test_regeneration (test_search.Tests.test_regeneration) ... ok
+test_all_positions (test_segments.Segments.test_all_positions) ... ok
+test_interval (test_segments.Segments.test_interval) ... ok
+test_regeneration (test_segments.Segments.test_regeneration) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 422.514s
+
+OK
+ℹ [4/214] Replayed Certificate52
+info: Certificate52.lean:199:0: 'Sieve.exclude52' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8/214] Replayed Extension64
+info: Extension64.lean:39:0: 'Sieve.dvd53' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:40:0: 'Sieve.dvd59' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:41:0: 'Sieve.dvd61' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:42:0: 'Sieve.bridge52' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:43:0: 'Sieve.exclude64' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/214] Replayed Certificate77
+info: Certificate77.lean:501:0: 'Sieve.dvd67' depends on axioms: [propext, Quot.sound]
+info: Certificate77.lean:502:0: 'Sieve.exclude77Band' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [601/704] Replayed Progression
+info: Progression.lean:212:0: 'Sieve.wideForce' depends on axioms: [propext, Quot.sound]
+info: Progression.lean:213:0: 'Sieve.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [602/704] Replayed CriticalPrimes
+info: CriticalPrimes.lean:21:0: 'Sieve.dvd83' depends on axioms: [propext, Quot.sound]
+info: CriticalPrimes.lean:22:0: 'Sieve.dvd46386460035477705' depends on axioms: [propext, Quot.sound]
+info: CriticalPrimes.lean:38:0: 'Sieve.dvd101' depends on axioms: [propext, Quot.sound]
+info: CriticalPrimes.lean:39:0: 'Sieve.dvd4685032463583248205' depends on axioms: [propext, Quot.sound]
+info: CriticalPrimes.lean:55:0: 'Sieve.dvd107' depends on axioms: [propext, Quot.sound]
+info: CriticalPrimes.lean:56:0: 'Sieve.dvd501298473603407557935' depends on axioms: [propext, Quot.sound]
+ℹ [603/704] Replayed TargetReductions
+info: TargetReductions.lean:22:0: 'Sieve.targetMultipliers' depends on axioms: [propext, Quot.sound]
+info: TargetReductions.lean:23:0: 'Sieve.residues131' depends on axioms: [propext, Quot.sound]
+ℹ [604/704] Replayed ProgressionFast
+info: ProgressionFast.lean:62:0: 'Sieve.shortBlock_eq' depends on axioms: [propext, Quot.sound]
+info: ProgressionFast.lean:63:0: 'Sieve.progressionShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [606/704] Replayed CertificateFrom77
+info: CertificateFrom77.lean:141:0: 'Sieve.coverFrom77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom77.lean:142:0: 'Sieve.excludeFrom77' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [607/704] Replayed CertificateFrom78
+info: CertificateFrom78.lean:141:0: 'Sieve.coverFrom78' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom78.lean:142:0: 'Sieve.excludeFrom78' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [608/704] Replayed CertificateFrom79
+info: CertificateFrom79.lean:141:0: 'Sieve.coverFrom79' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom79.lean:142:0: 'Sieve.excludeFrom79' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [609/704] Replayed CertificateFrom80
+info: CertificateFrom80.lean:141:0: 'Sieve.coverFrom80' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom80.lean:142:0: 'Sieve.excludeFrom80' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [610/704] Replayed CertificateFrom81
+info: CertificateFrom81.lean:141:0: 'Sieve.coverFrom81' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom81.lean:142:0: 'Sieve.excludeFrom81' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [611/704] Replayed CertificateFrom82
+info: CertificateFrom82.lean:141:0: 'Sieve.coverFrom82' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom82.lean:142:0: 'Sieve.excludeFrom82' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [612/704] Replayed CertificateFrom83
+info: CertificateFrom83.lean:141:0: 'Sieve.coverFrom83' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom83.lean:142:0: 'Sieve.excludeFrom83' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [613/704] Replayed CertificateFrom84
+info: CertificateFrom84.lean:141:0: 'Sieve.coverFrom84' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom84.lean:142:0: 'Sieve.excludeFrom84' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [614/704] Replayed CertificateFrom85
+info: CertificateFrom85.lean:141:0: 'Sieve.coverFrom85' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom85.lean:142:0: 'Sieve.excludeFrom85' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [615/704] Replayed CertificateFrom86
+info: CertificateFrom86.lean:141:0: 'Sieve.coverFrom86' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom86.lean:142:0: 'Sieve.excludeFrom86' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [616/704] Replayed CertificateFrom87
+info: CertificateFrom87.lean:141:0: 'Sieve.coverFrom87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom87.lean:142:0: 'Sieve.excludeFrom87' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [617/704] Replayed CertificateFrom88
+info: CertificateFrom88.lean:141:0: 'Sieve.coverFrom88' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom88.lean:142:0: 'Sieve.excludeFrom88' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [618/704] Replayed CertificateFrom89
+info: CertificateFrom89.lean:162:0: 'Sieve.coverFrom89' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom89.lean:163:0: 'Sieve.excludeFrom89' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [619/704] Replayed CertificateFrom90
+info: CertificateFrom90.lean:161:0: 'Sieve.coverFrom90' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom90.lean:162:0: 'Sieve.excludeFrom90' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [620/704] Replayed CertificateFrom91
+info: CertificateFrom91.lean:160:0: 'Sieve.coverFrom91' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom91.lean:161:0: 'Sieve.excludeFrom91' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [621/704] Replayed CertificateFrom92
+info: CertificateFrom92.lean:159:0: 'Sieve.coverFrom92' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom92.lean:160:0: 'Sieve.excludeFrom92' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [622/704] Replayed CertificateFrom93
+info: CertificateFrom93.lean:158:0: 'Sieve.coverFrom93' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom93.lean:159:0: 'Sieve.excludeFrom93' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [623/704] Replayed CertificateFrom94
+info: CertificateFrom94.lean:158:0: 'Sieve.coverFrom94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom94.lean:159:0: 'Sieve.excludeFrom94' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [624/704] Replayed CertificateFrom95
+info: CertificateFrom95.lean:157:0: 'Sieve.coverFrom95' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom95.lean:158:0: 'Sieve.excludeFrom95' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [625/704] Replayed CertificateFrom96
+info: CertificateFrom96.lean:236:0: 'Sieve.coverFrom96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom96.lean:237:0: 'Sieve.excludeFrom96' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [626/704] Replayed CertificateFrom97
+info: CertificateFrom97.lean:216:0: 'Sieve.coverFrom97' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom97.lean:217:0: 'Sieve.excludeFrom97' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [627/704] Replayed CertificateFrom98
+info: CertificateFrom98.lean:198:0: 'Sieve.coverFrom98' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom98.lean:199:0: 'Sieve.excludeFrom98' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [628/704] Replayed CertificateFrom99
+info: CertificateFrom99.lean:182:0: 'Sieve.coverFrom99' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom99.lean:183:0: 'Sieve.excludeFrom99' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [629/704] Replayed CertificateFrom100
+info: CertificateFrom100.lean:162:0: 'Sieve.coverFrom100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom100.lean:163:0: 'Sieve.excludeFrom100' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [630/704] Replayed CertificateFrom101
+info: CertificateFrom101.lean:161:0: 'Sieve.coverFrom101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom101.lean:162:0: 'Sieve.excludeFrom101' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [631/704] Replayed CertificateFrom102
+info: CertificateFrom102.lean:326:0: 'Sieve.coverFrom102' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom102.lean:327:0: 'Sieve.excludeFrom102' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [632/704] Replayed CertificateFrom103
+info: CertificateFrom103.lean:288:0: 'Sieve.coverFrom103' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom103.lean:289:0: 'Sieve.excludeFrom103' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [633/704] Replayed CertificateFrom104
+info: CertificateFrom104.lean:252:0: 'Sieve.coverFrom104' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom104.lean:253:0: 'Sieve.excludeFrom104' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [634/704] Replayed CertificateFrom105
+info: CertificateFrom105.lean:218:0: 'Sieve.coverFrom105' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom105.lean:219:0: 'Sieve.excludeFrom105' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [635/704] Replayed CertificateFrom106
+info: CertificateFrom106.lean:179:0: 'Sieve.coverFrom106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom106.lean:180:0: 'Sieve.excludeFrom106' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [636/704] Replayed CertificateFrom107
+info: CertificateFrom107.lean:1043:0: 'Sieve.coverFrom107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom107.lean:1044:0: 'Sieve.excludeFrom107' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [637/704] Replayed CertificateFrom109
+info: CertificateFrom109.lean:924:0: 'Sieve.coverFrom109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom109.lean:925:0: 'Sieve.excludeFrom109' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [638/704] Replayed CertificateFrom110
+info: CertificateFrom110.lean:868:0: 'Sieve.coverFrom110' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom110.lean:869:0: 'Sieve.excludeFrom110' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [639/704] Replayed CertificateFrom111
+info: CertificateFrom111.lean:814:0: 'Sieve.coverFrom111' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom111.lean:815:0: 'Sieve.excludeFrom111' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [640/704] Replayed CertificateFrom112
+info: CertificateFrom112.lean:762:0: 'Sieve.coverFrom112' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom112.lean:763:0: 'Sieve.excludeFrom112' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [641/704] Replayed CertificateFrom113
+info: CertificateFrom113.lean:712:0: 'Sieve.coverFrom113' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom113.lean:713:0: 'Sieve.excludeFrom113' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [643/704] Replayed CertificateFrom114Prefix0
+info: CertificateFrom114Prefix0.lean:38:0: 'Sieve.coverFrom114Prefix0' depends on axioms: [propext]
+ℹ [644/704] Replayed CertificateFrom114Prefix1
+info: CertificateFrom114Prefix1.lean:38:0: 'Sieve.coverFrom114Prefix1' depends on axioms: [propext]
+ℹ [645/704] Replayed CertificateFrom114Prefix2
+info: CertificateFrom114Prefix2.lean:38:0: 'Sieve.coverFrom114Prefix2' depends on axioms: [propext]
+ℹ [646/704] Replayed CertificateFrom114Prefix3
+info: CertificateFrom114Prefix3.lean:38:0: 'Sieve.coverFrom114Prefix3' depends on axioms: [propext]
+ℹ [647/704] Replayed CertificateFrom114Prefix4
+info: CertificateFrom114Prefix4.lean:38:0: 'Sieve.coverFrom114Prefix4' depends on axioms: [propext]
+ℹ [648/704] Replayed CertificateFrom114Prefix5
+info: CertificateFrom114Prefix5.lean:38:0: 'Sieve.coverFrom114Prefix5' depends on axioms: [propext]
+ℹ [649/704] Replayed CertificateFrom114Prefix6
+info: CertificateFrom114Prefix6.lean:38:0: 'Sieve.coverFrom114Prefix6' depends on axioms: [propext]
+ℹ [650/704] Replayed CertificateFrom114Prefix7
+info: CertificateFrom114Prefix7.lean:38:0: 'Sieve.coverFrom114Prefix7' depends on axioms: [propext]
+ℹ [651/704] Replayed CertificateFrom114Prefix8
+info: CertificateFrom114Prefix8.lean:38:0: 'Sieve.coverFrom114Prefix8' depends on axioms: [propext]
+ℹ [652/704] Replayed CertificateFrom114Prefix9
+info: CertificateFrom114Prefix9.lean:38:0: 'Sieve.coverFrom114Prefix9' depends on axioms: [propext]
+ℹ [653/704] Replayed CertificateFrom114Prefix10
+info: CertificateFrom114Prefix10.lean:38:0: 'Sieve.coverFrom114Prefix10' depends on axioms: [propext]
+ℹ [654/704] Replayed CertificateFrom114Prefix11
+info: CertificateFrom114Prefix11.lean:38:0: 'Sieve.coverFrom114Prefix11' depends on axioms: [propext]
+ℹ [655/704] Replayed CertificateFrom114Prefix12
+info: CertificateFrom114Prefix12.lean:38:0: 'Sieve.coverFrom114Prefix12' depends on axioms: [propext]
+ℹ [656/704] Replayed CertificateFrom114Prefix13
+info: CertificateFrom114Prefix13.lean:38:0: 'Sieve.coverFrom114Prefix13' depends on axioms: [propext]
+ℹ [657/704] Replayed CertificateFrom114Prefix14
+info: CertificateFrom114Prefix14.lean:38:0: 'Sieve.coverFrom114Prefix14' depends on axioms: [propext]
+ℹ [658/704] Replayed CertificateFrom114Prefix15
+info: CertificateFrom114Prefix15.lean:38:0: 'Sieve.coverFrom114Prefix15' depends on axioms: [propext]
+ℹ [659/704] Replayed CertificateFrom114Prefix16
+info: CertificateFrom114Prefix16.lean:38:0: 'Sieve.coverFrom114Prefix16' depends on axioms: [propext]
+ℹ [660/704] Replayed CertificateFrom114
+info: CertificateFrom114.lean:49:0: 'Sieve.coverFrom114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom114.lean:50:0: 'Sieve.excludeFrom114' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [662/704] Replayed CertificateFrom115Prefix0
+info: CertificateFrom115Prefix0.lean:949:0: 'Sieve.coverFrom115Prefix0' depends on axioms: [propext]
+ℹ [663/704] Replayed CertificateFrom115Prefix1
+info: CertificateFrom115Prefix1.lean:949:0: 'Sieve.coverFrom115Prefix1' depends on axioms: [propext]
+ℹ [664/704] Replayed CertificateFrom115Prefix2
+info: CertificateFrom115Prefix2.lean:949:0: 'Sieve.coverFrom115Prefix2' depends on axioms: [propext]
+ℹ [665/704] Replayed CertificateFrom115Prefix3
+info: CertificateFrom115Prefix3.lean:949:0: 'Sieve.coverFrom115Prefix3' depends on axioms: [propext]
+ℹ [666/704] Replayed CertificateFrom115Prefix4
+info: CertificateFrom115Prefix4.lean:949:0: 'Sieve.coverFrom115Prefix4' depends on axioms: [propext]
+ℹ [667/704] Replayed CertificateFrom115Prefix5
+info: CertificateFrom115Prefix5.lean:949:0: 'Sieve.coverFrom115Prefix5' depends on axioms: [propext]
+ℹ [668/704] Replayed CertificateFrom115Prefix6
+info: CertificateFrom115Prefix6.lean:949:0: 'Sieve.coverFrom115Prefix6' depends on axioms: [propext]
+ℹ [669/704] Replayed CertificateFrom115Prefix7
+info: CertificateFrom115Prefix7.lean:949:0: 'Sieve.coverFrom115Prefix7' depends on axioms: [propext]
+ℹ [670/704] Replayed CertificateFrom115Prefix8
+info: CertificateFrom115Prefix8.lean:949:0: 'Sieve.coverFrom115Prefix8' depends on axioms: [propext]
+ℹ [671/704] Replayed CertificateFrom115Prefix9
+info: CertificateFrom115Prefix9.lean:949:0: 'Sieve.coverFrom115Prefix9' depends on axioms: [propext]
+ℹ [672/704] Replayed CertificateFrom115Prefix10
+info: CertificateFrom115Prefix10.lean:949:0: 'Sieve.coverFrom115Prefix10' depends on axioms: [propext]
+ℹ [673/704] Replayed CertificateFrom115Prefix11
+info: CertificateFrom115Prefix11.lean:949:0: 'Sieve.coverFrom115Prefix11' depends on axioms: [propext]
+ℹ [674/704] Replayed CertificateFrom115Prefix12
+info: CertificateFrom115Prefix12.lean:949:0: 'Sieve.coverFrom115Prefix12' depends on axioms: [propext]
+ℹ [675/704] Replayed CertificateFrom115Prefix13
+info: CertificateFrom115Prefix13.lean:949:0: 'Sieve.coverFrom115Prefix13' depends on axioms: [propext]
+ℹ [676/704] Replayed CertificateFrom115Prefix14
+info: CertificateFrom115Prefix14.lean:949:0: 'Sieve.coverFrom115Prefix14' depends on axioms: [propext]
+ℹ [677/704] Replayed CertificateFrom115Prefix15
+info: CertificateFrom115Prefix15.lean:949:0: 'Sieve.coverFrom115Prefix15' depends on axioms: [propext]
+ℹ [678/704] Replayed CertificateFrom115
+info: CertificateFrom115.lean:48:0: 'Sieve.coverFrom115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom115.lean:49:0: 'Sieve.excludeFrom115' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [702/704] Built CertificateFrom108 (31s)
+info: CertificateFrom108.lean:361:0: 'Sieve.coverFrom108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom108.lean:362:0: 'Sieve.excludeFrom108' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [703/704] Built Proof (8.4s)
+info: Proof.lean:494:0: 'Erdos1142.exclusion116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:495:0: 'Erdos1142.strict_exclusion116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:496:0: 'Erdos1142.classification116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:497:0: 'Erdos1142.exclusion115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:498:0: 'Erdos1142.strict_exclusion115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:499:0: 'Erdos1142.classification115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:500:0: 'Erdos1142.exclusion114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:501:0: 'Erdos1142.strict_exclusion114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:502:0: 'Erdos1142.classification114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:503:0: 'Erdos1142.exclusion109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:504:0: 'Erdos1142.strict_exclusion109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:505:0: 'Erdos1142.classification109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:506:0: 'Erdos1142.exclusion108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:507:0: 'Erdos1142.strict_exclusion108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:508:0: 'Erdos1142.classification108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:509:0: 'Erdos1142.exclusion107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:510:0: 'Erdos1142.strict_exclusion107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:511:0: 'Erdos1142.classification107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:512:0: 'Erdos1142.exclusion106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:513:0: 'Erdos1142.strict_exclusion106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:514:0: 'Erdos1142.classification106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:515:0: 'Erdos1142.exclusion100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:516:0: 'Erdos1142.strict_exclusion100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:517:0: 'Erdos1142.classification100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:518:0: 'Erdos1142.exclusion96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:519:0: 'Erdos1142.strict_exclusion96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:520:0: 'Erdos1142.classification96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:521:0: 'Erdos1142.exclusion94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:522:0: 'Erdos1142.strict_exclusion94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:523:0: 'Erdos1142.classification94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:524:0: 'Erdos1142.exclusion87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:525:0: 'Erdos1142.strict_exclusion87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:526:0: 'Erdos1142.classification87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:527:0: 'Erdos1142.exclusion77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:528:0: 'Erdos1142.strict_exclusion77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:529:0: 'Erdos1142.classification77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:530:0: 'Erdos1142.exclusion66' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:531:0: 'Erdos1142.strict_exclusion66' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:532:0: 'Erdos1142.classification66' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:533:0: 'Erdos1142.exclusion64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:534:0: 'Erdos1142.strict_exclusion64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:535:0: 'Erdos1142.classification64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:536:0: 'Erdos1142.exclusion52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:537:0: 'Erdos1142.strict_exclusion52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:538:0: 'Erdos1142.classification52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:539:0: 'Erdos1142.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:540:0: 'Erdos1142.strict_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:541:0: 'Erdos1142.exact_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:542:0: 'Erdos1142.equivalent' depends on axioms: [propext, Quot.sound]
+info: Proof.lean:543:0: 'Erdos1142.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (704 jobs).
+replaying Proof
+replaying CertificateFrom115
+replaying CertificateFrom115Prefix15
+replaying CertificateFrom115Prefix14
+replaying CertificateFrom115Prefix13
+replaying CertificateFrom115Prefix12
+replaying CertificateFrom115Prefix11
+replaying CertificateFrom115Prefix10
+replaying CertificateFrom115Prefix9
+replaying CertificateFrom115Prefix8
+replaying CertificateFrom115Prefix7
+replaying CertificateFrom115Prefix6
+replaying CertificateFrom115Prefix5
+replaying CertificateFrom115Prefix4
+replaying CertificateFrom115Prefix3
+replaying CertificateFrom115Prefix2
+replaying CertificateFrom115Prefix1
+replaying CertificateFrom115Prefix0
+replaying CertificateFrom115Data
+replaying CertificateFrom114
+replaying CertificateFrom114Prefix16
+replaying CertificateFrom114Prefix15
+replaying CertificateFrom114Prefix14
+replaying CertificateFrom114Prefix13
+replaying CertificateFrom114Prefix12
+replaying CertificateFrom114Prefix11
+replaying CertificateFrom114Prefix10
+replaying CertificateFrom114Prefix9
+replaying CertificateFrom114Prefix8
+replaying CertificateFrom114Prefix7
+replaying CertificateFrom114Prefix6
+replaying CertificateFrom114Prefix5
+replaying CertificateFrom114Prefix4
+replaying CertificateFrom114Prefix3
+replaying CertificateFrom114Prefix2
+replaying CertificateFrom114Prefix1
+replaying CertificateFrom114Prefix0
+replaying CertificateFrom114Data
+replaying CertificateFrom113
+replaying CertificateFrom112
+replaying CertificateFrom111
+replaying CertificateFrom110
+replaying CertificateFrom109
+replaying CertificateFrom108
+replaying CertificateFrom107
+replaying CertificateFrom106
+replaying CertificateFrom105
+replaying CertificateFrom104
+replaying CertificateFrom103
+replaying CertificateFrom102
+replaying CertificateFrom101
+replaying CertificateFrom100
+replaying CertificateFrom99
+replaying CertificateFrom98
+replaying CertificateFrom97
+replaying CertificateFrom96
+replaying CertificateFrom95
+replaying CertificateFrom94
+replaying CertificateFrom93
+replaying CertificateFrom92
+replaying CertificateFrom91
+replaying CertificateFrom90
+replaying CertificateFrom89
+replaying CertificateFrom88
+replaying CertificateFrom87
+replaying CertificateFrom86
+replaying CertificateFrom85
+replaying CertificateFrom84
+replaying CertificateFrom83
+replaying CertificateFrom82
+replaying CertificateFrom81
+replaying CertificateFrom80
+replaying CertificateFrom79
+replaying CertificateFrom78
+replaying CertificateFrom77
+replaying ProgressionControls
+replaying ProgressionFast
+replaying TargetReductions
+replaying CriticalPrimes
+replaying Progression
+replaying Certificate77
+replaying Certificate66
+replaying Extension64
+replaying Certificate61
+replaying Certificate59
+replaying Certificate53
+replaying Certificate52
+replaying Segment
+replaying Certificate
+replaying Sieve
+
+real	31m54.578s
+user	43m10.965s
+sys	2m51.875s
+verify exit status: 0

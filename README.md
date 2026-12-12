@@ -1,6 +1,6 @@
 # A Lean proof for OEIS A067526 through 2^116
 
-`Erdos1142.classification116` gives both lists through **2^116 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module.
+`Erdos1142.classification116` gives both lists through **2^116 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module. The older certificates for (2^108, 2^109] and (2^114, 2^115] use CRT plans with fewer terminal checks.
 
 The extension uses the repository's Lean 4.30.0 and Mathlib pins. `verify.py` defaults to one Lean worker to fit the Cloud memory limit. Fetching the optional binary cache for `Mathlib.Data.Nat.Prime.Basic` and `Mathlib.Data.Nat.ModEq` can shorten a clean build. If the cache is unavailable, Lake can build the pinned dependencies from source.
 
@@ -65,3 +65,9 @@ OpenAI Codex generated the Lean formalisation, search programs, tests and docume
 The Lean theorem `Erdos1142.classification116` establishes both finite classifications through 2^116 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 72 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
 
 [Complete replay log](verification/erdos-116-replay.log)
+
+## Optimized verification evidence
+
+Both classifications still hold through 2^116 inclusive. Two older CRT certificates use fewer terminal checks. Isolated kernel replay of (2^108, 2^109] took 26.7 user CPU seconds, down from 80.7. The (2^114, 2^115] band took 289.3, compared with at least 1350.8 before it was stopped near the Cloud memory limit for the original. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 90 local modules. `Erdos1142.classification116` uses only propext, Classical.choice and Quot.sound.
+
+[Complete replay log](verification/erdos-116-optimized-replay.log)
