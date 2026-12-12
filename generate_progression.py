@@ -8,8 +8,9 @@ MODULI = tuple(p for p in range(2, 470)
                if all(p % d for d in range(2, isqrt(p) + 1)))
 BASE = 558873012475635
 CRITICAL = (83, 101, 107)
-BANDS = range(77, 115)
-EXTRA_SPLITS = {109: 7, 110: 17, 111: 17, 112: 41, 113: 149}
+BANDS = range(77, 116)
+PREFIX_MODULE_DEPTHS = {115: 2}
+EXTRA_SPLITS = {109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 115: 7}
 
 
 def row(multiplier, exponent, p):
@@ -100,7 +101,8 @@ def tile_limit(bit):
 def band_plan(bit, multiplier, exponent, width):
     if bit not in EXTRA_SPLITS:
         return band_data(multiplier, exponent, width, tile_limit(bit))
-    rows, splits, stride = band_data(multiplier, exponent, width, 1 << (bit-83))
+    max_tile_bits = 1 << (bit-83) if bit < 115 else 1 << 28
+    rows, splits, stride = band_data(multiplier, exponent, width, max_tile_bits)
     extra = next(row for row in rows[len(splits):] if row[0] == EXTRA_SPLITS[bit])
     p, residues, _ = extra
     terminal = [row for row in rows[len(splits):] if row[0] != p]
@@ -108,7 +110,7 @@ def band_plan(bit, multiplier, exponent, width):
             splits + [(p, residues, pow(stride, -1, p))], stride*p)
 
 
-def band_source(bit):
+def band_source(bit, prefix_modules=None):
     lower, upper, multiplier, exponent, first, stop = band_parameters(bit)
     rows, splits, stride = band_plan(bit, multiplier, exponent, stop-first)
     width = (stop-first+stride-1)//stride
@@ -149,16 +151,44 @@ def band_source(bit):
                      + ("," if j+1 < len(rows) else "]"))
     if bit >= 96:
         lines.extend(["", f"private def leaf (a d : Nat) : Bool := shortBlock a d {stop} tiles == 0"])
+        namespace = f"Sieve.CertificateData{bit}"
+        module = f"CertificateFrom{bit}"
+        if prefix_modules is not None:
+            prefix_modules[f"{module}Data"] = "\n".join(
+                [line.replace("namespace Sieve", f"namespace {namespace}")
+                     .replace("private def ", "def ") for line in lines]
+                + [f"end {namespace}", ""])
+            lines[:] = ["namespace Sieve", f"open {namespace}",
+                        "set_option maxRecDepth 8192", "set_option maxHeartbeats 0",
+                        "set_option Elab.async false", ""]
         counter = 0
+
+        def finish_branch(level, index, name, call):
+            if prefix_modules is None or level != PREFIX_MODULE_DEPTHS[bit]:
+                return name, call
+            new_name = f"coverFrom{bit}Prefix{len(prefix_modules)-1}"
+            prefix = f"{module}Prefix{len(prefix_modules)-1}"
+            fragment = lines[index:]
+            del lines[index:]
+            declaration = next(j for j, line in enumerate(fragment)
+                               if line.startswith(f"private theorem {name} :"))
+            fragment[declaration] = fragment[declaration].replace(
+                f"private theorem {name} :", f"theorem {new_name} :", 1)
+            prefix_modules[prefix] = "\n".join(
+                [f"import {module}Data", *lines[:6], *fragment,
+                 f"#print axioms {new_name}", "end Sieve", ""])
+            return new_name, call
+
 
         def emit_cover(level, start, stride):
             nonlocal counter
+            index = len(lines)
             name = f"shard{counter}" if level else "allShards"
             counter += 1
             call = f"cover leaf {stop} splits{level} {start} {stride}"
             if level == split_depth or start >= stop:
                 lines.append(f"private theorem {name} : {call} := by decide +kernel")
-                return name, call
+                return finish_branch(level, index, name, call)
             p, residues, inverse = splits[level]
             children = [emit_cover(level+1, start+stride*((r-start)*inverse % p), stride*p)
                         for r in residues]
@@ -175,7 +205,7 @@ def band_source(bit):
                 lines.append(f"  exact {proof}")
             else:
                 lines[-1] = "  decide +kernel"
-            return name, call
+            return finish_branch(level, index, name, call)
 
         emit_cover(0, first, 1)
     elif bit >= 89:
@@ -223,8 +253,31 @@ def band_source(bit):
     return "\n".join(lines)
 
 
+def certificate_modules(bit):
+    stem = f"CertificateFrom{bit}"
+    if bit not in PREFIX_MODULE_DEPTHS:
+        return [stem]
+    _, _, m, k, first, stop = band_parameters(bit)
+    _, splits, _ = band_plan(bit, m, k, stop-first)
+    count = prod(len(residues) for _, residues, _ in splits[:PREFIX_MODULE_DEPTHS[bit]])
+    return [f"{stem}Data"] + [f"{stem}Prefix{i}" for i in range(count)] + [stem]
+
+
+def certificate_sources(bit):
+    stem = f"CertificateFrom{bit}"
+    if bit not in PREFIX_MODULE_DEPTHS:
+        yield stem, band_source(bit)
+        return
+    prefix_modules = {}
+    source = band_source(bit, prefix_modules)
+    yield from prefix_modules.items()
+    imports = "\n".join(f"import {module}" for module in prefix_modules)
+    yield stem, imports + "\n\n" + source
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
     (root / "CriticalPrimes.lean").write_text(critical_source(), encoding="utf-8")
     for bit in BANDS:
-        (root / f"CertificateFrom{bit}.lean").write_text(band_source(bit), encoding="utf-8")
+        for module, source in certificate_sources(bit):
+            (root / f"{module}.lean").write_text(source, encoding="utf-8")

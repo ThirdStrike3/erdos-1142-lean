@@ -40,6 +40,7 @@ import CertificateFrom111
 import CertificateFrom112
 import CertificateFrom113
 import CertificateFrom114
+import CertificateFrom115
 
 namespace Erdos1142
 open Sieve
@@ -469,6 +470,30 @@ theorem classification115 {n : ℕ} (hi : n ≤ 2^115) :
     simp [a, b]
     omega
 
+/-- Adjoining progression certificates extend the classification to 2^116. -/
+theorem exclusion116 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^116) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^115
+  · exact exclusion115 lo previous membership
+  have clear := clear_of_mem membership
+  exact excludeFrom115 clear (by omega) (by omega)
+
+theorem strict_exclusion116 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^116) : ¬ Strict n :=
+  fun h => exclusion116 lo hi (weaken h)
+
+theorem classification116 {n : ℕ} (hi : n ≤ 2^116) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification115 (by omega)
+  · have a := exclusion116 (by omega : 105 < n) hi
+    have b := strict_exclusion116 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+#print axioms exclusion116
+#print axioms strict_exclusion116
+#print axioms classification116
 #print axioms exclusion115
 #print axioms strict_exclusion115
 #print axioms classification115

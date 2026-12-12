@@ -4,7 +4,7 @@ from math import gcd, prod
 from pathlib import Path
 
 from generate_progression import (BASE, BANDS, CRITICAL, band_plan, band_parameters,
-                                  band_source, critical_source)
+                                  certificate_sources, critical_source)
 
 
 ROOT = Path(__file__).resolve().parent
@@ -57,7 +57,8 @@ class ProgressionTests(unittest.TestCase):
             self.assertLessEqual(m*(stop-1), upper)
             self.assertLess(upper, m*stop)
             self.assertLess(2**exponent+469, m*first)
-            self.assertEqual(band_source(bit), (ROOT / f"CertificateFrom{bit}.lean").read_text())
+            for module, source in certificate_sources(bit):
+                self.assertEqual(source, (ROOT / f"{module}.lean").read_text())
             endpoint = upper
 
     def test_critical_tables_and_negative_controls(self):

@@ -1,6 +1,6 @@
-# A Lean proof for OEIS A067526 through 2^115
+# A Lean proof for OEIS A067526 through 2^116
 
-`Erdos1142.classification115` gives both lists through **2^115 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module.
+`Erdos1142.classification116` gives both lists through **2^116 inclusive**. The extension uses checked CRT progression splits and strided masks, described in the [research log](RESEARCH_LOG.md). Run `python3 generate_progression.py` to regenerate the extension and `python3 verify.py --replay` to check every local module.
 
 The extension uses the repository's Lean 4.30.0 and Mathlib pins. `verify.py` defaults to one Lean worker to fit the Cloud memory limit. Fetching the optional binary cache for `Mathlib.Data.Nat.Prime.Basic` and `Mathlib.Data.Nat.ModEq` can shorten a clean build. If the cache is unavailable, Lake can build the pinned dependencies from source.
 
@@ -15,14 +15,14 @@ For an integer $n>2$, consider every difference $n-2^k$ with $k$ a positive inte
 | [OEIS A067526](https://oeis.org/A067526) allows a prime or 1 | 3, 4, 5, 7, 9, 15, 21, 45, 75, 105 |
 | [Erdős problem 1142](https://www.erdosproblems.com/1142) requires a prime | 4, 7, 15, 21, 45, 75, 105 |
 
-The theorem `exact_relation` proves that the definitions differ only at 3, 5 and 9, without an upper bound. The existence of a further term above $2^{77} = 151{,}115{,}727{,}451{,}828{,}646{,}838{,}272$ remains outside this proof.
+The theorem `exact_relation` proves that the definitions differ only at 3, 5 and 9, without an upper bound. The existence of a further term above $2^{116}$ remains outside this proof.
 
 ## Verify the result
 
 Install [Lean via elan](https://lean-lang.org/install/) and Git. The project pins Lean 4.30.0 and Mathlib v4.30.0. From a fresh checkout, run
 
 ```sh
-git clone https://github.com/ThirdStrike3/erdos-1142-lean.git
+git clone --branch proof-2p116 https://github.com/ThirdStrike3/erdos-1142-lean.git
 cd erdos-1142-lean
 lake exe cache get Mathlib.Data.Nat.Prime.Basic
 lake build
@@ -62,6 +62,6 @@ OpenAI Codex generated the Lean formalisation, search programs, tests and docume
 
 ## Release verification evidence
 
-The Lean theorem `Erdos1142.classification115` establishes both finite classifications through 2^115 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 54 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
+The Lean theorem `Erdos1142.classification116` establishes both finite classifications through 2^116 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 72 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
 
-[Complete replay log](verification/erdos-115-replay.log)
+[Complete replay log](verification/erdos-116-replay.log)

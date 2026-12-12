@@ -237,3 +237,20 @@ The five adjoining certificates retain their tested CRT plans. The remaining pro
 
 The Lean theorem `Erdos1142.classification115` establishes both finite classifications through 2^115 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 54 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
 The adjoining band uses the tested CRT split on 2, 131, 139 and 149. The remaining project replay gap is (2^115, 2^128].
+
+## Scaling the band after 2^115
+
+The first whole-band Lean check for (2^115, 2^116] exhausted its 2,700 MB
+interpreter allowance. The integrated generator keeps the same CRT moduli
+2, 131, 139, 149 and 7, and moves each retained prefix through modulus 131
+into its own module. A shared module defines the filter data. The kernel
+checks every child proof and their exact recombination through
+`cover_children`. The verification runner includes the shared data,
+all prefix modules, and the aggregate module. The first corrected prefix
+passed in 39.73 user CPU seconds. An earlier experimental generator used
+a wider tile cap than intended and was discarded before the project build.
+
+## Replayed through 2^116 inclusive
+
+The Lean theorem `Erdos1142.classification116` establishes both finite classifications through 2^116 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 72 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
+The adjoining band uses individually checked CRT prefix modules and moduli 2, 131, 139, 149 and 7. The remaining project replay gap is (2^116, 2^128].

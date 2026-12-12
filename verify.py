@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from generate_progression import BANDS
+from generate_progression import BANDS, certificate_modules
 
 root = Path(__file__).resolve().parent
 os.chdir(root)
@@ -22,5 +22,5 @@ if "--replay" in sys.argv:
                     "Segment", "Certificate52", "Certificate53", "Certificate59",
                     "Certificate61", "Extension64", "Certificate66", "Certificate77",
                     "Progression", "CriticalPrimes", "TargetReductions", "ProgressionFast", "ProgressionControls",
-                    *(f"CertificateFrom{bit}" for bit in BANDS), "Proof"],
+                    *(module for bit in BANDS for module in certificate_modules(bit)), "Proof"],
                    check=True)
