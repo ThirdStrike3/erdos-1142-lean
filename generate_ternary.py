@@ -74,12 +74,17 @@ def data(k):
 def band(k):
     lo, stop = interval(k)
     wheel, tiles, hits, width = data(k)
+    return render(3, k, lo, stop, wheel, tiles, width, hits=hits)
+
+
+def render(b, k, lo, stop, wheel, tiles, width, *, hits=None, lookup=None):
     lines = [f"namespace Band{k}"]
     def table(name, kind, items):
         lines.append(f"private def {name} : List {kind} := [" + ",\n  ".join(items) + "]")
     table("rs", "ProgressionRow", (f"⟨{p}, {sum(1<<r for r in kept)}, 1⟩" for p, kept in wheel))
     table("ts", "Tile", (f"⟨⟨{p}, {mask}, {inv}⟩, {depth}⟩" for p,mask,inv,depth in tiles))
-    table("ws", "Hit", (f"⟨{a}, {j}, {p}, {i}⟩" for a,j,p,i in hits))
+    if lookup is None:
+        table("ws", "Hit", (f"⟨{a}, {j}, {p}, {i}⟩" for a,j,p,i in hits))
     step = 1
     splits = []
     for p, kept in wheel:
@@ -92,7 +97,12 @@ def band(k):
     table(f"ss{cut}", "Split", splits[cut:])
     for level in reversed(range(cut)):
         lines.append(f"private def ss{level} : List Split := {splits[level]} :: ss{level+1}")
-    lines.append(f"private def check := leaf {stop} ts ws")
+    if lookup is None:
+        lines.append(f"private def check := leaf {stop} ts ws")
+    else:
+        fuel, expr = lookup
+        lines.append(f"private def codes (a : Nat) : Nat := {expr}")
+        lines.append(f"private def check := checkLeaf {b} {stop} ts terms {fuel} codes")
     serial = 0
     def tree(level, a, d):
         nonlocal serial
@@ -115,6 +125,13 @@ def band(k):
                           f"  exact {proof}"])
         return name, call
     tree(0,lo,1)
+    if lookup is not None:
+        lines.extend([f"theorem complete : Band {b} {lo} {stop} terms :=",
+                      f"  Listed.certify (K:={k}) (width:={width}) (rs:=rs) (ss:=ss0) (ts:=ts)",
+                      f"    (fuel:={fuel}) (codes:=codes) (by decide) (by decide +kernel)",
+                      "    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) part0",
+                      f"end Band{k}", ""])
+        return "\n".join(lines)
     lines.extend([f"theorem empty : EmptyBand 3 {lo} {stop} :=",
                   f"  certify (K:={k}) (width:={width}) (rs:=rs) (ss:=ss0) (ts:=ts) (ws:=ws)",
                   "    (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)",
