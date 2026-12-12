@@ -47,7 +47,7 @@ def survivors(low, stop, m, exponent, split_moduli, terminal_moduli):
 
 class ProgressionTests(unittest.TestCase):
     def test_boundaries_and_regeneration(self):
-        self.assertEqual(critical_source(), (ROOT / "CriticalPrimes.lean").read_text())
+        self.assertEqual(critical_source(), (ROOT / "CriticalPrimes.lean").read_text(encoding="utf-8"))
         endpoint = 2**77
         for bit in BANDS:
             lower, upper, m, exponent, first, stop = band_parameters(bit)
@@ -58,7 +58,7 @@ class ProgressionTests(unittest.TestCase):
             self.assertLess(upper, m*stop)
             self.assertLess(2**exponent+469, m*first)
             for module, source in certificate_sources(bit):
-                self.assertEqual(source, (ROOT / f"{module}.lean").read_text())
+                self.assertEqual(source, (ROOT / f"{module}.lean").read_text(encoding="utf-8"))
             endpoint = upper
 
     def test_critical_tables_and_negative_controls(self):

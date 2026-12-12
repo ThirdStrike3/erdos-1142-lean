@@ -1,0 +1,2 @@
+# Generators emit LF and tests compare the exact bytes.
+*.lean text eol=lf

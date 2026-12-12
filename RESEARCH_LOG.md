@@ -1,5 +1,9 @@
 # A067526 and Erdős #1142
 
+## Current result
+
+[Proof.lean](Proof.lean) proves both classifications through $2^{116}$ inclusive. See the [current proof guide and verification commands](README.md) for a fresh checkout. The entries below are chronological. Bounds, module counts, timings and local Cloud paths describe individual runs. The [archived verification directory](https://github.com/ThirdStrike3/erdos-1142-lean/tree/proof-2p116-audited/verification) preserves the earlier logs and audit data.
+
 ## 2026-12-11 — finite classification
 
 Lean 4.30.0 and Mathlib v4.30.0 (c5ea00351c28e24afc9f0f84379aa41082b1188f).
@@ -349,7 +353,7 @@ records a replay for every Lake root. Use the corresponding release
 checkout to reproduce the baseline. Run
 `PYTHONPATH=. python3 verification/audit_terminal_prefixes.py` to
 reproduce terminal prefix selection against the uncapped tables.
-The baseline and numerical proposal are saved in `verification/`.
+The baseline and numerical proposal are in the [audited release](https://github.com/ThirdStrike3/erdos-1142-lean/tree/proof-2p116-audited/verification).
 
 A separate matched experiment on the table-validation steps for bands
 starting at 2^77 through 2^99 reused a checked witness row whenever its
@@ -371,4 +375,10 @@ Against proof-2p116-audited, the 90 Lean sources total 1,596,682 bytes instead o
 
 Sieve.maskPass proves that if the union of the supplied mask and the forbidden bits covers all residues, every Clear multiplier passes. The proof follows a set bit back to an exponent and cancels a checked inverse. ProgressionControls includes a bad inverse and a missing retained residue. This applies to the six segmented tables, all CRT bands and the critical checks for 83, 101 and 107. The early force certificates and the separate 67 boundary controls retain their previous encoding.
 
-The segmented row counts are now 31, 26, 18, 20, 18 and 34. The last band uses 16 groups of eight full blocks plus a short tail. Dropping 271 leaves multiplier 57,519,301. The independent byte sieve checks uniqueness across the band, and Lean checks the exact bit in the affected block. Run python verify.py --replay to reproduce the full verification.
+The segmented row counts are now 31, 26, 18, 20, 18 and 34. The segmented band ending at 2^77 uses 16 groups of eight full blocks plus a short tail. Dropping 271 leaves multiplier 57,519,301. The independent byte sieve checks uniqueness across the band, and Lean checks the exact bit in the affected block. Run python verify.py --replay to reproduce the full verification.
+
+## Compact release verification
+
+The [compact release](https://doi.org/10.5281/zenodo.25127513) archives commit `9773bfd`, the replay log and checksums. All 17 tests passed and Lean replayed all 90 modules with exit status 0. The modulus-131 table in TargetReductions uses the checked inverse format. The three axioms for classification116 remain propext, Classical.choice and Quot.sound.
+
+Subsequent checkout fixes on main keep Lean files in LF format for byte comparisons and decode generated progression sources as UTF-8 on Windows. They leave the archived Lean sources unchanged.
