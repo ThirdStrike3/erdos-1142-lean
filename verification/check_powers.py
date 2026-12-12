@@ -8,7 +8,7 @@ from math import isqrt, prod, gcd
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "powers"
-BOUND = {3: 43, 4: 18, 5: 20}
+BOUND = {3: 45, 4: 18, 5: 20}
 PRIMES = [i for i in range(2, 10001) if all(i % d for d in range(2, isqrt(i)+1))]
 BATCH = prod(PRIMES)
 
@@ -35,17 +35,20 @@ def exact(b, n):
     return 1 if relaxed else 2
 
 
-def independent(b, exponent):
+def independent(b, exponent, lower=None):
     # For each power use primes <= 397 with an extra safety margin.
     stop = b**exponent+1
-    first = min(stop, b+402)
-    for n in range(b+1, first):
+    lower = b+1 if lower is None else max(b+1, lower)
+    first = max(lower, min(stop, b+402))
+    for n in range(lower, min(first, stop)):
         if (t := exact(b, n)):
             yield n, t
     for k in range(1, exponent):
-        if first == stop:
+        if first >= stop:
             break
         end = min(stop, b**(k+1)+402)
+        if end <= first:
+            continue
         allowed = {}
         for p in PRIMES:
             if p > 397:
