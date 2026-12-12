@@ -5,22 +5,21 @@
 #include <chrono>
 #include <cstdint>
 #include <iostream>
+#include <limits>
+#include <gmpxx.h>
 #include <numeric>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
 using U = std::uint64_t;
-using Big = __uint128_t;
+using Big = mpz_class;
 
-static std::string decimal(Big n) {
-    std::string out;
-    do {
-        out += char('0' + n % 10);
-        n /= 10;
-    } while (n);
-    std::reverse(out.begin(), out.end());
-    return out;
+static_assert(std::numeric_limits<unsigned long>::digits == std::numeric_limits<U>::digits);
+
+static U checked_multiplier(const Big& n) {
+    if (n < 0 || !n.fits_ulong_p()) throw std::overflow_error("multiplier exceeds 64 bits");
+    return n.get_ui();
 }
 
 static bool prime(unsigned p) {
@@ -38,7 +37,7 @@ static unsigned inverse(U x, unsigned p) {
 
 static Big forced(Big lower) {
     Big product = 1;
-    for (unsigned q = 3; q <= 127; q += 2) {
+    for (unsigned q = 3; q <= 129; q += 2) {
         if (!prime(q) || lower < (Big(1) << (q - 1)) + q) continue;
         std::vector<bool> residues(q, false);
         unsigned r = 1;
@@ -66,7 +65,6 @@ struct Search {
     U first, stop, stride = 1, limit;
     unsigned k, modulus_limit;
     bool alternate;
-    bool upper_is_2p128;
     std::vector<Row> rows;
     std::vector<unsigned> wheel;
     std::vector<std::vector<std::vector<U>>> steps;
@@ -76,37 +74,33 @@ struct Search {
 
     Search(unsigned bit, unsigned cap, U leaf_limit, bool alt,
            U skip = 0, U span = 0)
-        : lower(Big(1) << bit), upper(bit == 127 ? ~Big(0) : Big(1) << (bit + 1)), m(forced(lower)),
-          limit(leaf_limit), k(bit), modulus_limit(cap), alternate(alt),
-          upper_is_2p128(bit == 127 && !skip && !span) {
-        first = U(lower / m + 1);
-        // 2^128 is not representable. The forced odd product is greater than
-        // one, so (2^128-1)/m and 2^128/m have the same floor.
-        if (bit == 127 && (m <= 1 || m % 2 == 0))
-            throw std::logic_error("2^128 endpoint requires an odd product greater than one");
-        stop = U(upper / m + 1);
+        : lower(Big(1) << bit), upper(Big(1) << (bit + 1)), m(forced(lower)),
+          limit(leaf_limit), k(bit), modulus_limit(cap), alternate(alt) {
+        first = checked_multiplier(lower / m + 1);
+        stop = checked_multiplier(upper / m + 1);
         if (skip || span) {
             if (!span || skip >= stop - first || span > stop - first - skip)
                 throw std::invalid_argument("invalid multiplier slice");
             first += skip;
             stop = first + span;
-            lower = std::max(lower, m * (first - 1));
-            upper = std::min(upper, m * (stop - 1));
+            lower = std::max(lower, Big(m * (first - 1)));
+            upper = std::min(upper, Big(m * (stop - 1)));
         }
+        const Big least = m * first;
+        std::vector<Big> powers;
+        for (unsigned e = 0; e <= k; ++e) powers.push_back(Big(1) << e);
         for (unsigned p = 2; p <= modulus_limit; ++p) {
             if (!prime(p) || m % p == 0) continue;
             Row row{p, std::vector<unsigned>(p), {}, {}};
-            for (unsigned r = 0; r < p; ++r) {
-                // A rejected class has a valid exponent for the smallest n searched.
-                for (unsigned e = 1; e <= k; ++e) {
-                    Big power = Big(1) << e;
-                    if (power + p < m * first && (m % p) * r % p == power % p) {
-                        row.witness[r] = e;
-                        break;
-                    }
-                }
-                if (!row.witness[r]) row.allowed.push_back(r);
+            const unsigned inv = inverse(mpz_fdiv_ui(m.get_mpz_t(), p), p);
+            unsigned power_residue = 1;
+            for (unsigned e = 1; e <= k && powers[e] + p < least; ++e) {
+                power_residue = 2 * power_residue % p;
+                unsigned r = power_residue * inv % p;
+                if (!row.witness[r]) row.witness[r] = e;
             }
+            for (unsigned r = 0; r < p; ++r)
+                if (!row.witness[r]) row.allowed.push_back(r);
             rows.push_back(std::move(row));
         }
         std::sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) {
@@ -129,9 +123,11 @@ struct Search {
         }
         // Independent second pass uses a different wheel and progression partition.
         if (alternate) wheel.back() = find(197);
+        constexpr U max = std::numeric_limits<U>::max();
         for (unsigned j : wheel) {
             const Row& row = rows[j];
             unsigned p = row.p;
+            if (stride > max / p) throw std::overflow_error("CRT stride");
             unsigned inv = inverse(stride, p);
             auto& level = steps.emplace_back(p);
             for (unsigned r = 0; r < p; ++r) {
@@ -142,6 +138,10 @@ struct Search {
             }
             stride *= p;
         }
+
+        // Cover CRT sums, progression rounding and rounding up to whole words.
+        if (stride > max / 2 || stop > max - 2 * stride || stop > max - 63)
+            throw std::overflow_error("endpoints or stride exceed safe multiplier range");
 
         unsigned count = 0;
         for (unsigned j = 0; j < rows.size(); ++j) {
@@ -178,12 +178,12 @@ struct Search {
             unsigned e = row->witness[i % p];
             if (!e) continue;
             Big difference = m * i - (Big(1) << e);
-            if (difference <= p || difference % p)
+            if (difference <= p || difference % p != 0)
                 throw std::logic_error("invalid final divisor witness");
             return;
         }
         ++unresolved;
-        std::cout << "unresolved n=" << decimal(m * i) << " i=" << i << '\n';
+        std::cout << "unresolved n=" << Big(m * i) << " i=" << i << '\n';
     }
 
     void leaf(U r) {
@@ -227,11 +227,16 @@ struct Search {
 
     void run(bool estimate) {
         leaves = 1;
-        for (unsigned j : wheel) leaves *= rows[j].allowed.size();
+        constexpr U max = std::numeric_limits<U>::max();
+        for (unsigned j : wheel) {
+            U count = rows[j].allowed.size();
+            if (count && leaves > max / count) throw std::overflow_error("CRT leaf count");
+            leaves *= count;
+        }
         U per_leaf = ((stop - first + stride - 1) / stride + 63) / 64;
-        std::cout << "lower_exclusive=" << decimal(lower)
-                  << " upper_inclusive="
-                  << (upper_is_2p128 ? "340282366920938463463374607431768211456" : decimal(upper)) << " product=" << decimal(m)
+        if (leaves > max / per_leaf) throw std::overflow_error("CRT word count");
+        std::cout << "lower_exclusive=" << lower
+                  << " upper_inclusive=" << upper << " product=" << m
                   << " first=" << first << " stop=" << stop << " stride=" << stride
                   << " leaves=" << leaves << " max_words=" << leaves * per_leaf
                   << " max_modulus=" << modulus_limit << " wheel=";
@@ -252,13 +257,13 @@ int main(int argc, char** argv) {
     // BIT WHEEL_SIZE [LEAF_LIMIT] [ALTERNATE] [ESTIMATE] [MODULUS_LIMIT] [SKIP SPAN]
     if (argc < 3 || argc > 9 || argc == 8)
         throw std::invalid_argument("expected BIT WHEEL_SIZE [LEAF_LIMIT] [ALTERNATE] [ESTIMATE] [MODULUS_LIMIT] [SKIP SPAN]");
-    unsigned bit = std::stoul(argv[1]), size = std::stoul(argv[2]);
-    if (bit < 114 || bit > 127 || size < 2 || size > 7)
-        throw std::invalid_argument("expected BIT 114..127 and WHEEL_SIZE 2..7");
+    auto bit = std::stoul(argv[1]), size = std::stoul(argv[2]);
+    if (bit < 114 || bit > 128 || size < 2 || size > 7)
+        throw std::invalid_argument("expected BIT 114..128 and WHEEL_SIZE 2..7");
     U limit = argc > 3 ? std::stoull(argv[3]) : 0;
     bool alternate = argc > 4 && std::stoi(argv[4]);
     bool estimate = argc > 5 && std::stoi(argv[5]);
-    unsigned cap = argc > 6 ? std::stoul(argv[6]) : 467;
+    auto cap = argc > 6 ? std::stoul(argv[6]) : 467;
     if (cap < 200 || cap > 2000) throw std::invalid_argument("modulus limit 200..2000");
     U skip = argc == 9 ? std::stoull(argv[7]) : 0;
     U span = argc == 9 ? std::stoull(argv[8]) : 0;

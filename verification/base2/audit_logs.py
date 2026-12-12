@@ -52,3 +52,4 @@ def audit(bits, primary_name, independent_name):
 if __name__ == "__main__":
     audit(range(116, 121), "primary.txt", "independent.txt")
     audit(range(121, 128), "primary-128.txt", "independent-128.txt")
+    audit(range(128, 129), "primary-129.txt", "independent-129.txt")

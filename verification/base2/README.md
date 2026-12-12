@@ -1,11 +1,13 @@
-# Base 2 numerical exclusion through 2^128
+# Base 2 numerical exclusion through 2^129
 
 The search extends the base 2 exclusion from the pinned Lean repository revision
 `8a7623cc885b5b9fda119e464d085ae659e7ac49`. The numerical interval is
-**[83076749736557242056487941267521537, 340282366920938463463374607431768211456]**.
-It starts at 2^116 + 1 and includes 2^128. The extension from branch commit
-`6948b3083a3a07545324eadfd3985d70478aa936` covers the consecutive bands from
-2^121 + 1 through 2^128. Combined with the preceding Lean result through 2^116, this gives the following lists through 2^128 for n > 2.
+**[83076749736557242056487941267521537, 680564733841876926926749214863536422912]**.
+It starts at 2^116 + 1 and includes 2^129. The newest band, added to branch
+commit `864ba59aa57f68c3e28695f9954024ffbedb590a`, is
+**[340282366920938463463374607431768211457, 680564733841876926926749214863536422912]**.
+Combined with the preceding Lean result through 2^116, the computations give
+the following lists through 2^129 for n > 2.
 
 | Convention | Terms |
 |---|---|
@@ -16,7 +18,7 @@ Both use positive exponents with 2^k < n. The search above 2^116 excludes the
 relaxed convention directly, so it also excludes the strict one. The A039669
 entry credits Max Alekseyev with an earlier exclusion below 2^120. The
 extension here is a reproducible numerical result. The existing Lean
-classification bound in the pinned revision is 2^116. Values above 2^128 remain
+classification bound in the pinned revision is 2^116. Values above 2^129 remain
 outside this computation.
 
 ## Exact exclusions and coverage
@@ -34,13 +36,14 @@ class r of i if m r ≡ 2^e mod p and 2^e + p < m times the first multiplier.
 This strict inequality supplies a proper divisor for every discarded candidate.
 The programs use e from 1 through b, which suffices for an exclusion.
 They use exact integer arithmetic for all endpoints, powers, residue tests
-and divisor checks. The C++ primary uses unsigned 128-bit values in n
-coordinates and unsigned 64-bit values in multiplier coordinates. In the last
-band, it divides 2^128 − 1 by the forced product to compute the last multiplier.
-The quotient is identical to ⌊2^128/m⌋ because the odd product m is greater
-than one and cannot divide 2^128. The Python planner divides 2^128 directly.
-The endpoint test compares both the multiplier bound and the reported 2^128
-endpoint against Python's exact integers.
+and divisor checks. The primary uses GMP integers for the original coordinates,
+power bounds and direct difference witnesses, and checks that the quotient
+endpoints fit in 64 bits before converting them. It constructs the modular
+witnesses by doubling and modular inversion. The independent Python planner
+uses arbitrary-precision integers and computes the forbidden classes with
+modular exponentiation. Its C++ consumer receives only multiplier coordinates
+and CRT terms. Both traversals check the stride, progression rounding and
+the leaf and word count bounds before enumeration.
 
 | b | First multiplier, inclusive | Stop multiplier, exclusive |
 |---:|---:|---:|
@@ -56,6 +59,7 @@ endpoint against Python's exact integers.
 | 125 | 84850240136115539 | 169700480272231078 |
 | 126 | 169700480272231078 | 339400960544462156 |
 | 127 | 339400960544462156 | 678801921088924311 |
+| 128 | 678801921088924311 | 1357603842177848621 |
 
 `search.cpp` combines the surviving residues using successive CRT lifts with
 wheel (2, 131, 139, 149, 163, 173). Both wheels add 179 from band 121 onward.
@@ -74,11 +78,13 @@ rounding within each progression and mask construction.
 ## Reproduction and controls
 
 From the repository root run `bash verification/base2/reproduce.sh` with a
-C++20 compiler supporting unsigned 128-bit integers and Python 3.8 or later.
+C++20 compiler on a platform with 64-bit unsigned long, GMP development headers
+and libraries (such as `libgmp-dev` on Debian), and Python 3.8 or later.
 The script stops on a pipeline failure or unresolved candidate and runs both
 complete enumerations. Use `bash verification/base2/reproduce.sh 121 127` to
-reproduce only the seven newer bands or specify any pair of inclusive band
-indices from 116 to 127. The script uses temporary binaries and `CXX` selects
+reproduce the seven bands of the previous extension or specify any pair of inclusive band
+indices from 116 to 128. Use `bash verification/base2/reproduce.sh 128 128`
+for just the newest band. The script uses temporary binaries and `CXX` selects
 the compiler. Compare the counters and endpoints to the saved logs. Timings
 can vary. Run `python3 verification/base2/audit_logs.py` to validate the saved
 logs against the exact endpoints and expected leaf counts.
@@ -148,6 +154,26 @@ completed without diagnostics under GCC's undefined-behavior sanitizer.
 | 127 | 90,934,272 | 115.92 | 138,378,240 | 117.84 | 0 |
 
 Both the [primary extension](primary-128.txt) and the [independent extension](independent-128.txt)
-exited 0. The log audit accepted all twelve bands across the original and
-extension runs. The updated reproduction script also exited 0 when run for
+exited 0. The log audit accepted all twelve bands through 2^128. The updated reproduction script also exited 0 when run for
 band 116 as a smoke test of the range arguments and both executable steps.
+
+### Extension from 2^128 to 2^129
+
+Both passes used the existing seven-modulus wheels and primes through 2000.
+The [new tests](tests-129.txt) retain the original cap-467 negative control,
+compare both traversals with scalar searches near both ends of band 128, and
+check exact rounding at 2^128 and 2^129. A targeted check verifies that both
+filter builders use exponent 128 to exclude residue 82 of the multiplier
+modulo 131. At the first multiplier in that class the exact witness is
+
+```text
+340282366920938502442713964938944418780 − 2^128 = 131 × 297552208835932642804.
+```
+
+The tests also exercise the primary's quotient overflow check and the
+independent consumer's oversized endpoint, stride and word-rounding guards.
+
+The final `reproduce.sh 128 128` run exited 0. The [primary log](primary-129.txt)
+records 55,665,225 CRT leaves in 187.28 seconds. The [independent log](independent-129.txt)
+records 85,353,345 leaves. Both runs leave zero candidates, and their counters
+match the initial concurrent runs. The saved-log audit accepts all thirteen bands.

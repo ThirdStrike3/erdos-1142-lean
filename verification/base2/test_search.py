@@ -37,7 +37,8 @@ class SearchTest(unittest.TestCase):
         for binary in (cls.primary, cls.checker):
             subprocess.run([os.environ.get("CXX", "g++"), "-std=c++20", "-O2",
                             "-Wall", "-Wextra", "-Werror", str(HERE / (binary.name + ".cpp")),
-                            "-o", str(binary)], check=True)
+                            "-o", str(binary),
+                            *(["-lgmpxx", "-lgmp"] if binary == cls.primary else [])], check=True)
 
     def compares(self, bit, skip, span, cap, expected):
         first, stop, _ = plan.interval(bit, skip, span)
@@ -68,18 +69,64 @@ class SearchTest(unittest.TestCase):
         for bit, upper in [(116, False), (120, True), (127, True)]:
             first, stop, _ = plan.interval(bit)
             self.compares(bit, (stop - first - 65) if upper else 0, 65, 2000, [])
+        first, stop, _ = plan.interval(128)
+        self.compares(128, 0, 65, 2000, [])
+        self.compares(128, stop - first - 65, 65, 2000, [])
 
-    def test_full_128_bit_endpoint(self):
-        output = subprocess.check_output([self.primary, "127", "7", "0", "0", "1", "2000"],
-                                         text=True)
-        header = dict(field.split("=", 1) for field in output.split())
-        first, stop, m = plan.interval(127)
-        self.assertEqual(int(header["lower_exclusive"]), 2**127)
-        self.assertEqual(int(header["upper_inclusive"]), 2**128)
-        self.assertEqual(int(header["first"]), first)
-        self.assertEqual(int(header["stop"]), stop)
-        self.assertEqual((2**128 - 1) // m, 2**128 // m)
-        self.assertEqual(stop, 2**128 // m + 1)
+    def test_full_endpoints_beyond_128_bits(self):
+        for bit in (127, 128):
+            with self.subTest(bit=bit):
+                output = subprocess.check_output(
+                    [self.primary, str(bit), "7", "0", "0", "1", "2000"], text=True)
+                header = dict(field.split("=", 1) for field in output.split())
+                first, stop, m = plan.interval(bit)
+                self.assertEqual(int(header["lower_exclusive"]), 2**bit)
+                self.assertEqual(int(header["upper_inclusive"]), 2**(bit + 1))
+                self.assertEqual(int(header["first"]), first)
+                self.assertEqual(int(header["stop"]), stop)
+                self.assertEqual(stop, 2**(bit + 1) // m + 1)
+
+    def test_exponent_128_witness(self):
+        first, _, m = plan.interval(128)
+        p = 131
+        residue = pow(2, 128, p) * pow(m, -1, p) % p
+        i = first + (residue - first) % p
+        n = m * i
+        self.assertGreater(n, 2**128 + p)
+        self.assertEqual((n - 2**128) % p, 0)
+        self.assertEqual(plan.rows(127, first, m, p)[p][residue], 1)
+        self.assertEqual(plan.rows(128, first, m, p)[p][residue], 0)
+
+        # Inspect the C++ row so another modulus cannot hide an omitted exponent.
+        helper = Path(self.temp.name) / "witness"
+        source = f"""
+#define main search_cli_main
+#include "search.cpp"
+#undef main
+int main() {{
+    try {{
+        checked_multiplier(Big(1) << 64);
+        return 3;
+    }} catch (const std::overflow_error&) {{}}
+    Search s(128, 200, 0, false);
+    for (const auto& row : s.rows)
+        if (row.p == {p}) return row.witness[{residue}] != 128;
+    return 2;
+}}
+"""
+        subprocess.run([os.environ.get("CXX", "g++"), "-std=c++20", "-O2",
+                        "-I", str(HERE), "-x", "c++", "-", "-o", str(helper),
+                        "-lgmpxx", "-lgmp"], input=source, text=True, check=True)
+        subprocess.run([helper], check=True)
+
+    def test_independent_overflow_guard(self):
+        headers = (f"1 2 {2**63} 7 10", f"1 {2**64 - 1} 17 7 10",
+                   f"1 {2**64 - 2} 1 7 10")
+        for header in headers:
+            result = subprocess.run([self.checker], input=header + "\n", text=True,
+                                    cwd=self.temp.name, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("exceed safe multiplier range", result.stderr)
 
     def test_critical_product_and_rounding(self):
         critical = [3, 5, 11, 13, 19, 29, 37, 53, 59, 61, 67, 83, 101, 107]
@@ -87,7 +134,7 @@ class SearchTest(unittest.TestCase):
             threshold = 2**(q - 1) + q
             self.assertNotEqual(plan.forced(threshold - 1) % q, 0)
             self.assertEqual(plan.forced(threshold) % q, 0)
-        for bit in range(116, 128):
+        for bit in range(116, 129):
             first, stop, m = plan.interval(bit)
             self.assertEqual(m, M)
             self.assertLessEqual(m * (first - 1), 2**bit)

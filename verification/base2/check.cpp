@@ -4,6 +4,7 @@
 #include <chrono>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -27,6 +28,10 @@ struct Checker {
         if (!(std::cin >> first >> stop >> stride >> c >> f) ||
             !first || stop <= first || !stride || (c != 6 && c != 7) || f < packed)
             throw std::runtime_error("bad plan header");
+        constexpr U max = std::numeric_limits<U>::max();
+        // Bound CRT sums and progression rounding before entering the hot loops.
+        if (stride > max / 2 || stop > max - 2 * stride || stop > max - 63)
+            throw std::overflow_error("plan endpoints or stride exceed safe multiplier range");
         columns.resize(c);
         for (auto& column : columns) {
             unsigned count;
@@ -34,13 +39,15 @@ struct Checker {
             column.resize(count);
             for (U& x : column)
                 if (!(std::cin >> x) || x >= stride) throw std::runtime_error("bad CRT term");
+            if (leaves > max / count) throw std::overflow_error("CRT leaf count");
             leaves *= count;
         }
         U width = ((stop - first + stride - 1) / stride + 63) / 64;
+        if (leaves > max / width) throw std::overflow_error("CRT word count");
         filters.resize(f);
         for (unsigned j = 0; j < f; ++j) {
             auto& row = filters[j];
-            if (!(std::cin >> row.p >> row.keep) || row.p < 2 ||
+            if (!(std::cin >> row.p >> row.keep) || row.p < 2 || row.p > 2000 ||
                 row.keep.size() != row.p || row.keep.find_first_not_of("01") != std::string::npos)
                 throw std::runtime_error("bad filter");
             if (j >= packed) continue;
