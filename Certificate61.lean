@@ -42,7 +42,7 @@ theorem valid61 : filters61.all (valid 8341388245905 59 138217 2097152) := by
   decide +kernel
 
 private theorem part61_0 : Covered 8341388245905 138217 2211472 :=
-  segment valid61 138217 2211472 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid61 30 138217 2211472 (by decide) (by decide) (by decide +kernel)
 
 theorem cover61 : Covered 8341388245905 138217 2211472 :=
   part61_0

@@ -302,3 +302,65 @@ benchmark supplies a timing lower bound.
 
 Both classifications still hold through 2^116 inclusive. Two older CRT certificates use fewer terminal checks. Isolated kernel replay of (2^108, 2^109] took 26.7 user CPU seconds, down from 80.7. The (2^114, 2^115] band took 289.3, compared with at least 1350.8 before it was stopped near the Cloud memory limit for the original. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 90 local modules. `Erdos1142.classification116` uses only propext, Classical.choice and Quot.sound.
 Both isolated measurements used the pinned leanchecker and the same local Cloud environment. The original command was `lake env leanchecker -v CertificateFrom114`. The replacement command replayed the data module, prefixes 0 through 16, and the aggregate.
+
+## Certificate audit at the published 2^116 bound
+
+Isolated kernel replay succeeded for all 90 modules in the preceding
+release. The individual measurements total 1,955.43 user CPU seconds,
+including process startup for each module. The largest individual
+costs were `CertificateFrom112` (173.68 seconds),
+`CertificateFrom113` (159.84 seconds), and `CertificateFrom111`
+(111.35 seconds). The 16 prefixes of `CertificateFrom115` together
+took about eight CPU minutes. The audit also replayed the original
+six segmented certificates and their surrounding support modules.
+
+The deterministic independent sieve proposed shorter terminal prefixes
+for all 39 CRT bands. The generated tables use 1,278 terminal rows,
+down from 2,137. The sieve walks each CRT orbit with independently
+constructed modular powers. Its integer bitmaps are limited to 65,536
+positions. Each emitted prefix and the full contiguous cover still
+have to pass Lean. The revised generators leave the arithmetic
+thresholds, theorem signatures, and `Proof.lean` intact.
+
+Earlier CRT bands now use the checked short-circuit evaluator. In
+isolated samples the new certificates for the bands starting at 2^77
+and 2^89 replayed in 2.15 and 17.47 user CPU seconds, compared with
+7.15 and 58.18 for their published versions. For the six segmented
+certificates, generators select a prefix per block of the original
+validated table. Lean proves that taking the prefix preserves
+validation. Across all six modules this reduces the declared block
+filter applications from 9,507 to 6,296. Five modules have shorter
+prefixes and the single block in Certificate61 uses its full table.
+Their bundled isolated replay used 15.14 user CPU seconds, compared
+with 20.44 for the earlier version.
+
+Moving the small CRT split earlier reduced standalone compiler CPU for
+the band starting at 2^110 from 86.91 to 64.12 seconds and for one
+prefix of the band starting at 2^115 from 41.98 to 22.84. The same
+experiment at 2^109 exceeded the kernel memory allowance in its table
+checks. That band's split order is retained. Taken together, the
+changes reduce the generated Lean source from 6,231,212 to 2,587,939
+bytes. These band and prefix measurements include startup, and the
+runs had different levels of CPU contention.
+
+From the repository root with the pinned binaries on PATH,
+`python3 verification/profile_modules.py /tmp/certificate-profile`
+records a replay for every Lake root. Use the corresponding release
+checkout to reproduce the baseline. Run
+`PYTHONPATH=. python3 verification/audit_terminal_prefixes.py` to
+reproduce terminal prefix selection against the uncapped tables.
+The baseline and numerical proposal are saved in `verification/`.
+
+A separate matched experiment on the table-validation steps for bands
+starting at 2^77 through 2^99 reused a checked witness row whenever its
+modulus, multiplier, mask, and packed witnesses matched. Lean checked
+that a witness table valid at one exponent bound remains valid at a
+higher bound. Each use still checks its own strict threshold. The
+experiment reduced 747 witness checks to 446 distinct checks and used
+15.26 user CPU seconds in isolated kernel replay, compared with 22.57.
+It measures table validation only. The experiment is saved under
+`certificate-audit/shared-row-experiment` in the Cloud checkpoint.
+
+## Full replay after the certificate audit
+
+Both classifications hold through 2^116 inclusive. The certificate audit replayed all 90 baseline modules. The updated generators use shorter filter prefixes across all 39 CRT bands and per-block prefixes in six segmented certificates. Total Lean source fell from 6,231,212 to 2,587,939 bytes. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 90 local modules. The classification's audited axioms are propext, Classical.choice and Quot.sound.

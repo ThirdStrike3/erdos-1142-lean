@@ -46,6 +46,15 @@ theorem segment {m k first width : Nat} {rs : List Row}
   have h' : Clear (m * (a + (i-a))) := by rwa [Nat.add_sub_of_le lo]
   exact dead (survives ok ha hl (show i-a < b-a by omega) h') zero
 
+/-- A block may use a shorter prefix of the validated common row table. -/
+theorem segmentPrefix {m k first width : Nat} {rs : List Row}
+    (ok : rs.all (valid m k first width)) (count a b : Nat)
+    (ha : first ≤ a) (hl : b-a ≤ width) (zero : block a (b-a) (rs.take count) = 0) :
+    Covered m a b := by
+  have prefixOK : (rs.take count).all (valid m k first width) :=
+    List.all_eq_true.mpr fun r hr => List.all_eq_true.mp ok r (List.mem_of_mem_take hr)
+  exact segment prefixOK a b ha hl zero
+
 theorem join {m a b c : Nat} (left : Covered m a b) (right : Covered m b c) :
     Covered m a c := by
   intro i lo hi h

@@ -41,151 +41,151 @@ theorem valid52 : filters52.all (valid 43730115 43 402290 2097152) := by
   decide +kernel
 
 theorem part0 : Covered 43730115 402290 2499442 :=
-  segment valid52 402290 2499442 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 27 402290 2499442 (by decide) (by decide) (by decide +kernel)
 
 theorem part1 : Covered 43730115 2499442 4596594 :=
-  segment valid52 2499442 4596594 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 28 2499442 4596594 (by decide) (by decide) (by decide +kernel)
 
 theorem part2 : Covered 43730115 4596594 6693746 :=
-  segment valid52 4596594 6693746 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 4596594 6693746 (by decide) (by decide) (by decide +kernel)
 
 theorem part3 : Covered 43730115 6693746 8790898 :=
-  segment valid52 6693746 8790898 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 26 6693746 8790898 (by decide) (by decide) (by decide +kernel)
 
 theorem part4 : Covered 43730115 8790898 10888050 :=
-  segment valid52 8790898 10888050 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 25 8790898 10888050 (by decide) (by decide) (by decide +kernel)
 
 theorem part5 : Covered 43730115 10888050 12985202 :=
-  segment valid52 10888050 12985202 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 24 10888050 12985202 (by decide) (by decide) (by decide +kernel)
 
 theorem part6 : Covered 43730115 12985202 15082354 :=
-  segment valid52 12985202 15082354 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 26 12985202 15082354 (by decide) (by decide) (by decide +kernel)
 
 theorem part7 : Covered 43730115 15082354 17179506 :=
-  segment valid52 15082354 17179506 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 15082354 17179506 (by decide) (by decide) (by decide +kernel)
 
 theorem part8 : Covered 43730115 17179506 19276658 :=
-  segment valid52 17179506 19276658 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 32 17179506 19276658 (by decide) (by decide) (by decide +kernel)
 
 theorem part9 : Covered 43730115 19276658 21373810 :=
-  segment valid52 19276658 21373810 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 27 19276658 21373810 (by decide) (by decide) (by decide +kernel)
 
 theorem part10 : Covered 43730115 21373810 23470962 :=
-  segment valid52 21373810 23470962 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 23 21373810 23470962 (by decide) (by decide) (by decide +kernel)
 
 theorem part11 : Covered 43730115 23470962 25568114 :=
-  segment valid52 23470962 25568114 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 23470962 25568114 (by decide) (by decide) (by decide +kernel)
 
 theorem part12 : Covered 43730115 25568114 27665266 :=
-  segment valid52 25568114 27665266 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 25568114 27665266 (by decide) (by decide) (by decide +kernel)
 
 theorem part13 : Covered 43730115 27665266 29762418 :=
-  segment valid52 27665266 29762418 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 28 27665266 29762418 (by decide) (by decide) (by decide +kernel)
 
 theorem part14 : Covered 43730115 29762418 31859570 :=
-  segment valid52 29762418 31859570 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 29762418 31859570 (by decide) (by decide) (by decide +kernel)
 
 theorem part15 : Covered 43730115 31859570 33956722 :=
-  segment valid52 31859570 33956722 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 31859570 33956722 (by decide) (by decide) (by decide +kernel)
 
 theorem part16 : Covered 43730115 33956722 36053874 :=
-  segment valid52 33956722 36053874 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 27 33956722 36053874 (by decide) (by decide) (by decide +kernel)
 
 theorem part17 : Covered 43730115 36053874 38151026 :=
-  segment valid52 36053874 38151026 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 25 36053874 38151026 (by decide) (by decide) (by decide +kernel)
 
 theorem part18 : Covered 43730115 38151026 40248178 :=
-  segment valid52 38151026 40248178 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 27 38151026 40248178 (by decide) (by decide) (by decide +kernel)
 
 theorem part19 : Covered 43730115 40248178 42345330 :=
-  segment valid52 40248178 42345330 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 40248178 42345330 (by decide) (by decide) (by decide +kernel)
 
 theorem part20 : Covered 43730115 42345330 44442482 :=
-  segment valid52 42345330 44442482 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 31 42345330 44442482 (by decide) (by decide) (by decide +kernel)
 
 theorem part21 : Covered 43730115 44442482 46539634 :=
-  segment valid52 44442482 46539634 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 44442482 46539634 (by decide) (by decide) (by decide +kernel)
 
 theorem part22 : Covered 43730115 46539634 48636786 :=
-  segment valid52 46539634 48636786 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 26 46539634 48636786 (by decide) (by decide) (by decide +kernel)
 
 theorem part23 : Covered 43730115 48636786 50733938 :=
-  segment valid52 48636786 50733938 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 48636786 50733938 (by decide) (by decide) (by decide +kernel)
 
 theorem part24 : Covered 43730115 50733938 52831090 :=
-  segment valid52 50733938 52831090 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 20 50733938 52831090 (by decide) (by decide) (by decide +kernel)
 
 theorem part25 : Covered 43730115 52831090 54928242 :=
-  segment valid52 52831090 54928242 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 52831090 54928242 (by decide) (by decide) (by decide +kernel)
 
 theorem part26 : Covered 43730115 54928242 57025394 :=
-  segment valid52 54928242 57025394 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 54928242 57025394 (by decide) (by decide) (by decide +kernel)
 
 theorem part27 : Covered 43730115 57025394 59122546 :=
-  segment valid52 57025394 59122546 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 57025394 59122546 (by decide) (by decide) (by decide +kernel)
 
 theorem part28 : Covered 43730115 59122546 61219698 :=
-  segment valid52 59122546 61219698 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 59122546 61219698 (by decide) (by decide) (by decide +kernel)
 
 theorem part29 : Covered 43730115 61219698 63316850 :=
-  segment valid52 61219698 63316850 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 22 61219698 63316850 (by decide) (by decide) (by decide +kernel)
 
 theorem part30 : Covered 43730115 63316850 65414002 :=
-  segment valid52 63316850 65414002 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 29 63316850 65414002 (by decide) (by decide) (by decide +kernel)
 
 theorem part31 : Covered 43730115 65414002 67511154 :=
-  segment valid52 65414002 67511154 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 26 65414002 67511154 (by decide) (by decide) (by decide +kernel)
 
 theorem part32 : Covered 43730115 67511154 69608306 :=
-  segment valid52 67511154 69608306 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 27 67511154 69608306 (by decide) (by decide) (by decide +kernel)
 
 theorem part33 : Covered 43730115 69608306 71705458 :=
-  segment valid52 69608306 71705458 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 20 69608306 71705458 (by decide) (by decide) (by decide +kernel)
 
 theorem part34 : Covered 43730115 71705458 73802610 :=
-  segment valid52 71705458 73802610 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 27 71705458 73802610 (by decide) (by decide) (by decide +kernel)
 
 theorem part35 : Covered 43730115 73802610 75899762 :=
-  segment valid52 73802610 75899762 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 23 73802610 75899762 (by decide) (by decide) (by decide +kernel)
 
 theorem part36 : Covered 43730115 75899762 77996914 :=
-  segment valid52 75899762 77996914 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 28 75899762 77996914 (by decide) (by decide) (by decide +kernel)
 
 theorem part37 : Covered 43730115 77996914 80094066 :=
-  segment valid52 77996914 80094066 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 26 77996914 80094066 (by decide) (by decide) (by decide +kernel)
 
 theorem part38 : Covered 43730115 80094066 82191218 :=
-  segment valid52 80094066 82191218 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 20 80094066 82191218 (by decide) (by decide) (by decide +kernel)
 
 theorem part39 : Covered 43730115 82191218 84288370 :=
-  segment valid52 82191218 84288370 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 20 82191218 84288370 (by decide) (by decide) (by decide +kernel)
 
 theorem part40 : Covered 43730115 84288370 86385522 :=
-  segment valid52 84288370 86385522 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 30 84288370 86385522 (by decide) (by decide) (by decide +kernel)
 
 theorem part41 : Covered 43730115 86385522 88482674 :=
-  segment valid52 86385522 88482674 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 86385522 88482674 (by decide) (by decide) (by decide +kernel)
 
 theorem part42 : Covered 43730115 88482674 90579826 :=
-  segment valid52 88482674 90579826 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 23 88482674 90579826 (by decide) (by decide) (by decide +kernel)
 
 theorem part43 : Covered 43730115 90579826 92676978 :=
-  segment valid52 90579826 92676978 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 20 90579826 92676978 (by decide) (by decide) (by decide +kernel)
 
 theorem part44 : Covered 43730115 92676978 94774130 :=
-  segment valid52 92676978 94774130 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 92676978 94774130 (by decide) (by decide) (by decide +kernel)
 
 theorem part45 : Covered 43730115 94774130 96871282 :=
-  segment valid52 94774130 96871282 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 23 94774130 96871282 (by decide) (by decide) (by decide +kernel)
 
 theorem part46 : Covered 43730115 96871282 98968434 :=
-  segment valid52 96871282 98968434 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 26 96871282 98968434 (by decide) (by decide) (by decide +kernel)
 
 theorem part47 : Covered 43730115 98968434 101065586 :=
-  segment valid52 98968434 101065586 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 98968434 101065586 (by decide) (by decide) (by decide +kernel)
 
 theorem part48 : Covered 43730115 101065586 102986229 :=
-  segment valid52 101065586 102986229 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid52 21 101065586 102986229 (by decide) (by decide) (by decide +kernel)
 
 theorem cover52 : Covered 43730115 402290 102986229 :=
   (join (join (join (join (join (join part0 part1) (join part2 part3)) (join (join part4 part5) (join part6 part7))) (join (join (join part8 part9) (join part10 part11)) (join (join part12 part13) (join part14 part15)))) (join (join (join (join part16 part17) (join part18 part19)) (join (join part20 part21) (join part22 part23))) (join (join (join part24 part25) (join part26 part27)) (join (join part28 part29) (join part30 part31))))) (join (join (join (join (join part32 part33) (join part34 part35)) (join (join part36 part37) (join part38 part39))) (join (join (join part40 part41) (join part42 part43)) (join (join part44 part45) (join part46 part47)))) part48))

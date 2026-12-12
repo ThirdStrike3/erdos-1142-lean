@@ -11,7 +11,15 @@ CRITICAL = (83, 101, 107)
 BANDS = range(77, 116)
 PREFIX_MODULE_DEPTHS = {114: 2, 115: 2}
 EXTRA_SPLITS = {108: 7, 109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 114: 7, 115: 7}
-EXTRA_SPLIT_POSITIONS = {108: 2}
+EXTRA_SPLIT_POSITIONS = {108: 2, 110: 2, 115: 3}
+# Per-band prefixes independently checked by the bounded sieve.
+TERMINAL_COUNTS = {
+    77: 21, 78: 23, 79: 29, 80: 29, 81: 27, 82: 26, 83: 26, 84: 24,
+    85: 24, 86: 25, 87: 29, 88: 26, 89: 32, 90: 32, 91: 28, 92: 29,
+    93: 29, 94: 36, 95: 35, 96: 39, 97: 32, 98: 34, 99: 32, 100: 35,
+    101: 30, 102: 34, 103: 33, 104: 33, 105: 44, 106: 36, 107: 39, 108: 39,
+    109: 39, 110: 39, 111: 37, 112: 46, 113: 41, 114: 43, 115: 43,
+}
 
 
 def row(multiplier, exponent, p):
@@ -99,7 +107,7 @@ def tile_limit(bit):
     return 1 << 19
 
 
-def band_plan(bit, multiplier, exponent, width):
+def full_band_plan(bit, multiplier, exponent, width):
     if bit not in EXTRA_SPLITS:
         return band_data(multiplier, exponent, width, tile_limit(bit))
     max_tile_bits = 1 << (bit-83) if bit < 114 else 1 << 28
@@ -116,11 +124,17 @@ def band_plan(bit, multiplier, exponent, width):
     return split_rows + terminal, splits, stride
 
 
+def band_plan(bit, multiplier, exponent, width):
+    rows, splits, stride = full_band_plan(bit, multiplier, exponent, width)
+    count = TERMINAL_COUNTS.get(bit, len(rows) - len(splits))
+    return rows[:len(splits) + count], splits, stride
+
+
 def band_source(bit, prefix_modules=None):
     lower, upper, multiplier, exponent, first, stop = band_parameters(bit)
     rows, splits, stride = band_plan(bit, multiplier, exponent, stop-first)
     width = (stop-first+stride-1)//stride
-    lines = ["import CriticalPrimes", * (["import ProgressionFast"] if bit >= 94 else []), "", "namespace Sieve",
+    lines = ["import CriticalPrimes", "import ProgressionFast", "", "namespace Sieve",
              "set_option maxRecDepth 8192", "set_option maxHeartbeats 0", "",
              "private def rows : List ProgressionRow := ["]
     lines.extend(f"  {lean_row(entry)}{',' if j+1 < len(rows) else ']'}"
@@ -215,8 +229,7 @@ def band_source(bit, prefix_modules=None):
 
         emit_cover(0, first, 1)
     elif bit >= 89:
-        evaluator = "shortBlock" if bit >= 94 else "stridedBlock"
-        lines.extend(["", f"private def leaf (a d : Nat) : Bool := {evaluator} a d {stop} tiles == 0"])
+        lines.extend(["", f"private def leaf (a d : Nat) : Bool := shortBlock a d {stop} tiles == 0"])
         p0, residues0, inverse0 = splits[0]
         p1, residues1, inverse1 = splits[1]
         (r0,) = residues0
@@ -246,8 +259,7 @@ def band_source(bit, prefix_modules=None):
         f"private theorem tilesOK : tiles.all (stridedOK (finalStride 1 {split_name}) {width} rows) := by decide +kernel",
         "",
         f"theorem coverFrom{bit} : Covered {multiplier} {first} {stop} := by",
-        ("  refine progressionShort " if bit >= 94 else "  refine progression ") +
-        "filtersOK splitsOK tilesOK (by decide) (by decide +kernel) (by decide +kernel) ?_",
+        "  refine progressionShort filtersOK splitsOK tilesOK (by decide) (by decide +kernel) (by decide +kernel) ?_",
         "  exact allShards" if bit >= 89 else "  decide +kernel",
         "",
         f"theorem excludeFrom{bit} {{n : Nat}} (h : Clear n) (lo : {lower} < n) (hi : n ≤ {upper}) : False := by",

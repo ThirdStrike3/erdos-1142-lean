@@ -34,22 +34,27 @@ BANDS = (
 )
 
 
+def block_prefixes(filters, blocks):
+    """Count how many filters are needed to empty each block."""
+    patterns = [(p, tiled(p, z, d)) for p, z, d in filters]
+    prefixes = []
+    for a, b in blocks:
+        live = (1 << (b - a)) - 1
+        for count, (p, mask) in enumerate(patterns, 1):
+            live &= mask >> (a % p)
+            if not live:
+                prefixes.append(count)
+                break
+        else:
+            raise ValueError(f"block [{a}, {b}) has survivors")
+    return prefixes
+
+
 def select_rows(band):
     """Find the shortest prime prefix that empties every block."""
     candidates = [row for row in rows(band.m, band.k)
                   if 2**band.k + row[0] < band.m * band.first]
-    tiles = [tiled(*row) for row in candidates]
-    used = 0
-    for a, b in band.blocks():
-        live = (1 << (b - a)) - 1
-        for count, ((p, _, _), tile) in enumerate(zip(candidates, tiles), 1):
-            live &= tile >> (a % p)
-            if not live:
-                used = max(used, count)
-                break
-        else:
-            raise ValueError(f"band q={band.q}, block [{a}, {b}) has survivors")
-    return candidates[:used]
+    return candidates[:max(block_prefixes(candidates, band.blocks()))]
 
 
 def generate(band, filters):
@@ -75,11 +80,12 @@ def generate_cover(band, filters, q):
   decide +kernel
 """
     names = []
-    for j, (a, b) in enumerate(band.blocks()):
+    blocks = list(band.blocks())
+    for j, ((a, b), count) in enumerate(zip(blocks, block_prefixes(filters, blocks))):
         name = f"part{q}_{j}"
         names.append(name)
         yield f"""private theorem {name} : Covered {band.m} {a} {b} :=
-  segment valid{q} {a} {b} (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid{q} {count} {a} {b} (by decide) (by decide) (by decide +kernel)
 """
     while len(names) > 1:
         pairs = zip(names[::2], names[1::2])

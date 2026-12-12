@@ -41,16 +41,16 @@ theorem valid59 : filters59.all (valid 136744069605 57 2107809 2097152) := by
   decide +kernel
 
 private theorem part59_0 : Covered 136744069605 2107809 4204961 :=
-  segment valid59 2107809 4204961 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid59 28 2107809 4204961 (by decide) (by decide) (by decide +kernel)
 
 private theorem part59_1 : Covered 136744069605 4204961 6302113 :=
-  segment valid59 4204961 6302113 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid59 29 4204961 6302113 (by decide) (by decide) (by decide +kernel)
 
 private theorem part59_2 : Covered 136744069605 6302113 8399265 :=
-  segment valid59 6302113 8399265 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid59 22 6302113 8399265 (by decide) (by decide) (by decide +kernel)
 
 private theorem part59_3 : Covered 136744069605 8399265 8431236 :=
-  segment valid59 8399265 8431236 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid59 14 8399265 8431236 (by decide) (by decide) (by decide +kernel)
 
 theorem cover59 : Covered 136744069605 2107809 8431236 :=
   (join (join part59_0 part59_1) (join part59_2 part59_3))

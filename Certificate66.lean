@@ -34,16 +34,16 @@ theorem valid66 : filters66.all (valid 8341388245905 63 2211472 2097152) := by
   decide +kernel
 
 private theorem part66_0 : Covered 8341388245905 2211472 4308624 :=
-  segment valid66 2211472 4308624 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid66 23 2211472 4308624 (by decide) (by decide) (by decide +kernel)
 
 private theorem part66_1 : Covered 8341388245905 4308624 6405776 :=
-  segment valid66 4308624 6405776 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid66 24 4308624 6405776 (by decide) (by decide) (by decide +kernel)
 
 private theorem part66_2 : Covered 8341388245905 6405776 8502928 :=
-  segment valid66 6405776 8502928 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid66 19 6405776 8502928 (by decide) (by decide) (by decide +kernel)
 
 private theorem part66_3 : Covered 8341388245905 8502928 8845887 :=
-  segment valid66 8502928 8845887 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid66 25 8502928 8845887 (by decide) (by decide) (by decide +kernel)
 
 theorem cover66 : Covered 8341388245905 2211472 8845887 :=
   (join (join part66_0 part66_1) (join part66_2 part66_3))

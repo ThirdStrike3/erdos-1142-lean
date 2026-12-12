@@ -95,391 +95,391 @@ theorem valid77 : filters77.all (valid 558873012475635 63 132029 2097152) := by
   decide +kernel
 
 private theorem part77_0 : Covered 558873012475635 132029 2229181 :=
-  segment valid77 132029 2229181 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 132029 2229181 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_1 : Covered 558873012475635 2229181 4326333 :=
-  segment valid77 2229181 4326333 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 2229181 4326333 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_2 : Covered 558873012475635 4326333 6423485 :=
-  segment valid77 4326333 6423485 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 4326333 6423485 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_3 : Covered 558873012475635 6423485 8520637 :=
-  segment valid77 6423485 8520637 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 6423485 8520637 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_4 : Covered 558873012475635 8520637 10617789 :=
-  segment valid77 8520637 10617789 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 8520637 10617789 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_5 : Covered 558873012475635 10617789 12714941 :=
-  segment valid77 10617789 12714941 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 10617789 12714941 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_6 : Covered 558873012475635 12714941 14812093 :=
-  segment valid77 12714941 14812093 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 12714941 14812093 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_7 : Covered 558873012475635 14812093 16909245 :=
-  segment valid77 14812093 16909245 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 14812093 16909245 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_8 : Covered 558873012475635 16909245 19006397 :=
-  segment valid77 16909245 19006397 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 16909245 19006397 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_9 : Covered 558873012475635 19006397 21103549 :=
-  segment valid77 19006397 21103549 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 19006397 21103549 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_10 : Covered 558873012475635 21103549 23200701 :=
-  segment valid77 21103549 23200701 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 21103549 23200701 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_11 : Covered 558873012475635 23200701 25297853 :=
-  segment valid77 23200701 25297853 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 23200701 25297853 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_12 : Covered 558873012475635 25297853 27395005 :=
-  segment valid77 25297853 27395005 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 25297853 27395005 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_13 : Covered 558873012475635 27395005 29492157 :=
-  segment valid77 27395005 29492157 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 27395005 29492157 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_14 : Covered 558873012475635 29492157 31589309 :=
-  segment valid77 29492157 31589309 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 29492157 31589309 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_15 : Covered 558873012475635 31589309 33686461 :=
-  segment valid77 31589309 33686461 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 45 31589309 33686461 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_16 : Covered 558873012475635 33686461 35783613 :=
-  segment valid77 33686461 35783613 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 37 33686461 35783613 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_17 : Covered 558873012475635 35783613 37880765 :=
-  segment valid77 35783613 37880765 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 35783613 37880765 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_18 : Covered 558873012475635 37880765 39977917 :=
-  segment valid77 37880765 39977917 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 37880765 39977917 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_19 : Covered 558873012475635 39977917 42075069 :=
-  segment valid77 39977917 42075069 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 39977917 42075069 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_20 : Covered 558873012475635 42075069 44172221 :=
-  segment valid77 42075069 44172221 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 42075069 44172221 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_21 : Covered 558873012475635 44172221 46269373 :=
-  segment valid77 44172221 46269373 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 44172221 46269373 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_22 : Covered 558873012475635 46269373 48366525 :=
-  segment valid77 46269373 48366525 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 46269373 48366525 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_23 : Covered 558873012475635 48366525 50463677 :=
-  segment valid77 48366525 50463677 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 48366525 50463677 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_24 : Covered 558873012475635 50463677 52560829 :=
-  segment valid77 50463677 52560829 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 50463677 52560829 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_25 : Covered 558873012475635 52560829 54657981 :=
-  segment valid77 52560829 54657981 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 52560829 54657981 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_26 : Covered 558873012475635 54657981 56755133 :=
-  segment valid77 54657981 56755133 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 54657981 56755133 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_27 : Covered 558873012475635 56755133 58852285 :=
-  segment valid77 56755133 58852285 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 44 56755133 58852285 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_28 : Covered 558873012475635 58852285 60949437 :=
-  segment valid77 58852285 60949437 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 58852285 60949437 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_29 : Covered 558873012475635 60949437 63046589 :=
-  segment valid77 60949437 63046589 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 60949437 63046589 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_30 : Covered 558873012475635 63046589 65143741 :=
-  segment valid77 63046589 65143741 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 63046589 65143741 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_31 : Covered 558873012475635 65143741 67240893 :=
-  segment valid77 65143741 67240893 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 65143741 67240893 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_32 : Covered 558873012475635 67240893 69338045 :=
-  segment valid77 67240893 69338045 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 67240893 69338045 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_33 : Covered 558873012475635 69338045 71435197 :=
-  segment valid77 69338045 71435197 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 69338045 71435197 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_34 : Covered 558873012475635 71435197 73532349 :=
-  segment valid77 71435197 73532349 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 71435197 73532349 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_35 : Covered 558873012475635 73532349 75629501 :=
-  segment valid77 73532349 75629501 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 73532349 75629501 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_36 : Covered 558873012475635 75629501 77726653 :=
-  segment valid77 75629501 77726653 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 75629501 77726653 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_37 : Covered 558873012475635 77726653 79823805 :=
-  segment valid77 77726653 79823805 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 77726653 79823805 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_38 : Covered 558873012475635 79823805 81920957 :=
-  segment valid77 79823805 81920957 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 79823805 81920957 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_39 : Covered 558873012475635 81920957 84018109 :=
-  segment valid77 81920957 84018109 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 81920957 84018109 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_40 : Covered 558873012475635 84018109 86115261 :=
-  segment valid77 84018109 86115261 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 84018109 86115261 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_41 : Covered 558873012475635 86115261 88212413 :=
-  segment valid77 86115261 88212413 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 86115261 88212413 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_42 : Covered 558873012475635 88212413 90309565 :=
-  segment valid77 88212413 90309565 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 88212413 90309565 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_43 : Covered 558873012475635 90309565 92406717 :=
-  segment valid77 90309565 92406717 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 90309565 92406717 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_44 : Covered 558873012475635 92406717 94503869 :=
-  segment valid77 92406717 94503869 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 92406717 94503869 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_45 : Covered 558873012475635 94503869 96601021 :=
-  segment valid77 94503869 96601021 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 94503869 96601021 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_46 : Covered 558873012475635 96601021 98698173 :=
-  segment valid77 96601021 98698173 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 96601021 98698173 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_47 : Covered 558873012475635 98698173 100795325 :=
-  segment valid77 98698173 100795325 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 98698173 100795325 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_48 : Covered 558873012475635 100795325 102892477 :=
-  segment valid77 100795325 102892477 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 100795325 102892477 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_49 : Covered 558873012475635 102892477 104989629 :=
-  segment valid77 102892477 104989629 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 102892477 104989629 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_50 : Covered 558873012475635 104989629 107086781 :=
-  segment valid77 104989629 107086781 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 104989629 107086781 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_51 : Covered 558873012475635 107086781 109183933 :=
-  segment valid77 107086781 109183933 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 107086781 109183933 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_52 : Covered 558873012475635 109183933 111281085 :=
-  segment valid77 109183933 111281085 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 109183933 111281085 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_53 : Covered 558873012475635 111281085 113378237 :=
-  segment valid77 111281085 113378237 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 35 111281085 113378237 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_54 : Covered 558873012475635 113378237 115475389 :=
-  segment valid77 113378237 115475389 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 113378237 115475389 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_55 : Covered 558873012475635 115475389 117572541 :=
-  segment valid77 115475389 117572541 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 35 115475389 117572541 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_56 : Covered 558873012475635 117572541 119669693 :=
-  segment valid77 117572541 119669693 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 117572541 119669693 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_57 : Covered 558873012475635 119669693 121766845 :=
-  segment valid77 119669693 121766845 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 119669693 121766845 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_58 : Covered 558873012475635 121766845 123863997 :=
-  segment valid77 121766845 123863997 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 35 121766845 123863997 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_59 : Covered 558873012475635 123863997 125961149 :=
-  segment valid77 123863997 125961149 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 123863997 125961149 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_60 : Covered 558873012475635 125961149 128058301 :=
-  segment valid77 125961149 128058301 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 125961149 128058301 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_61 : Covered 558873012475635 128058301 130155453 :=
-  segment valid77 128058301 130155453 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 128058301 130155453 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_62 : Covered 558873012475635 130155453 132252605 :=
-  segment valid77 130155453 132252605 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 130155453 132252605 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_63 : Covered 558873012475635 132252605 134349757 :=
-  segment valid77 132252605 134349757 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 132252605 134349757 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_64 : Covered 558873012475635 134349757 136446909 :=
-  segment valid77 134349757 136446909 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 134349757 136446909 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_65 : Covered 558873012475635 136446909 138544061 :=
-  segment valid77 136446909 138544061 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 136446909 138544061 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_66 : Covered 558873012475635 138544061 140641213 :=
-  segment valid77 138544061 140641213 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 138544061 140641213 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_67 : Covered 558873012475635 140641213 142738365 :=
-  segment valid77 140641213 142738365 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 140641213 142738365 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_68 : Covered 558873012475635 142738365 144835517 :=
-  segment valid77 142738365 144835517 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 23 142738365 144835517 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_69 : Covered 558873012475635 144835517 146932669 :=
-  segment valid77 144835517 146932669 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 32 144835517 146932669 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_70 : Covered 558873012475635 146932669 149029821 :=
-  segment valid77 146932669 149029821 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 146932669 149029821 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_71 : Covered 558873012475635 149029821 151126973 :=
-  segment valid77 149029821 151126973 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 149029821 151126973 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_72 : Covered 558873012475635 151126973 153224125 :=
-  segment valid77 151126973 153224125 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 34 151126973 153224125 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_73 : Covered 558873012475635 153224125 155321277 :=
-  segment valid77 153224125 155321277 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 153224125 155321277 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_74 : Covered 558873012475635 155321277 157418429 :=
-  segment valid77 155321277 157418429 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 155321277 157418429 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_75 : Covered 558873012475635 157418429 159515581 :=
-  segment valid77 157418429 159515581 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 157418429 159515581 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_76 : Covered 558873012475635 159515581 161612733 :=
-  segment valid77 159515581 161612733 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 159515581 161612733 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_77 : Covered 558873012475635 161612733 163709885 :=
-  segment valid77 161612733 163709885 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 161612733 163709885 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_78 : Covered 558873012475635 163709885 165807037 :=
-  segment valid77 163709885 165807037 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 163709885 165807037 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_79 : Covered 558873012475635 165807037 167904189 :=
-  segment valid77 165807037 167904189 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 165807037 167904189 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_80 : Covered 558873012475635 167904189 170001341 :=
-  segment valid77 167904189 170001341 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 167904189 170001341 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_81 : Covered 558873012475635 170001341 172098493 :=
-  segment valid77 170001341 172098493 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 170001341 172098493 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_82 : Covered 558873012475635 172098493 174195645 :=
-  segment valid77 172098493 174195645 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 172098493 174195645 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_83 : Covered 558873012475635 174195645 176292797 :=
-  segment valid77 174195645 176292797 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 174195645 176292797 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_84 : Covered 558873012475635 176292797 178389949 :=
-  segment valid77 176292797 178389949 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 176292797 178389949 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_85 : Covered 558873012475635 178389949 180487101 :=
-  segment valid77 178389949 180487101 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 178389949 180487101 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_86 : Covered 558873012475635 180487101 182584253 :=
-  segment valid77 180487101 182584253 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 180487101 182584253 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_87 : Covered 558873012475635 182584253 184681405 :=
-  segment valid77 182584253 184681405 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 182584253 184681405 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_88 : Covered 558873012475635 184681405 186778557 :=
-  segment valid77 184681405 186778557 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 33 184681405 186778557 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_89 : Covered 558873012475635 186778557 188875709 :=
-  segment valid77 186778557 188875709 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 186778557 188875709 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_90 : Covered 558873012475635 188875709 190972861 :=
-  segment valid77 188875709 190972861 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 188875709 190972861 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_91 : Covered 558873012475635 190972861 193070013 :=
-  segment valid77 190972861 193070013 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 190972861 193070013 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_92 : Covered 558873012475635 193070013 195167165 :=
-  segment valid77 193070013 195167165 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 193070013 195167165 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_93 : Covered 558873012475635 195167165 197264317 :=
-  segment valid77 195167165 197264317 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 195167165 197264317 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_94 : Covered 558873012475635 197264317 199361469 :=
-  segment valid77 197264317 199361469 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 197264317 199361469 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_95 : Covered 558873012475635 199361469 201458621 :=
-  segment valid77 199361469 201458621 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 199361469 201458621 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_96 : Covered 558873012475635 201458621 203555773 :=
-  segment valid77 201458621 203555773 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 38 201458621 203555773 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_97 : Covered 558873012475635 203555773 205652925 :=
-  segment valid77 203555773 205652925 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 203555773 205652925 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_98 : Covered 558873012475635 205652925 207750077 :=
-  segment valid77 205652925 207750077 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 205652925 207750077 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_99 : Covered 558873012475635 207750077 209847229 :=
-  segment valid77 207750077 209847229 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 207750077 209847229 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_100 : Covered 558873012475635 209847229 211944381 :=
-  segment valid77 209847229 211944381 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 209847229 211944381 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_101 : Covered 558873012475635 211944381 214041533 :=
-  segment valid77 211944381 214041533 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 211944381 214041533 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_102 : Covered 558873012475635 214041533 216138685 :=
-  segment valid77 214041533 216138685 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 214041533 216138685 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_103 : Covered 558873012475635 216138685 218235837 :=
-  segment valid77 216138685 218235837 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 216138685 218235837 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_104 : Covered 558873012475635 218235837 220332989 :=
-  segment valid77 218235837 220332989 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 218235837 220332989 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_105 : Covered 558873012475635 220332989 222430141 :=
-  segment valid77 220332989 222430141 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 220332989 222430141 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_106 : Covered 558873012475635 222430141 224527293 :=
-  segment valid77 222430141 224527293 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 222430141 224527293 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_107 : Covered 558873012475635 224527293 226624445 :=
-  segment valid77 224527293 226624445 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 35 224527293 226624445 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_108 : Covered 558873012475635 226624445 228721597 :=
-  segment valid77 226624445 228721597 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 26 226624445 228721597 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_109 : Covered 558873012475635 228721597 230818749 :=
-  segment valid77 228721597 230818749 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 228721597 230818749 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_110 : Covered 558873012475635 230818749 232915901 :=
-  segment valid77 230818749 232915901 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 230818749 232915901 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_111 : Covered 558873012475635 232915901 235013053 :=
-  segment valid77 232915901 235013053 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 27 232915901 235013053 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_112 : Covered 558873012475635 235013053 237110205 :=
-  segment valid77 235013053 237110205 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 235013053 237110205 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_113 : Covered 558873012475635 237110205 239207357 :=
-  segment valid77 237110205 239207357 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 237110205 239207357 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_114 : Covered 558873012475635 239207357 241304509 :=
-  segment valid77 239207357 241304509 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 239207357 241304509 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_115 : Covered 558873012475635 241304509 243401661 :=
-  segment valid77 241304509 243401661 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 241304509 243401661 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_116 : Covered 558873012475635 243401661 245498813 :=
-  segment valid77 243401661 245498813 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 24 243401661 245498813 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_117 : Covered 558873012475635 245498813 247595965 :=
-  segment valid77 245498813 247595965 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 245498813 247595965 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_118 : Covered 558873012475635 247595965 249693117 :=
-  segment valid77 247595965 249693117 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 247595965 249693117 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_119 : Covered 558873012475635 249693117 251790269 :=
-  segment valid77 249693117 251790269 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 30 249693117 251790269 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_120 : Covered 558873012475635 251790269 253887421 :=
-  segment valid77 251790269 253887421 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 251790269 253887421 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_121 : Covered 558873012475635 253887421 255984573 :=
-  segment valid77 253887421 255984573 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 253887421 255984573 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_122 : Covered 558873012475635 255984573 258081725 :=
-  segment valid77 255984573 258081725 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 29 255984573 258081725 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_123 : Covered 558873012475635 258081725 260178877 :=
-  segment valid77 258081725 260178877 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 258081725 260178877 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_124 : Covered 558873012475635 260178877 262276029 :=
-  segment valid77 260178877 262276029 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 23 260178877 262276029 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_125 : Covered 558873012475635 262276029 264373181 :=
-  segment valid77 262276029 264373181 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 23 262276029 264373181 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_126 : Covered 558873012475635 264373181 266470333 :=
-  segment valid77 264373181 266470333 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 23 264373181 266470333 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_127 : Covered 558873012475635 266470333 268567485 :=
-  segment valid77 266470333 268567485 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 28 266470333 268567485 (by decide) (by decide) (by decide +kernel)
 
 private theorem part77_128 : Covered 558873012475635 268567485 270393675 :=
-  segment valid77 268567485 270393675 (by decide) (by decide) (by decide +kernel)
+  segmentPrefix valid77 31 268567485 270393675 (by decide) (by decide) (by decide +kernel)
 
 theorem cover77 : Covered 558873012475635 132029 270393675 :=
   (join (join (join (join (join (join (join (join part77_0 part77_1) (join part77_2 part77_3)) (join (join part77_4 part77_5) (join part77_6 part77_7))) (join (join (join part77_8 part77_9) (join part77_10 part77_11)) (join (join part77_12 part77_13) (join part77_14 part77_15)))) (join (join (join (join part77_16 part77_17) (join part77_18 part77_19)) (join (join part77_20 part77_21) (join part77_22 part77_23))) (join (join (join part77_24 part77_25) (join part77_26 part77_27)) (join (join part77_28 part77_29) (join part77_30 part77_31))))) (join (join (join (join (join part77_32 part77_33) (join part77_34 part77_35)) (join (join part77_36 part77_37) (join part77_38 part77_39))) (join (join (join part77_40 part77_41) (join part77_42 part77_43)) (join (join part77_44 part77_45) (join part77_46 part77_47)))) (join (join (join (join part77_48 part77_49) (join part77_50 part77_51)) (join (join part77_52 part77_53) (join part77_54 part77_55))) (join (join (join part77_56 part77_57) (join part77_58 part77_59)) (join (join part77_60 part77_61) (join part77_62 part77_63)))))) (join (join (join (join (join (join part77_64 part77_65) (join part77_66 part77_67)) (join (join part77_68 part77_69) (join part77_70 part77_71))) (join (join (join part77_72 part77_73) (join part77_74 part77_75)) (join (join part77_76 part77_77) (join part77_78 part77_79)))) (join (join (join (join part77_80 part77_81) (join part77_82 part77_83)) (join (join part77_84 part77_85) (join part77_86 part77_87))) (join (join (join part77_88 part77_89) (join part77_90 part77_91)) (join (join part77_92 part77_93) (join part77_94 part77_95))))) (join (join (join (join (join part77_96 part77_97) (join part77_98 part77_99)) (join (join part77_100 part77_101) (join part77_102 part77_103))) (join (join (join part77_104 part77_105) (join part77_106 part77_107)) (join (join part77_108 part77_109) (join part77_110 part77_111)))) (join (join (join (join part77_112 part77_113) (join part77_114 part77_115)) (join (join part77_116 part77_117) (join part77_118 part77_119))) (join (join (join part77_120 part77_121) (join part77_122 part77_123)) (join (join part77_124 part77_125) (join part77_126 part77_127))))))) part77_128)
