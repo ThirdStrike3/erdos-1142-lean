@@ -25,7 +25,7 @@ struct Checker {
     void read() {
         unsigned c, f;
         if (!(std::cin >> first >> stop >> stride >> c >> f) ||
-            !first || stop <= first || !stride || c != 6 || f < packed)
+            !first || stop <= first || !stride || (c != 6 && c != 7) || f < packed)
             throw std::runtime_error("bad plan header");
         columns.resize(c);
         for (auto& column : columns) {

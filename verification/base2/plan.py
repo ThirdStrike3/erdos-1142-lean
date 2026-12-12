@@ -42,6 +42,8 @@ def plan(bit, skip, span, cap):
     first, stop, m = interval(bit, skip, span)
     table = rows(bit, first, m, cap)
     wheel = (2, 131, 139, 149, 163, 197)
+    if bit >= 121:
+        wheel += (179,)
     stride = prod(wheel)
     columns = []
     for p in wheel:
@@ -54,7 +56,7 @@ def plan(bit, skip, span, cap):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bit", type=int, choices=range(114, 121))
+    parser.add_argument("bit", type=int, choices=range(114, 128))
     parser.add_argument("--skip", type=int, default=0)
     parser.add_argument("--span", type=int, default=0)
     parser.add_argument("--cap", type=int, default=2000, choices=(200, 467, 2000))

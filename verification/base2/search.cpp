@@ -66,6 +66,7 @@ struct Search {
     U first, stop, stride = 1, limit;
     unsigned k, modulus_limit;
     bool alternate;
+    bool upper_is_2p128;
     std::vector<Row> rows;
     std::vector<unsigned> wheel;
     std::vector<std::vector<std::vector<U>>> steps;
@@ -75,9 +76,14 @@ struct Search {
 
     Search(unsigned bit, unsigned cap, U leaf_limit, bool alt,
            U skip = 0, U span = 0)
-        : lower(Big(1) << bit), upper(Big(1) << (bit + 1)), m(forced(lower)),
-          limit(leaf_limit), k(bit), modulus_limit(cap), alternate(alt) {
+        : lower(Big(1) << bit), upper(bit == 127 ? ~Big(0) : Big(1) << (bit + 1)), m(forced(lower)),
+          limit(leaf_limit), k(bit), modulus_limit(cap), alternate(alt),
+          upper_is_2p128(bit == 127 && !skip && !span) {
         first = U(lower / m + 1);
+        // 2^128 is not representable. The forced odd product is greater than
+        // one, so (2^128-1)/m and 2^128/m have the same floor.
+        if (bit == 127 && (m <= 1 || m % 2 == 0))
+            throw std::logic_error("2^128 endpoint requires an odd product greater than one");
         stop = U(upper / m + 1);
         if (skip || span) {
             if (!span || skip >= stop - first || span > stop - first - skip)
@@ -224,7 +230,8 @@ struct Search {
         for (unsigned j : wheel) leaves *= rows[j].allowed.size();
         U per_leaf = ((stop - first + stride - 1) / stride + 63) / 64;
         std::cout << "lower_exclusive=" << decimal(lower)
-                  << " upper_inclusive=" << decimal(upper) << " product=" << decimal(m)
+                  << " upper_inclusive="
+                  << (upper_is_2p128 ? "340282366920938463463374607431768211456" : decimal(upper)) << " product=" << decimal(m)
                   << " first=" << first << " stop=" << stop << " stride=" << stride
                   << " leaves=" << leaves << " max_words=" << leaves * per_leaf
                   << " max_modulus=" << modulus_limit << " wheel=";
@@ -246,8 +253,8 @@ int main(int argc, char** argv) {
     if (argc < 3 || argc > 9 || argc == 8)
         throw std::invalid_argument("expected BIT WHEEL_SIZE [LEAF_LIMIT] [ALTERNATE] [ESTIMATE] [MODULUS_LIMIT] [SKIP SPAN]");
     unsigned bit = std::stoul(argv[1]), size = std::stoul(argv[2]);
-    if (bit < 114 || bit > 120 || size < 2 || size > 7)
-        throw std::invalid_argument("expected BIT 114..120 and WHEEL_SIZE 2..7");
+    if (bit < 114 || bit > 127 || size < 2 || size > 7)
+        throw std::invalid_argument("expected BIT 114..127 and WHEEL_SIZE 2..7");
     U limit = argc > 3 ? std::stoull(argv[3]) : 0;
     bool alternate = argc > 4 && std::stoi(argv[4]);
     bool estimate = argc > 5 && std::stoi(argv[5]);
