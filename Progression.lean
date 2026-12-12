@@ -83,19 +83,20 @@ def finalStride : Nat → List Split → Nat
   | stride, [] => stride
   | stride, s :: next => finalStride (stride * s.p) next
 
-theorem cover_sound {filters : List ProgressionRow} {stop first : Nat}
+theorem cover_sound_of (P : Nat → Prop) {filters : List ProgressionRow} {stop first : Nat}
     {leaf : Nat → Nat → Bool} (splits : List Split) {start stride t : Nat}
     (terminal : ∀ a j, first ≤ a → a + finalStride stride splits * j < stop →
-      leaf a (finalStride stride splits) →
+      P (a + finalStride stride splits * j) → leaf a (finalStride stride splits) →
       (∀ row ∈ filters, row.mask.testBit ((a + finalStride stride splits * j) % row.p)) →
       False)
     (lower : first ≤ start) (checks : splitChecks filters stride splits)
     (empty : cover leaf stop splits start stride)
     (lt : start + stride*t < stop)
+    (property : P (start + stride*t))
     (passes : ∀ row ∈ filters, row.mask.testBit ((start + stride*t) % row.p)) : False := by
   induction splits generalizing start stride t with
   | nil =>
-    exact terminal start t lower lt (by simpa [cover, show ¬ stop ≤ start by omega] using empty)
+    exact terminal start t lower lt property (by simpa [cover, show ¬ stop ≤ start by omega] using empty)
       passes
   | cons s next ih =>
     simp only [splitChecks, Bool.and_eq_true, List.any_eq_true,
@@ -113,7 +114,20 @@ theorem cover_sound {filters : List ProgressionRow} {stop first : Nat}
     have rewriteIndex : start + stride * digit start s r + stride * s.p * (t / s.p) =
         start + stride*t := by
       rw [digitValue, Nat.mul_assoc, Nat.add_assoc, ← Nat.mul_add, Nat.mod_add_div]
-    exact ih terminal (by omega) checks child (by rwa [rewriteIndex]) (by rwa [rewriteIndex])
+    exact ih terminal (by omega) checks child (by rwa [rewriteIndex]) (by rwa [rewriteIndex]) (by rwa [rewriteIndex])
+
+theorem cover_sound {filters : List ProgressionRow} {stop first : Nat}
+    {leaf : Nat → Nat → Bool} (splits : List Split) {start stride t : Nat}
+    (terminal : ∀ a j, first ≤ a → a + finalStride stride splits * j < stop →
+      leaf a (finalStride stride splits) →
+      (∀ row ∈ filters, row.mask.testBit ((a + finalStride stride splits * j) % row.p)) →
+      False)
+    (lower : first ≤ start) (checks : splitChecks filters stride splits)
+    (empty : cover leaf stop splits start stride)
+    (lt : start + stride*t < stop)
+    (passes : ∀ row ∈ filters, row.mask.testBit ((start + stride*t) % row.p)) : False := by
+  exact cover_sound_of (fun _ => True) splits (fun a j ha lt _ => terminal a j ha lt)
+    lower checks empty lt trivial passes
 
 /-- The terminal mask is indexed by progression steps. The stored inverse
 translates the initial absolute multiplier to the corresponding mask phase. -/

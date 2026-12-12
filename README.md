@@ -15,11 +15,19 @@ The theorem `exact_relation` proves that the two definitions differ only at 3, 5
 
 [PowerRelations.lean](PowerRelations.lean) proves **without any upper bound** that [A067528](https://oeis.org/A067528) consists of [A100348](https://oeis.org/A100348) together with 5 and 17. For base 3, permitting a difference of 1 adds exactly 4 and 10 to [A067527](https://oeis.org/A067527). For base 5 it adds just 6 to [A067529](https://oeis.org/A067529). These identities leave finiteness open.
 
-Two independent Python searches gave the following **computational bounds**. The exhaustive searches in this table have no Lean certificate. Each starts at $b+1$ and includes its upper endpoint. Both conventions gave the same last term in each row.
+**Base 3 is certified through $3^{43}$ inclusive.** [PowerCover.A067527](Ternary.lean) proves the 20 strict terms are exactly
+
+```text
+5, 6, 8, 14, 16, 20, 22, 26, 32, 40, 46, 50, 56, 70, 110, 140, 260, 470, 1190, 1330
+```
+
+The Lean proof checks small terms through 1,330, then excludes the remaining integers in 37 consecutive bands. [PowerCover.lean](PowerCover.lean) proves the CRT filter and checks explicit proper divisors for sparse surviving bits. [TernarySmall.lean](TernarySmall.lean) proves why trial divisors through 36 suffice in the initial interval.
+
+Two independent Python calculations reached the endpoints below. The extension from $3^{43}$ to $3^{45}$ and the base-4 and base-5 searches are computational results without Lean certificates. Each search starts at $b+1$ and includes its upper endpoint. Both conventions gave the same last term in each row.
 
 | Base | Inclusive endpoint | Strict count | Count allowing 1 | Last term found |
 | --- | ---: | ---: | ---: | ---: |
-| 3 | $3^{43}=328256967394537077627$ | 20 | 22 | 1,330 |
+| 3 | $3^{45}=2954312706550833698643$ | 20 | 22 | 1,330 |
 | 4 | $4^{18}=68719476736$ | 100 | 102 | 5,833,497 |
 | 5 | $5^{20}=95367431640625$ | 66 | 67 | 7,726,572 |
 
@@ -30,11 +38,13 @@ Two independent Python searches gave the following **computational bounds**. The
 Run the following separately from the Lean verification. Compare the first three outputs line by line with the [saved bands](verification/powers). Each hit is a pair containing the integer and a status, with 2 for strict membership and 1 for relaxed membership only. The last command independently enumerates the full ranges and checks the saved hit lists and endpoints.
 
 ```sh
-python3 power_search.py 3 43
+python3 power_search.py 3 45
 python3 power_search.py 4 18
 python3 power_search.py 5 20
 python3 verification/check_powers.py
 ```
+
+To compare all nine generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check only the latest numerical extension and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
 
 ## Verify the proof on main
 
@@ -47,7 +57,7 @@ lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq
 python3 verify.py --replay
 ```
 
-On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 92 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
+On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 104 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
 
 ## How the proof works
 

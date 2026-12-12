@@ -1,0 +1,145 @@
+"""Generate exact Lean coverage above the last known term of A067527."""
+import argparse
+from math import prod
+from pathlib import Path
+
+from power_search import LIMIT, plan, branches, patterns, powers, small_primes
+
+BASE = 3
+END = 43
+GROUPS = [(6,31), (31,35), (35,37)] + [(k,k+1) for k in range(37,END)]
+ROOT = Path(__file__).resolve().parent
+
+
+def witness(n):
+    for p in small_primes():
+        for k, x in enumerate(powers(BASE, n), 1):
+            if x+p < n and (n-x) % p == 0:
+                return p, k
+    raise ValueError(f"no proper divisor found at {n}")
+
+
+def interval(k):
+    lo = 1331 if k == 6 else BASE**k + LIMIT + 1
+    stop = BASE**(k+1) + (1 if k+1 == END else LIMIT+1)
+    return lo, stop
+
+
+def data(k):
+    lo, stop = interval(k)
+    wheel, rows, d = plan(BASE, k, stop-lo, 1 << 23)
+    width = (stop-1-lo)//d + 1
+    if k >= 37:
+        # Stream large bands one progression at a time. A shorter filter
+        # prefix trades bitmap work for explicit proper-divisor witnesses.
+        wheel.sort(key=lambda item: len(item[1]))
+        # Reorder the same factors to balance whole CRT subtrees per decision.
+        if k == 40:
+            wheel[-2], wheel[-1] = wheel[-1], wheel[-2]
+        if k == 41:
+            wheel[-3], wheel[-2] = wheel[-2], wheel[-3]
+        masks = list(patterns(rows[:65], d, width))
+        tiles = [(p, mask % (1 << p), inv, ((width+p-1)//p).bit_length())
+                 for p,inv,mask in masks]
+        hits = []
+        for a in branches(lo, stop, wheel):
+            live = (1 << ((stop-1-a)//d+1))-1
+            for p, inv, mask in masks:
+                live &= mask >> (a*inv % p)
+                if not live:
+                    break
+            while live:
+                j = live.bit_length()-1
+                hits.append((a,j,*witness(a+d*j)))
+                live -= 1 << j
+        return wheel, tiles, hits, width
+    tiles, hits = [], []
+    active = [(a, (1 << ((stop-1-a)//d+1))-1) for a in branches(lo,stop,wheel)]
+    for p, inv, mask in patterns(rows, d, width):
+        if sum(x.bit_count() for _, x in active) <= 2:
+            break
+        reduced = [(a, y) for a,x in active if (y := x & (mask >> (a*inv % p)))]
+        if reduced != active:
+            depth = ((width+p-1)//p).bit_length()
+            tiles.append((p, mask % (1 << p), inv, depth))
+            active = reduced
+    for a, x in active:
+        while x:
+            j = x.bit_length()-1
+            hits.append((a, j, *witness(a+d*j)))
+            x -= 1 << j
+    return wheel, tiles, hits, width
+
+
+def band(k):
+    lo, stop = interval(k)
+    wheel, tiles, hits, width = data(k)
+    lines = [f"namespace Band{k}"]
+    def table(name, kind, items):
+        lines.append(f"private def {name} : List {kind} := [" + ",\n  ".join(items) + "]")
+    table("rs", "ProgressionRow", (f"⟨{p}, {sum(1<<r for r in kept)}, 1⟩" for p, kept in wheel))
+    table("ts", "Tile", (f"⟨⟨{p}, {mask}, {inv}⟩, {depth}⟩" for p,mask,inv,depth in tiles))
+    table("ws", "Hit", (f"⟨{a}, {j}, {p}, {i}⟩" for a,j,p,i in hits))
+    step = 1
+    splits = []
+    for p, kept in wheel:
+        splits.append(f"⟨{p}, {list(kept)}, {pow(step,-1,p)}⟩")
+        step *= p
+    # Bound the volume of big integers retained during one kernel decision.
+    cut = 0
+    while width * prod(len(rs) for _,rs in wheel[cut:]) > 130_000_000 and cut < len(wheel):
+        cut += 1
+    table(f"ss{cut}", "Split", splits[cut:])
+    for level in reversed(range(cut)):
+        lines.append(f"private def ss{level} : List Split := {splits[level]} :: ss{level+1}")
+    lines.append(f"private def check := leaf {stop} ts ws")
+    serial = 0
+    def tree(level, a, d):
+        nonlocal serial
+        name = f"part{serial}"
+        serial += 1
+        call = f"cover check {stop} ss{level} {a} {d}"
+        if level == cut or a >= stop:
+            lines.append(f"private theorem {name} : {call} := by decide +kernel")
+        else:
+            p, kept = wheel[level]
+            children = [tree(level+1, a+d*((r-a)*pow(d,-1,p) % p), d*p) for r in kept]
+            expr = "true"
+            for _, child in reversed(children):
+                expr = f"({child} && {expr})"
+            names = ", ".join(child for child,_ in children)
+            proof = names if len(children)==1 else f"⟨{names}⟩"
+            lines.extend([f"private theorem {name} : {call} := by",
+                          "  apply cover_children", f"  change {expr} = true",
+                          "  simp only [Bool.and_eq_true, and_true]",
+                          f"  exact {proof}"])
+        return name, call
+    tree(0,lo,1)
+    lines.extend([f"theorem empty : EmptyBand 3 {lo} {stop} :=",
+                  f"  certify (K:={k}) (width:={width}) (rs:=rs) (ss:=ss0) (ts:=ts) (ws:=ws)",
+                  "    (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)",
+                  "    (by decide +kernel) (by decide +kernel) (by decide +kernel) part0",
+                  f"end Band{k}", ""])
+    return "\n".join(lines)
+
+
+def source(start, end):
+    return "\n".join(["import PowerCover", "open Sieve", "namespace PowerCover",
+                      "set_option maxRecDepth 8192", "set_option maxHeartbeats 0",
+                      "set_option Elab.async false", "",
+                      *(band(k) for k in range(start,end)), "end PowerCover", ""])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare without writing")
+    args = parser.parse_args()
+    for start, end in GROUPS:
+        path = ROOT / f"TernaryTo{end}.lean"
+        expected = source(start, end).encode()
+        if args.check:
+            if expected != path.read_bytes():
+                raise SystemExit(f"certificate differs: {path.name}")
+            print(f"Checked {path.name}", flush=True)
+        else:
+            path.write_bytes(expected)
