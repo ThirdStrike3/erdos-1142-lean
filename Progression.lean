@@ -3,31 +3,19 @@ import Mathlib.Data.Nat.ModEq
 
 namespace Sieve
 
-/-- A set bit retains the residue. Each cleared residue has a seven-bit exponent. -/
+/-- The inverse lets the kernel reconstruct all forbidden residues. -/
 structure ProgressionRow where
   p : Nat
   mask : Nat
-  code : Nat
+  inv : Nat
 
 def wideCheck (m K : Nat) (row : ProgressionRow) : Bool :=
-  decide (1 < row.p) && (List.range row.p).all fun r =>
-    let k := (row.code >>> (7*r)) % 128
-    row.mask.testBit r || decide (0 < k ∧ k ≤ K ∧ m*r % row.p = 2^k % row.p)
+  maskOK m row.p K row.mask row.inv
 
 theorem widePass {m i K : Nat} {row : ProgressionRow}
     (h : Clear (m*i)) (ht : 2^K + row.p < m*i) (hc : wideCheck m K row) :
     row.mask.testBit (i % row.p) := by
-  simp only [wideCheck, Bool.and_eq_true] at hc
-  obtain ⟨hp, hc⟩ := hc
-  have hp := of_decide_eq_true hp
-  have e := List.all_eq_true.mp hc (i % row.p) (List.mem_range.mpr (Nat.mod_lt _ (by omega)))
-  simp only [Bool.or_eq_true, decide_eq_true_eq] at e
-  rcases e with kept | ⟨hk, hK, eq⟩
-  · exact kept
-  · exfalso
-    apply h row.p _ hp hk (Nat.lt_of_le_of_lt (Nat.add_le_add_right
-      (Nat.pow_le_pow_right (by decide) hK) _) ht)
-    rwa [Nat.mul_mod_mod] at eq
+  exact maskPass h ht hc
 
 theorem wideForce {n K : Nat} {row : ProgressionRow}
     (h : Clear n) (ht : 2^K + row.p < n) (hc : wideCheck 1 K row)

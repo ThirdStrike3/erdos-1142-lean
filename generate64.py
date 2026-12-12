@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from generate import code
-from segments import M, WIDTH, rows, tiled
+from segments import M, WIDTH, sieve, tiled
 
 
 @dataclass(frozen=True)
@@ -51,10 +51,8 @@ def block_prefixes(filters, blocks):
 
 
 def select_rows(band):
-    """Find the shortest prime prefix that empties every block."""
-    candidates = [row for row in rows(band.m, band.k)
-                  if 2**band.k + row[0] < band.m * band.first]
-    return candidates[:max(block_prefixes(candidates, band.blocks()))]
+    """Retain only effective rows, strongest residue density first."""
+    return [row for row, _ in sieve(band.m, band.k, band.first, band.stop)]
 
 
 def generate(band, filters):
@@ -74,18 +72,29 @@ set_option maxHeartbeats 2000000
 def generate_cover(band, filters, q):
     """Emit the filter checks and the joined cover under the given suffix."""
     yield f"def filters{q} : List Row := ["
-    yield ",\n".join(f"  ⟨{p}, {z}, {code(band.m, p, band.k)}, {d}⟩"
+    yield ",\n".join(f"  ⟨{p}, {z}, {pow(band.m, -1, p)}, {d}⟩"
                      for p, z, d in filters) + "]\n"
     yield f"""theorem valid{q} : filters{q}.all (valid {band.m} {band.k} {band.first} {WIDTH}) := by
   decide +kernel
 """
     names = []
     blocks = list(band.blocks())
-    for j, ((a, b), count) in enumerate(zip(blocks, block_prefixes(filters, blocks))):
+    counts = block_prefixes(filters, blocks)
+    full = (band.stop - band.first) // WIDTH
+    for j in range(0, full, 8):
+        group = counts[j:min(j+8, full)]
+        a = blocks[j][0]
+        b = blocks[j+len(group)-1][1]
         name = f"part{q}_{j}"
         names.append(name)
         yield f"""private theorem {name} : Covered {band.m} {a} {b} :=
-  segmentPrefix valid{q} {count} {a} {b} (by decide) (by decide) (by decide +kernel)
+  batchCover valid{q} {a} {group} (by decide) (by decide +kernel)
+"""
+    if full < len(blocks):
+        a, b = blocks[-1]
+        names.append(f"tail{q}")
+        yield f"""private theorem tail{q} : Covered {band.m} {a} {b} :=
+  segmentPrefix valid{q} {counts[-1]} {a} {b} (by decide) (by decide) (by decide +kernel)
 """
     while len(names) > 1:
         pairs = zip(names[::2], names[1::2])

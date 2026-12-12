@@ -25,7 +25,7 @@ class Segments(unittest.TestCase):
             residues = {(inverse * 2**k) % p for k in range(1, K+1)}
             rows.append((p, residues))
             expected.append(live)
-        self.assertEqual(len(rows), 32)
+        self.assertEqual(len(rows), 31)
         self.assertEqual(len(expected[-1]), 49)
         self.assertFalse(any(expected[-1]))
         for j, start in enumerate(range(START, STOP, WIDTH)):

@@ -24,12 +24,9 @@ TERMINAL_COUNTS = {
 
 def row(multiplier, exponent, p):
     inverse = pow(multiplier, -1, p)
-    witnesses = {}
-    for k in range(1, exponent + 1):
-        witnesses.setdefault(pow(2, k, p) * inverse % p, k)
-    code = sum(k << (7 * r) for r, k in witnesses.items())
-    residues = tuple(r for r in range(p) if r not in witnesses)
-    return p, residues, code
+    forbidden = {pow(2, k, p) * inverse % p for k in range(1, exponent + 1)}
+    residues = tuple(r for r in range(p) if r not in forbidden)
+    return p, residues, inverse
 
 
 def ranked_rows(multiplier, exponent):
@@ -42,9 +39,9 @@ def lean_list(values):
 
 
 def lean_row(entry):
-    p, residues, code = entry
+    p, residues, inverse = entry
     mask = sum(1 << r for r in residues)
-    return f"⟨{p}, {mask}, {code}⟩"
+    return f"⟨{p}, {mask}, {inverse}⟩"
 
 
 def critical_source():
@@ -295,7 +292,7 @@ def certificate_sources(bit):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
-    (root / "CriticalPrimes.lean").write_text(critical_source(), encoding="utf-8")
+    (root / "CriticalPrimes.lean").write_bytes(critical_source().encode())
     for bit in BANDS:
         for module, source in certificate_sources(bit):
-            (root / f"{module}.lean").write_text(source, encoding="utf-8")
+            (root / f"{module}.lean").write_bytes(source.encode())

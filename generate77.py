@@ -60,7 +60,7 @@ theorem dvd558873012475635 {n : Nat} (h : Clear n) (lo : 2^66 + 67 < n) :
 """
     yield from generate_cover(BAND, filters, 77)
     yield f"""-- The last filter clears the sole surviving bit of this block.
-example : block 31589309 2097152 (filters77.take 44) = 2^(32333257 - 31589309) := by
+example : block 56755133 2097152 (filters77.take 33) = 2^(57519301 - 56755133) := by
   decide +kernel
 
 private theorem multiplierRange77 (i : Nat) :

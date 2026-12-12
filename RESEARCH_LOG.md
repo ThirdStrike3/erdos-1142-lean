@@ -364,3 +364,11 @@ It measures table validation only. The experiment is saved under
 ## Full replay after the certificate audit
 
 Both classifications hold through 2^116 inclusive. The certificate audit replayed all 90 baseline modules. The updated generators use shorter filter prefixes across all 39 CRT bands and per-block prefixes in six segmented certificates. Total Lean source fell from 6,231,212 to 2,587,939 bytes. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 90 local modules. The classification's audited axioms are propext, Classical.choice and Quot.sound.
+
+## Compact inverse witnesses and grouped block checks through 2^116
+
+Against proof-2p116-audited, the 90 Lean sources total 1,596,957 bytes instead of 2,587,939. Certificate77.lean fell from 39,966 to 8,115 bytes with LF line endings. The bound and all CRT plans are unchanged. No whole-project speedup is inferred from source size.
+
+Sieve.maskPass proves that if the union of the supplied mask and the forbidden bits covers all residues, every Clear multiplier passes. The proof follows a set bit back to an exponent and cancels a checked inverse. ProgressionControls includes a bad inverse and a missing retained residue. This applies to the six segmented tables, all CRT bands and the critical checks for 83, 101 and 107. The early force certificates and the separate 67 boundary controls retain their previous encoding.
+
+The segmented row counts are now 31, 26, 18, 20, 18 and 34. The last band uses 16 groups of eight full blocks plus a short tail. Dropping 271 leaves multiplier 57,519,301. The independent byte sieve checks uniqueness across the band, and Lean checks the exact bit in the affected block. Run python verify.py --replay to reproduce the full verification.

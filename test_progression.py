@@ -80,6 +80,10 @@ class ProgressionTests(unittest.TestCase):
             with self.subTest(bit=bit):
                 _, _, m, exponent, first, stop = band_parameters(bit)
                 rows, splits, _ = band_plan(bit, m, exponent, stop-first)
+                for p, kept, inverse in rows:
+                    self.assertEqual(m * inverse % p, 1)
+                    excluded = powers_by_doubling(p, exponent)
+                    self.assertEqual(kept, tuple(r for r in range(p) if m*r % p not in excluded))
                 split_moduli = tuple(p for p, _, _ in splits)
                 terminal_moduli = tuple(p for p, _, _ in rows[len(splits):])
                 check = survivors_bits if bit >= 89 else survivors

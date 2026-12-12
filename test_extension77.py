@@ -58,7 +58,7 @@ class Extension77(unittest.TestCase):
     def test_independent_sieve_and_regeneration(self):
         band = BAND
         filters = select_rows(band)
-        self.assertEqual((len(filters), filters[-1][0]), (45, 263))
+        self.assertEqual((len(filters), filters[-1][0]), (34, 271))
         self.assertEqual(Path("Certificate77.lean").read_bytes(),
                          "\n".join(generate(filters)).encode())
 
@@ -82,7 +82,7 @@ class Extension77(unittest.TestCase):
                     live[offset::p] = bytes(len(range(offset, size, p)))
                 if step == len(classes) - 1 and 1 in live:
                     before_last += live.count(1)
-                    self.assertEqual(a + live.index(1), 32_333_257)
+                    self.assertEqual(a + live.index(1), 57_519_301)
                 if 1 not in live:
                     break
             else:

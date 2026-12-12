@@ -1,6 +1,6 @@
 """Segmented search on the multipliers of the last forced product."""
 from search import prime
-from generate import code
+from fractions import Fraction
 
 M = 43730115
 START = (2**44 - 1)//M + 1
@@ -22,10 +22,13 @@ def tiled(p, z, depth):
         z |= z << (p << j)
     return z
 
-def sieve():
-    blocks = [(a, min(WIDTH, STOP-a)) for a in range(START, STOP, WIDTH)]
+def sieve(m=M, k=K, first=START, stop=STOP):
+    blocks = [(a, min(WIDTH, stop-a)) for a in range(first, stop, WIDTH)]
     live = [(1 << length)-1 for _, length in blocks]
-    for p,z,d in rows():
+    candidates = sorted(rows(m, k), key=lambda r: (Fraction(r[1].bit_count(), r[0]), r[0]))
+    for p,z,d in candidates:
+        if 2**k + p >= m * first:
+            continue
         t = tiled(p, z, d)
         new = [v & (t >> (a % p)) for v,(a,_) in zip(live, blocks)]
         if new != live:
@@ -33,6 +36,7 @@ def sieve():
             yield (p,z,d), live
         if not any(live):
             return
+    raise ValueError("incomplete sieve")
 
 if __name__ == "__main__":
     for (p,z,d),live in sieve():

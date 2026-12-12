@@ -1,16 +1,50 @@
 import Certificate
 namespace Sieve
 
-/-- One periodic filter, with a packed witness table and a tiling depth. -/
+/-- Residues of inv * 2^k for positive exponents through K. -/
+def forbidden (p inv : Nat) : Nat → Nat
+  | 0 => 0
+  | k+1 => forbidden p inv k ||| 2^((inv * 2^(k+1)) % p)
+
+def maskOK (m p K mask inv : Nat) : Bool :=
+  decide (1 < p ∧ m * inv % p = 1 ∧ (mask ||| forbidden p inv K) = 2^p - 1)
+
+theorem maskPass {m i p K mask inv : Nat}
+    (h : Clear (m*i)) (ht : 2^K + p < m*i) (hc : maskOK m p K mask inv) :
+    mask.testBit (i % p) := by
+  obtain ⟨hp, hi, eq⟩ := of_decide_eq_true hc
+  have allBits : (mask ||| forbidden p inv K).testBit (i % p) := by
+    rw [eq]
+    simp [Nat.mod_lt i (show 0 < p by omega)]
+  rw [Nat.testBit_or, Bool.or_eq_true] at allBits
+  rcases allBits with kept | bad
+  · exact kept
+  exfalso
+  clear eq hc
+  induction K with
+  | zero => simp [forbidden] at bad
+  | succ k ih =>
+    rw [forbidden, Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow,
+        decide_eq_true_eq] at bad
+    rcases bad with prev | e
+    · exact ih (Nat.lt_of_le_of_lt (Nat.add_le_add_right
+        (Nat.pow_le_pow_right (by decide) (Nat.le_succ k)) _) ht) prev
+    apply h p (k+1) hp (by omega) ht
+    calc
+      m*i % p = m*(i%p) % p := (Nat.mul_mod_mod ..).symm
+      _ = m*(inv*2^(k+1)) % p := by rw [← e, Nat.mul_mod_mod]
+      _ = 2^(k+1) % p := by rw [← Nat.mul_assoc, ← Nat.mod_mul_mod, hi, Nat.one_mul]
+
+/-- One periodic filter, with a modular inverse and a tiling depth. -/
 structure Row where
   p : Nat
   z : Nat
-  code : Nat
+  inv : Nat
   depth : Nat
 
 def valid (m k first width : Nat) (r : Row) : Bool :=
   decide (1 < r.p ∧ 2^k + r.p < m * first ∧ width + r.p ≤ r.p * 2^r.depth) &&
-    check m r.p k r.z r.code
+    maskOK m r.p k r.z r.inv
 
 /-- Bit j refers to multiplier a+j. Only the phase of a is needed. -/
 def block (a len : Nat) : List Row → Nat
@@ -33,7 +67,7 @@ theorem survives {m k first width a len j : Nat} {rs : List Row}
     · have := Nat.mod_lt a (show 0 < r.p by omega)
       omega
     · rw [Nat.mod_add_mod]
-      exact passes h hp (Nat.lt_of_lt_of_le ht (Nat.mul_le_mul_left m (by omega))) hc
+      exact maskPass h (Nat.lt_of_lt_of_le ht (Nat.mul_le_mul_left m (by omega))) hc
 
 def Covered (m a b : Nat) : Prop :=
   ∀ i, a ≤ i → i < b → Clear (m*i) → False
@@ -61,5 +95,24 @@ theorem join {m a b c : Nat} (left : Covered m a b) (right : Covered m b c) :
   by_cases e : i < b
   · exact left i lo e h
   · exact right i (by omega) hi h
+
+/-- Each full block retains its own prefix length. -/
+def batch (rs : List Row) (w a : Nat) : List Nat → Bool
+  | [] => true
+  | n :: ns => decide (block a w (rs.take n) = 0) && batch rs w (a+w) ns
+
+theorem batchCover {m k first w : Nat} {rs : List Row}
+    (ok : rs.all (valid m k first w)) (a : Nat) (ns : List Nat)
+    (ha : first ≤ a) (hz : batch rs w a ns) : Covered m a (a+ns.length*w) := by
+  induction ns generalizing a with
+  | nil =>
+    intro i lo hi
+    simp at hi
+    omega
+  | cons n ns ih =>
+    rw [batch, Bool.and_eq_true, decide_eq_true_eq] at hz
+    rw [List.length_cons, Nat.succ_mul, show a + (ns.length*w+w) = a+w+ns.length*w by omega]
+    exact join (segmentPrefix ok n a (a+w) ha (by omega) (by simpa using hz.1))
+      (ih (a+w) (by omega) hz.2)
 
 end Sieve
