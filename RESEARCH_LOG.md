@@ -232,3 +232,8 @@ The complete project replay for this band is still pending.
 
 The Lean theorem `Erdos1142.classification114` establishes both finite classifications through 2^114 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 53 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
 The five adjoining certificates retain their tested CRT plans. The remaining project replay gap is (2^114, 2^128].
+
+## Replayed through 2^115 inclusive
+
+The Lean theorem `Erdos1142.classification115` establishes both finite classifications through 2^115 inclusive. The pinned Lean 4.30.0 and Mathlib build passed 17 tests and replayed all 54 local modules. Its axiom dependencies are propext, Classical.choice, and Quot.sound. The source includes deterministic generators and the complete replay log.
+The adjoining band uses the tested CRT split on 2, 131, 139 and 149. The remaining project replay gap is (2^115, 2^128].

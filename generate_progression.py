@@ -8,7 +8,7 @@ MODULI = tuple(p for p in range(2, 470)
                if all(p % d for d in range(2, isqrt(p) + 1)))
 BASE = 558873012475635
 CRITICAL = (83, 101, 107)
-BANDS = range(77, 114)
+BANDS = range(77, 115)
 EXTRA_SPLITS = {109: 7, 110: 17, 111: 17, 112: 41, 113: 149}
 
 
