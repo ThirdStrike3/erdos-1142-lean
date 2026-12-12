@@ -1,0 +1,43 @@
+{"base": 3, "k": 0, "lo": 4, "hi": 470, "hits": [[4, 1], [5, 2], [6, 2], [8, 2], [10, 1], [14, 2], [16, 2], [20, 2], [22, 2], [26, 2], [32, 2], [40, 2], [46, 2], [50, 2], [56, 2], [70, 2], [110, 2], [140, 2], [260, 2], [470, 2]]}
+{"base": 3, "k": 1, "lo": 471, "hi": 476, "stride": 2, "leaves": 1, "positions": 3, "trial": 0, "hits": []}
+{"base": 3, "k": 2, "lo": 477, "hi": 494, "stride": 2, "leaves": 1, "positions": 9, "trial": 0, "hits": []}
+{"base": 3, "k": 3, "lo": 495, "hi": 548, "stride": 2, "leaves": 1, "positions": 27, "trial": 0, "hits": []}
+{"base": 3, "k": 4, "lo": 549, "hi": 710, "stride": 10, "leaves": 1, "positions": 17, "trial": 0, "hits": []}
+{"base": 3, "k": 5, "lo": 711, "hi": 1196, "stride": 10, "leaves": 1, "positions": 48, "trial": 2, "hits": [[1190, 2]]}
+{"base": 3, "k": 6, "lo": 1197, "hi": 2654, "stride": 70, "leaves": 1, "positions": 20, "trial": 1, "hits": [[1330, 2]]}
+{"base": 3, "k": 7, "lo": 2655, "hi": 7028, "stride": 70, "leaves": 1, "positions": 63, "trial": 0, "hits": []}
+{"base": 3, "k": 8, "lo": 7029, "hi": 20150, "stride": 70, "leaves": 1, "positions": 187, "trial": 0, "hits": []}
+{"base": 3, "k": 9, "lo": 20151, "hi": 59516, "stride": 70, "leaves": 1, "positions": 563, "trial": 0, "hits": []}
+{"base": 3, "k": 10, "lo": 59517, "hi": 177614, "stride": 70, "leaves": 1, "positions": 1687, "trial": 0, "hits": []}
+{"base": 3, "k": 11, "lo": 177615, "hi": 531908, "stride": 70, "leaves": 1, "positions": 5061, "trial": 0, "hits": []}
+{"base": 3, "k": 12, "lo": 531909, "hi": 1594790, "stride": 70, "leaves": 1, "positions": 15184, "trial": 0, "hits": []}
+{"base": 3, "k": 13, "lo": 1594791, "hi": 4783436, "stride": 70, "leaves": 1, "positions": 45552, "trial": 0, "hits": []}
+{"base": 3, "k": 14, "lo": 4783437, "hi": 14349374, "stride": 70, "leaves": 1, "positions": 136657, "trial": 0, "hits": []}
+{"base": 3, "k": 15, "lo": 14349375, "hi": 43047188, "stride": 70, "leaves": 1, "positions": 409968, "trial": 0, "hits": []}
+{"base": 3, "k": 16, "lo": 43047189, "hi": 129140630, "stride": 1190, "leaves": 1, "positions": 72347, "trial": 1, "hits": []}
+{"base": 3, "k": 17, "lo": 129140631, "hi": 387420956, "stride": 1190, "leaves": 1, "positions": 217042, "trial": 1, "hits": []}
+{"base": 3, "k": 18, "lo": 387420957, "hi": 1162261934, "stride": 22610, "leaves": 1, "positions": 34270, "trial": 0, "hits": []}
+{"base": 3, "k": 19, "lo": 1162261935, "hi": 3486784868, "stride": 22610, "leaves": 1, "positions": 102810, "trial": 0, "hits": []}
+{"base": 3, "k": 20, "lo": 3486784869, "hi": 10460353670, "stride": 22610, "leaves": 1, "positions": 308428, "trial": 0, "hits": []}
+{"base": 3, "k": 21, "lo": 10460353671, "hi": 31381060076, "stride": 22610, "leaves": 1, "positions": 925286, "trial": 0, "hits": []}
+{"base": 3, "k": 22, "lo": 31381060077, "hi": 94143179294, "stride": 655690, "leaves": 7, "positions": 670034, "trial": 1, "hits": []}
+{"base": 3, "k": 23, "lo": 94143179295, "hi": 282429536948, "stride": 655690, "leaves": 6, "positions": 1722945, "trial": 1, "hits": []}
+{"base": 3, "k": 24, "lo": 282429536949, "hi": 847288609910, "stride": 655690, "leaves": 5, "positions": 4307365, "trial": 0, "hits": []}
+{"base": 3, "k": 25, "lo": 847288609911, "hi": 2541865828796, "stride": 20326390, "leaves": 24, "positions": 2000839, "trial": 0, "hits": []}
+{"base": 3, "k": 26, "lo": 2541865828797, "hi": 7625597485454, "stride": 20326390, "leaves": 15, "positions": 3751575, "trial": 0, "hits": []}
+{"base": 3, "k": 27, "lo": 7625597485455, "hi": 22876792455428, "stride": 20326390, "leaves": 8, "positions": 6002520, "trial": 0, "hits": []}
+{"base": 3, "k": 28, "lo": 22876792455429, "hi": 68630377365350, "stride": 874034770, "leaves": 45, "positions": 2355645, "trial": 0, "hits": []}
+{"base": 3, "k": 29, "lo": 68630377365351, "hi": 205891132095116, "stride": 874034770, "leaves": 28, "positions": 4397193, "trial": 0, "hits": []}
+{"base": 3, "k": 30, "lo": 205891132095117, "hi": 617673396284414, "stride": 874034770, "leaves": 13, "positions": 6124664, "trial": 0, "hits": []}
+{"base": 3, "k": 31, "lo": 617673396284415, "hi": 1853020188852308, "stride": 874034770, "leaves": 12, "positions": 16960609, "trial": 0, "hits": []}
+{"base": 3, "k": 32, "lo": 1853020188852309, "hi": 5559060566555990, "stride": 46323842810, "leaves": 231, "positions": 18480667, "trial": 0, "hits": []}
+{"base": 3, "k": 33, "lo": 5559060566555991, "hi": 16677181699667036, "stride": 46323842810, "leaves": 200, "positions": 48001721, "trial": 1, "hits": []}
+{"base": 3, "k": 34, "lo": 16677181699667037, "hi": 50031545099000174, "stride": 46323842810, "leaves": 171, "positions": 123124418, "trial": 4, "hits": []}
+{"base": 3, "k": 35, "lo": 50031545099000175, "hi": 150094635296999588, "stride": 3288992839510, "leaves": 5184, "positions": 157716066, "trial": 0, "hits": []}
+{"base": 3, "k": 36, "lo": 150094635296999589, "hi": 450283905890997830, "stride": 3288992839510, "leaves": 4284, "positions": 391004468, "trial": 4, "hits": []}
+{"base": 3, "k": 37, "lo": 450283905890997831, "hi": 1350851717672992556, "stride": 3288992839510, "leaves": 3456, "positions": 946296508, "trial": 8, "hits": []}
+{"base": 3, "k": 38, "lo": 1350851717672992557, "hi": 4052555153018976734, "stride": 3288992839510, "leaves": 2700, "positions": 2217882394, "trial": 14, "hits": []}
+{"base": 3, "k": 39, "lo": 4052555153018976735, "hi": 12157665459056929268, "stride": 259830434321290, "leaves": 80640, "positions": 2515471777, "trial": 11, "hits": []}
+{"base": 3, "k": 40, "lo": 12157665459056929269, "hi": 36472996377170786870, "stride": 259830434321290, "leaves": 54756, "positions": 5124150587, "trial": 21, "hits": []}
+{"base": 3, "k": 41, "lo": 36472996377170786871, "hi": 109418989131512359676, "stride": 303745437305170, "leaves": 38304, "positions": 9198898037, "trial": 25, "hits": []}
+{"base": 3, "k": 42, "lo": 109418989131512359677, "hi": 328256967394537077627, "stride": 303745437305170, "leaves": 17094, "positions": 12315629931, "trial": 28, "hits": []}

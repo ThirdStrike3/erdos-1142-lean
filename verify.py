@@ -18,9 +18,9 @@ os.environ["MATHLIB_CACHE_DIR"] = str(tools / "cache")
 subprocess.run([sys.executable, "-m", "unittest", "-v"], check=True)
 subprocess.run(["lake", "build"], check=True)
 if "--replay" in sys.argv:
-    subprocess.run(["lake", "env", "leanchecker", "-v", "Sieve", "Certificate",
+    subprocess.run(["lake", "env", "leanchecker", "-v", "PowerRelations", "Sieve", "Certificate",
                     "Segment", "Certificate52", "Certificate53", "Certificate59",
                     "Certificate61", "Extension64", "Certificate66", "Certificate77",
                     "Progression", "CriticalPrimes", "TargetReductions", "ProgressionFast", "ProgressionControls",
-                    *(module for bit in BANDS for module in certificate_modules(bit)), "Proof"],
+                    *(module for bit in BANDS for module in certificate_modules(bit)), "Proof", "RepresentationCounts"],
                    check=True)

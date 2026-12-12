@@ -11,6 +11,31 @@ For each integer $n>2$, consider every difference $n-2^k$ with $k$ a positive in
 
 The theorem `exact_relation` proves that the two definitions differ only at 3, 5 and 9, without an upper bound.
 
+## Additional bases and counting sequences
+
+[PowerRelations.lean](PowerRelations.lean) proves **without any upper bound** that [A067528](https://oeis.org/A067528) consists of [A100348](https://oeis.org/A100348) together with 5 and 17. For base 3, permitting a difference of 1 adds exactly 4 and 10 to [A067527](https://oeis.org/A067527). For base 5 it adds just 6 to [A067529](https://oeis.org/A067529). These identities leave finiteness open.
+
+Two independent Python searches gave the following **computational bounds**. The exhaustive searches in this table have no Lean certificate. Each starts at $b+1$ and includes its upper endpoint. Both conventions gave the same last term in each row.
+
+| Base | Inclusive endpoint | Strict count | Count allowing 1 | Last term found |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | $3^{43}=328256967394537077627$ | 20 | 22 | 1,330 |
+| 4 | $4^{18}=68719476736$ | 100 | 102 | 5,833,497 |
+| 5 | $5^{20}=95367431640625$ | 66 | 67 | 7,726,572 |
+
+[RepresentationCounts.lean](RepresentationCounts.lean) proves that for $n\ge 4$, [A397307](https://oeis.org/A397307) attains $\lfloor\log_2(n-2)\rfloor$ exactly at members of A067526. For $105<n\le 2^{116}$ both A397307 and [A109925](https://oeis.org/A109925) are strictly below that quantity. The second count includes exponent zero.
+
+### Reproduce the additional searches
+
+Run the following separately from the Lean verification. Compare the first three outputs line by line with the [saved bands](verification/powers). Each hit is a pair containing the integer and a status, with 2 for strict membership and 1 for relaxed membership only. The last command independently enumerates the full ranges and checks the saved hit lists and endpoints.
+
+```sh
+python3 power_search.py 3 43
+python3 power_search.py 4 18
+python3 power_search.py 5 20
+python3 verification/check_powers.py
+```
+
 ## Verify the proof on main
 
 Install Git, [Lean via elan](https://lean-lang.org/install/) and Python 3.10 or newer. The project pins Lean and Mathlib to 4.30.0. From a fresh checkout run
@@ -22,7 +47,7 @@ lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq
 python3 verify.py --replay
 ```
 
-On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 90 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
+On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 92 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
 
 ## How the proof works
 
@@ -50,7 +75,7 @@ Python proposes witnesses. Lean checks them using `decide +kernel`. The [researc
 
 ## Releases and citation
 
-**[Download or cite the cleaned source on Zenodo](https://doi.org/10.5281/zenodo.25127567)** for [commit `66be43c`](https://github.com/ThirdStrike3/erdos-1142-lean/commit/66be43ca9e68e237b5f3660cae010735b774aefd). To reproduce this snapshot after cloning, run `git switch --detach 66be43c`. All 17 tests passed on Windows. The archive includes checksums and the kernel replay log for the parent commit, whose 90 Lean files are byte-for-byte identical.
+**[Download or cite the earlier base-2 snapshot on Zenodo](https://doi.org/10.5281/zenodo.25127567)** for [commit `66be43c`](https://github.com/ThirdStrike3/erdos-1142-lean/commit/66be43ca9e68e237b5f3660cae010735b774aefd). To reproduce this snapshot after cloning, run `git switch --detach 66be43c`. All 17 tests passed on Windows. The archive includes checksums and the kernel replay log for the parent commit, whose 90 Lean files are byte-for-byte identical.
 
 The [compact release](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/proof-2p116-compact) passed 17 Python tests and kernel replay of all 90 modules. [Zenodo 25127513](https://doi.org/10.5281/zenodo.25127513) contains its source ZIP, [complete replay log](https://zenodo.org/records/25127513/files/erdos-116-compact-replay.log) and SHA-256 checksums. That log covers commit `9773bfd`. For a Windows checkout of that historical tag, use LF line endings and Python UTF-8 mode.
 
