@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{13 December 2026 \quad\textbullet\quad Version 2}
+\date{13 December 2026 \quad\textbullet\quad Version 3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -663,8 +663,12 @@ In the other two phases $j=2,4\pmod6$ the least positive
 witness exponents are $1,5$ respectively.
 
 Consequently the third prime $r$ must witness every
-$j\equiv6\pmod{12}$. The resultants for $j=6,18$ leave 24
-candidate primes after excluding $2,3,5$, with maximum $829$.
+$j\equiv6\pmod{12}$. All differences are odd, so $r\ne2$.
+For $3$ to supply any witness, $b$ must be $2$ modulo $3$.
+Together with $b\equiv2,3\pmod5$ and $b\ge5$, this would
+give the pair $\{3,5\}$ by Theorem~\ref{thm:pairs}.
+The primes in a triple are distinct, so $r\ne5$. The resultants
+for $j=6,18$ leave 24 candidate primes, with maximum $829$.
 For each candidate $r$, the certificate checks all initial
 eligible exponents and one full period $\operatorname{lcm}(12,r-1)$
 on that progression. It discards $b\equiv3,5\pmod7$, which
@@ -759,11 +763,42 @@ other prime below $q$ divides $b$, hence divides none of the
 differences. No cover using only primes less than $q$ works.
 \end{proof}
 
-The new classification uses exact integer arithmetic in
-\texttt{classify\_three\_prime.py}. It checks the nonzero
-resultants, factors their absolute values, tests common roots,
-and regenerates the residue CSV. The classification in this
-section has yet to be formalized in Lean. The accompanying Lean
-sources and their previously replayed statements are unchanged.
+\section{Verification scope}
+
+For item 1 of Theorem~\ref{thm:all-triples}, the Lean companion
+proves the cover criterion in both directions under the branch
+hypotheses. In \texttt{CoverJointResultant.lean}, evaluating the
+integer polynomial B\'ezout identity shows that a common witness
+divisor divides the corresponding resultant. A separate checked
+certificate in \texttt{CoverJoint6\_18.lean} proves the 24-prime
+restriction from all 85 eligible pairs of witness exponents at
+6 and 18. The certificate checks integer B\'ezout identities,
+the factorization of their common nonzero multiple, and primality
+of its factors.
+
+The theorem \texttt{covers\_five\_iff\_auxiliary\_row} applies to
+$b\ge5$ with $b\bmod5\in\{2,3\}$ and no cover $\{5,7\}$.
+It takes primes $q>7$ and $r\notin\{3,5\}$, with a proper
+witness from $q$ at $j=2$. It proves that $\{5,q,r\}$ covers
+the base precisely for the 22 entries of Table~\ref{tab:five}.
+The proof checks eligibility at the first representative of
+every covered phase and preserves it on each repeat. Properness
+at $j=2$ provides the threshold for $q$ even when $q>b$.
+The reductions from the genuine-cover hypotheses to these
+branch hypotheses are given in the proof of the theorem above.
+
+The exact standalone computation for the other branches is
+\texttt{classify\_three\_prime.py}, together with the Section~9
+certificate. The former checks nonzero resultants, factors
+their absolute values, tests common roots, and regenerates the
+64-row CSV. An independent direct period test checks these rows
+and tests each prime removal. The global three-prime
+classification remains partly formalized.
+
+The companion replay checks all 21 Lean modules with Lean 4.30.0
+and the pinned Mathlib revision. The new axiom audits use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The manuscript archive includes sources, deterministic certificate
+generators, the residue data, and the replay log.
 
 \end{document}

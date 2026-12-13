@@ -69,6 +69,72 @@ python3 check_three_prime_residues.py
 
 The argument and its arithmetic checks for completeness appear in the
 Version 2 manuscript. The independent check verifies the listed finite
-rows and does not certify completeness on its own. The new classification
-has yet to be formalized in Lean. The Lean files and companion replay
-log are identical to Version 1.
+rows and does not certify completeness on its own. The branch containing 5 is now checked in Lean under the branch
+hypotheses described below. The remaining three-prime cases use
+standalone exact arithmetic.
+
+## Joint witnesses at exponents 6 and 18
+
+`CoverJointResultant.lean` proves that a common witness divisor
+divides the resultant of the two witness polynomials. It uses the
+integer polynomial Bézout identity in Mathlib and also exposes the
+theorem for proper witnesses in the sense of `Covers`.
+
+`CoverJoint6_18.lean` proves that a prime other than 2, 3, and 5
+giving witnesses at both 6 and 18 lies in the explicit list of 24
+candidate primes. Its 85 Bézout identities are checked over the
+integers. They yield a shared nonzero multiple whose factorization
+and factors' primality are checked in Lean. The exact-witness
+interface in `CoverJointWitness.lean` discharges the exclusion of 2
+by parity. Its branch theorem proves that 5 and the prime greater
+than 7 witnessing exponent 2 both miss exponents 6 and 18. In a
+three-prime cover the auxiliary prime must then supply both
+witnesses. The theorem takes the auxiliary prime's exclusions of
+3 and 5 as hypotheses.
+
+Regenerate the source with `python3 generate_joint_6_18.py` (SymPy
+1.14). The independent standard-library check
+`python3 check_joint_6_18.py` computes the 85 Sylvester determinants
+and includes candidate deletion and insertion controls. Neither
+Python tool is needed to elaborate the Lean proofs. The companion
+`verify.sh` runs the independent check and kernel-replays all three
+new modules. The three modules described below check the further reduction
+from 24 candidates to six by periodic coverage.
+
+For a checkout with a partial Mathlib cache, fetch the additional
+pinned dependency with
+`lake exe cache get Mathlib.RingTheory.Polynomial.Resultant.Basic`.
+If the cache is unavailable, run
+`lake build +Mathlib.RingTheory.Polynomial.Resultant.Basic`
+from the pinned Lean project before invoking the companion replay.
+
+`joint-companion-replay.log` records the full 18-module replay.
+`joint-resultant-replay.log` records the targeted replay after
+making both polynomial degree arguments explicit.
+
+## Six auxiliary primes for the branch containing 5
+
+`CoverFiveProgression.lean` shows that 5 and the prime greater than
+7 supplying exponent 2 miss every exponent congruent to 6 modulo
+12. It proves a reusable period-lifting theorem that preserves
+eligibility of the witness exponent.
+
+`CoverFiveAuxiliary.lean` checks the finite exclusion and coverage
+tables. It proves that exactly the six auxiliary primes
+7, 11, 17, 19, 23 and 73 occur in the 22 allowed rows.
+`CoverFiveBranch.lean` proves the equivalence between a row and a
+cover under the stated branch hypotheses. These include a proper
+witness at exponent 2 from a prime greater than 7, a base congruent
+to 2 or 3 modulo 5, exclusion of the pair {5,7}, and an auxiliary
+prime distinct from 3 and 5. The proof checks strict properness
+even when the prime at exponent 2 exceeds the base.
+
+Regenerate the finite Lean obligations with
+`python3 generate_five_progression.py`. The standalone
+`python3 check_five_progression.py` uses rolling modular powers
+to replay a prefix and a full period for every candidate residue
+and exercises the strict threshold and exponent eligibility controls.
+Both Python scripts are separate from the kernel proof.
+
+For Version 3, `v3-companion-replay.log` records the full 21-module
+replay and the standalone regeneration and comparison of the 64-row CSV.

@@ -18,11 +18,18 @@ python3 "$src/check_independent.py"
 python3 "$src/check_optimal_sets.py"
 python3 "$src/check_avoiding_57.py"
 python3 "$src/check_unbounded.py"
+python3 "$src/check_joint_6_18.py"
+python3 "$src/check_five_progression.py"
+mkdir "$build/standalone"
+cp "$src"/{classify_three_prime.py,check_five_branch.py,check_optimal_sets.py} "$build/standalone/"
+python3 "$build/standalone/classify_three_prime.py"
+cmp "$src/finite-7-without-5.csv" "$build/standalone/finite-7-without-5.csv"
+python3 "$src/check_three_prime_residues.py"
 lake env bash -ec '
     src=$1
     build=$2
     export LEAN_PATH="$build:$LEAN_PATH"
-    modules=(PowerRelations ModularCovers CoverBezout CoverTables CoverClassification CoverFamilies Audit CoverWithout57 CoverAvoiding57Lower CoverSharedEarly CoverStructural CoverShared45 CoverThreeAnchors CoverAnchorMinimal CoverUnbounded)
+    modules=(PowerRelations ModularCovers CoverBezout CoverTables CoverClassification CoverFamilies Audit CoverWithout57 CoverAvoiding57Lower CoverSharedEarly CoverStructural CoverShared45 CoverThreeAnchors CoverAnchorMinimal CoverUnbounded CoverJoint6_18 CoverJointWitness CoverJointResultant CoverFiveProgression CoverFiveAuxiliary CoverFiveBranch)
     for module in "${modules[@]}"; do
         lean --root="$src" -o "$build/$module.olean" "$src/$module.lean"
     done

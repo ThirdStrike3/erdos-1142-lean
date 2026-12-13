@@ -7,7 +7,7 @@ private theorem reducePower {b p T j r t : Nat} (h : b^T ≡ 1 [MOD p])
   rw [e,pow_add,pow_mul]
   simpa using (h.pow t).mul_left (b^r)
 
-private theorem qCycle {b q : Nat} (h : b^2 + 1 ≡ b [MOD q]) :
+theorem qCycle {b q : Nat} (h : b^2 + 1 ≡ b [MOD q]) :
     b^6 ≡ 1 [MOD q] ∧ b^4 + 1 ≡ b^5 [MOD q] := by
   have h' := (h.mul_right b).add_right 1
   have three : b^3 + 1 ≡ 0 [MOD q] := by

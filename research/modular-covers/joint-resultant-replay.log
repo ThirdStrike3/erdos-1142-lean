@@ -1,0 +1,4 @@
+'ModularCovers.dvd_resultant_of_common_value_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.dvd_witness_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.dvd_resultant_of_two_properWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverJointResultant

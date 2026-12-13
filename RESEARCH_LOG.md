@@ -519,3 +519,59 @@ on the earlier pair classification, resultant computation and
 Chinese remainder construction. No numerical classification bound
 changed. A next formalization target is a reusable checked
 certificate for joint witnesses and periodic coverage.
+
+### Lean reduction from joint witnesses at 6 and 18
+
+The manuscript companion now checks the 85 integer Bézout identities
+for eligible exponents below 6 and 18. Each gives divisibility of one
+explicit nonzero integer. Its checked factorization implies that an
+auxiliary prime other than 2, 3 and 5 is in a list of 24 primes.
+The branch theorem derives both witnesses from a cover with 5 and
+a prime greater than 7 serving exponent 2. It preserves strict
+properness and discharges the exclusion of 2 by parity. The
+standalone determinant check agrees with the listed candidates and
+rejects a deleted or inserted entry. The periodic reduction to six
+auxiliary primes is a separate step.
+
+The general joint-witness theorem evaluates Mathlib's integer
+polynomial Bézout identity for the resultant. The full companion
+replay passed for all 18 modules under Lean 4.30.0 and the pinned
+Mathlib revision. The resultant module was replayed again after
+making both degree arguments explicit. The new axiom audits list
+only propext, Classical.choice and Quot.sound. The Cloud cache
+request failed with HTTP 403, so the missing Mathlib dependencies
+were built locally.
+
+### Lean classification of the six auxiliary primes in the five branch
+
+The companion proves both directions of the cover criterion under
+the five-branch hypotheses. The primes 5 and q > 7, where q
+supplies exponent 2, cannot witness any exponent congruent to 6
+modulo 12. The 24-prime candidate table is filtered by finite
+exponents through 78. For the resulting 22 residue rows, a
+period check supplies an eligible exponent at the smallest
+representative of each phase. These witnesses repeat, and Lean
+proves strict properness using the growth of the differences.
+The proper witness at exponent 2 supplies the threshold for q,
+including when q is larger than the base. The pair {5,7} excludes
+the primitive residues of 7 in this branch. A separate rolling
+modular test checks all candidate residues through complete
+periods. The branch avoiding 5 still uses the standalone exact
+certificate from the manuscript.
+
+### Version 3 audit and publication
+
+The audit traced the five-branch equivalence from the resultant
+and 24-prime reductions through the finite rows, period lifting,
+and strict properness. It also reviewed the paper's completeness
+argument for the other branches and reran the standalone
+certificates. The release script now regenerates the 64-row CSV
+in a temporary directory, compares it byte for byte, and performs
+the independent period and prime-removal tests. The revised
+manuscript distinguishes the Lean theorem for the branch containing
+5 from the remaining exact calculations. Its statement records the
+branch hypotheses explicitly. The base-2 numerical endpoint is
+unchanged. Priorities for a later formalization are removing the
+branch hypotheses using the two-prime exclusion and checking the
+joint witness coverage and generalized CRT tests for the branch
+containing 7 and avoiding 5.
