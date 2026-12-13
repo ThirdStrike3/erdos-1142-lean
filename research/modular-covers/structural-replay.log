@@ -1,0 +1,3 @@
+'ModularCovers.triple_meets_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverSharedEarly
+replaying CoverStructural

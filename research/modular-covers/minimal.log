@@ -1,0 +1,6 @@
+'ModularCovers.covers57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.covers89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_pair57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_pair89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_two_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverAnchorMinimal

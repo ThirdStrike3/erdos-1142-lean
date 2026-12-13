@@ -1,0 +1,5 @@
+90 candidate primes, 167 signatures. No two distinct primes cover the six odd exponents.
+Six genuine cover witnesses leave exactly {3,5,7} and {5,7,17} as optimal universal sets.
+(3, 17, 23) 1173 [62, 248, 266, 269, 386, 473, 860, 998]
+(3, 17, 41) 2091 [197, 743, 1304, 1727]
+Eight possible third primes reduced to exactly two.

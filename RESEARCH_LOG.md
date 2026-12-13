@@ -477,3 +477,18 @@ eight explicit residuals and included forged-divisor and omitted-residual
 controls. It checked successfully, taking 2.81 user CPU seconds compared
 with 2.31 seconds for the full mask, and generated 12 KiB compared with
 4.5 KiB for the full mask. The full-mask plan is retained in production.
+
+## 2026-12-13 — Variable largest primes in genuine covers
+
+The variable-prime construction reuses the modular exclusion idea from
+Uchiyama and Yorinaga. For each prime q > 11 with q congruent to 1 modulo 6,
+take a base of order six modulo q and congruent to 2 modulo 55. Impose
+divisibility by every prime below q other than 5 and 11. The CRT permits
+arbitrarily large bases in the resulting progression. The pair families
+are excluded by the forced divisibility by 3 and 7. Exponent j = 2
+excludes every cover whose primes are below q. The remaining exponent
+classes are covered by 5, 11 and q.
+
+See the [manuscript and separate companion replay](research/modular-covers/).
+The proof of the base-2 classification and its published endpoint are
+unchanged.

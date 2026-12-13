@@ -1,0 +1,44 @@
+(5, 7, 13) 455 [23, 88, 212, 277, 303, 368, 387, 452]
+(5, 11, 13) 715 [17, 62, 127, 173, 238, 277, 283, 303, 348, 387, 413, 563, 602, 667, 673, 712]
+(7, 11, 13) 1001 [115, 236, 262, 306, 383, 423, 500, 544, 570, 691, 808, 852, 878, 929, 955, 999]
+((5, 7, 13),) 112
+((5, 7, 13), (5, 11, 13)) 64
+((5, 11, 13),) 96
+((7, 11, 13),) 144
+'PowerRelations.A067528_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/work/modular-cover-formalization/CoverTables.lean:55:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/work/modular-cover-formalization/CoverTables.lean:63:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/work/modular-cover-formalization/CoverTables.lean:71:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ModularCovers.pair_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.strict_or_first_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.triple_below13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.exists_genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.triple_below13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.exists_genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.strict_or_first_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerRelations
+replaying ModularCovers
+replaying CoverBezout
+replaying CoverTables
+replaying CoverClassification
+replaying CoverFamilies
+replaying Audit
+
+verify exit status: 0

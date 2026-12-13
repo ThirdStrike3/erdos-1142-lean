@@ -1,0 +1,607 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\modp}[1]{\pmod{#1}}
+\newcommand{\D}{D_{j,k}}
+\title{Small modular covers for prime\\ differences from powers}
+\author{Adam Whiteley}
+\date{13 December 2026 \quad\textbullet\quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each integer base $b\ge2$, compare the integers whose positive differences
+from positive powers of $b$ are all prime with those for which a difference
+of $1$ is also allowed. Every extra term is of the form $b^j+1$. We classify
+all fixed sets of at most two primes that can rule out every candidate with
+$j\ge2$ by proper divisors. The only possible pairs are $\{3,5\}$ and
+$\{5,7\}$, and we give their exact base classes and boundary cases. We also
+give infinite families with minimum cover size three and establish a sharp
+largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general.
+\end{abstract}
+
+\section{Definitions and results}
+Fix $b\ge2$ and consider $n>b$. Call $n$ \emph{strict} if $n-b^k$ is prime
+for every integer $k\ge1$ with $b^k<n$. Call it \emph{relaxed} if each
+such difference is prime or $1$. A relaxed term that fails the strict
+condition has $n=b^j+1$ for some $j\ge1$. At this input the eligible
+exponents are exactly $1,\ldots,j$. The final difference is $1$, and the
+earlier differences are
+\[
+D_{j,k}=b^j+1-b^k,\qquad 1\le k<j.
+\]
+For $j=1$ this gives the extra relaxed term $b+1$.
+
+A finite set $P$ of primes is a \emph{cover for $b$} if, for every $j\ge2$,
+some $p\in P$ and $1\le k<j$ satisfy $p\mid D_{j,k}$ and $p<D_{j,k}$.
+We minimize $|P|$ first and then $\max P$. A cover ensures that $b+1$
+is the only extra relaxed term.
+
+\begin{theorem}\label{thm:pairs}
+No set of one prime is a cover. The complete list of two-prime covers is
+\[
+\begin{array}{ll}
+\{3,5\} & b\equiv2\text{ or }8\pmod{15},\quad b>2,\\
+\{5,7\} & b\equiv3,12,17,\text{ or }33\pmod{35},\quad b>3.
+\end{array}
+\]
+At $b=2$ the extra relaxed terms are $3,5,9$. At $b=3$ they are $4,10$.
+\end{theorem}
+
+\begin{theorem}\label{thm:triples}
+The set $\{5,7,13\}$ covers every $b\equiv88,277,303,387\pmod{455}$.
+If also $b\not\equiv2\pmod3$, the minimum size is three and the smallest
+possible largest prime among size-three covers is $13$.
+\end{theorem}
+
+\newpage
+\section{Classification of two-prime covers}
+\begin{lemma}
+A single prime cannot supply divisibility witnesses for every $j\ge2$.
+\end{lemma}
+\begin{proof}
+If $p\mid b$, then $D_{j,k}\equiv1\modp p$. Otherwise let
+$H=\langle b\bmod p\rangle\subseteq\mathbb F_p^\times$. Every element
+$x\in H$ occurs as $b^j\bmod p$ for some $j\ge2$. A divisibility witness
+would give $x+1\in H$. Iterating this condition puts $0$ in $H$.
+\end{proof}
+
+Suppose $\{p,q\}$ is a cover, with $p$ supplying the witness for $j=2$.
+The difference $D_{j,k}$ is odd for every base, so $p$ and $q$ are odd.
+At $j=2$ the only eligible witness is $k=1$, which gives
+$b^2-b+1\equiv0\modp p$. Multiplication by $b+1$ gives $b^3\equiv-1\modp p$.
+If $p=3$, the root is $b\equiv-1\modp3$, and $p$ misses every odd $j$.
+If $p\ne3$, substituting $b\equiv-1\modp p$ would give $3\equiv0\modp p$.
+The order of $b$ modulo $p$ is therefore six. At $j=3$ the target residue
+$b^j+1$ is zero. At $j=4$ it is $1-b\equiv b^5\modp p$, and its least
+positive witness exponent is $5$. In this case $p$ misses both $j=3$ and
+$j=4$.
+
+For $1\le k<j$ put $F_{j,k}(X)=X^j-X^k+1$. If $p=3$, then $q$ must
+supply witnesses for $j=3$ and $5$. If $p\ne3$, then $q$ must supply
+witnesses for $j=3$ and $4$. In each case $b\bmod q$ is a common root,
+so $q$ divides the resultant. The absolute values are shown below, in
+increasing order of $k$ within each column.
+\[
+\begin{array}{c|c|c}
+ & |\operatorname{Res}(F_{3,i},F_{4,k})|
+ & |\operatorname{Res}(F_{3,i},F_{5,k})|\\ \hline
+i=1 &(1,1,5)&(1,5,1,8)\\
+i=2 &(5,1,1)&(8,1,5,1)
+\end{array}
+\]
+For example, to compute an entry, reduce $F_{j,k}$ modulo the monic
+cubic $F_{3,i}$ and take the determinant of multiplication by the
+remainder in the basis $1,X,X^2$. This is the resultant. Reduction of
+the same matrix modulo $q$ gives a singular matrix when there is a
+common root, since evaluation at that root is a nonzero linear
+functional annihilating its image.
+
+The table forces $q=5$. A witness at $j=3$ modulo $5$ exists only for
+$b\equiv2$ or $3\modp5$, by checking the five residues. With $p=3$, the
+Chinese remainder theorem gives $b\equiv2,8\modp{15}$. In the order-six
+case, $q=5$ misses $j=6$, since $b^6+1\equiv0\modp5$. The witness from $p$
+requires $2\equiv b^k\modp p$ for some $k$, so $p\mid 2^6-1=63$.
+As $p\ne3$, this forces $p=7$. The roots of $b^2-b+1$ modulo $7$ are
+$3$ and $5$. Combining these residues with the modulo-$5$ conditions
+gives $b\equiv3,12,17,33\modp{35}$. The witnesses and exact thresholds
+for sufficiency follow in Section~\ref{sec:witnesses}.
+
+\newpage
+\section{Witnesses and proper-divisor thresholds}\label{sec:witnesses}
+Every family in Theorems~\ref{thm:pairs} and \ref{thm:triples} has
+$b\equiv2$ or $3\modp5$. Modulo $5$, use the following witnesses.
+The column on the right is the first $j\ge2$ in the indicated class,
+so the table checks eligibility as well as congruence.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$j\bmod4$ & $k$ when $b\equiv2\modp5$ & $k$ when $b\equiv3\modp5$ & First $j$\\
+\midrule
+$0$&$1$&$3$&$4$\\
+$1$&$3$&$2$&$5$\\
+$3$&$2$&$1$&$3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the remaining $j\equiv2\modp4$, the $\{3,5\}$ family uses
+$p=3$ with $k=1$, since $b\equiv-1\modp3$ and $j$ is even.
+For the other two families use the following table. Each entry lists
+the prime and the witness exponent $(p,k)$.
+\begin{center}
+\begin{tabular}{cllc}
+\toprule
+$j\bmod6$ & $\{5,7\}$ family & $\{5,7,13\}$ family & First $j$\\
+\midrule
+$2$ & $(7,1)$ & $(13,1)$ & $2$\\
+$0$ & $(7,2)$ or $(7,4)$ & $(7,1)$ or $(7,2)$ & $6$\\
+$4$ & $(7,5)$ & $(13,5)$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the $\{5,7\}$ row with $j\equiv0\modp6$, use $k=2$ for
+$b\equiv3\modp7$ and $k=4$ for $b\equiv5\modp7$. In the
+$\{5,7,13\}$ family, use $k=1$ for $b\equiv2\modp7$ and $k=2$
+for $b\equiv4\modp7$. These choices give $b^k\equiv2\modp7$,
+while $b^j\equiv1\modp7$.
+
+For the other two rows, the prime in question has $b^2\equiv b-1$,
+$b^3\equiv-1$, $b^6\equiv1$, and $b^5\equiv1-b$. Thus $b^j+1$
+is congruent to $b$ for $j\equiv2\modp6$ and to $b^5$ for
+$j\equiv4\modp6$. The residues $88,277,303,387\bmod455$ give
+$b\equiv4$ or $10\modp{13}$ and $b\equiv2$ or $4\modp7$, as used
+in the table.
+
+For every eligible witness,
+\[
+D_{j,k}\ge b^{j-1}(b-1)+1\ge b^2-b+1.
+\]
+The lower bound exceeds the largest prime from $b=3$ for $\{3,5\}$,
+from $b=4$ for $\{5,7\}$, and from $b=5$ for $\{5,7,13\}$.
+The three-prime classes all have least positive representative at
+least $88$. For $b=2$, the first inequality gives $D_{j,k}\ge9$ when
+$j\ge4$. For $b=3$, it gives $D_{j,k}\ge19$ when $j\ge3$.
+The small differences left over are
+\[
+\begin{array}{cc|l}
+b&j& \text{differences before the final }1\\ \hline
+2&2&3\quad(\text{equals the witness prime }3)\\
+2&3&7,5\quad(5\text{ equals the witness prime})\\
+3&2&7\quad(\text{equals the witness prime }7).
+\end{array}
+\]
+Each listed difference is prime, so these are genuine extra terms.
+This completes Theorem~\ref{thm:pairs} and verifies the cover in
+Theorem~\ref{thm:triples}.
+
+\newpage
+\section{Sharpness for the three-prime families}
+In the four classes modulo $455$, the residues modulo $35$ are
+$18,32,23,2$, respectively. None permits the pair $\{5,7\}$.
+If also $b\not\equiv2\modp3$, the pair $\{3,5\}$ is unavailable.
+Theorem~\ref{thm:pairs} then gives minimum cover size three.
+
+The largest-prime tiebreak reduces to a finite check. A triple of primes
+at most $11$ must pass the congruence conditions for $j=2,\ldots,10$.
+These conditions depend only on the base residue modulo the product of
+the primes. The following complete enumeration counts the surviving
+residues and checks that each survivor lies in one of the two pair
+families, with that pair contained in the triple. Since we have already
+excluded those families for the bases under consideration, no triple
+with maximum at most $11$ can cover them. Together with the displayed
+cover this proves Theorem~\ref{thm:triples}.
+
+\begin{verbatim}
+from itertools import combinations
+from math import prod
+
+counts = {}
+for primes in combinations((2, 3, 5, 7, 11), 3):
+    count = 0
+    for b in range(prod(primes)):
+        if not all(any((pow(b, j, p) + 1 - pow(b, k, p)) % p == 0
+                       for p in primes for k in range(1, j))
+                   for j in range(2, 11)):
+            continue
+        count += 1
+        assert ({3, 5} <= set(primes) and b % 15 in (2, 8)
+                or {5, 7} <= set(primes) and b % 35 in (3, 12, 17, 33))
+    if count:
+        counts[primes] = count
+assert counts == {(2, 3, 5): 4, (2, 5, 7): 8, (3, 5, 7): 22,
+                  (3, 5, 11): 22, (5, 7, 11): 44}
+\end{verbatim}
+
+\paragraph{Relation to earlier work.}
+The base-two sequence definitions and their cross-reference are recorded in
+\href{https://oeis.org/A039669}{OEIS A039669} and
+\href{https://oeis.org/A067526}{OEIS A067526}. The strict question goes back
+to Erd\H{o}s, \emph{On integers of the form $2^k+p$ and some related
+questions}, Summa Bras. Math. \textbf{2} (1950), 113--123.
+Mientka and Weitzenkamp studied the wider setting of $f$-plentiful
+numbers in J. Combin. Theory \textbf{7} (1969), 374--377,
+\href{https://doi.org/10.1016/S0021-9800(69)80067-0}{doi:10.1016/S0021-9800(69)80067-0}.
+The base-four entry \href{https://oeis.org/A100348}{A100348} already
+records $5$ and $17$ as the additional terms in the relaxed sequence.
+
+Uchiyama and Yorinaga's \emph{Notes on a conjecture of P. Erd\H{o}s, I},
+Math. J. Okayama Univ. \textbf{19}, 129--140, organizes exclusions
+using critical primes and the powers of a base modulo a prime.
+Here the same modular idea is applied to the restricted candidates
+$b^j+1$. We ask how few fixed primes suffice when all eligibility
+and properness conditions are enforced. In the final construction,
+the key modulus is any prime supporting an element of order six.
+The argument uses the particular residues in that subgroup.
+Priority for the cover results has yet to be established.
+The bounded Lean project is available in the
+\href{https://doi.org/10.5281/zenodo.25140317}{earlier source archive}.
+
+\newpage
+\section{Complete classification at the cutoff 13}
+
+Call a three-prime cover \emph{genuine} if no two-prime cover exists for
+its base. The preceding section proves that $13$ is the smallest possible
+largest prime for a genuine triple. The complete classification at that
+cutoff is as follows.
+
+\begin{theorem}\label{thm:all13}
+Assume $b\ge5$ and exclude the two base families of Theorem~\ref{thm:pairs}.
+The genuine triples with largest prime $13$ are exactly those listed
+below, for the indicated residues of $b$. More than one row can apply.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Triple & Modulus & Residues\\
+\midrule
+$\{5,7,13\}$ & $455$ & $23,88,212,277,303,368,387,452$\\
+$\{5,11,13\}$ & $715$ & $17,62,127,173,238,277,283,303,$\\
+&&$348,387,413,563,602,667,673,712$\\
+$\{7,11,13\}$ & $1001$ & $115,236,262,306,383,423,500,544,$\\
+&&$570,691,808,852,878,929,955,999$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For any fixed prime set $P$, let $M=\prod_{p\in P}p$,
+$T=\operatorname{lcm}_{p\in P}(p-1)$ and $J=\max P$. For each prime,
+the positive powers of $b$ are periodic, with period dividing $p-1$.
+This follows from Fermat's theorem when $p\nmid b$. If $p\mid b$, all
+positive powers are zero modulo $p$.
+
+For $j\ge J$, every possible power residue at every $p\in P$ already
+occurs for some $1\le k<j$. A congruence witness at any such $j$ can
+therefore be checked by examining one period. It is necessary and
+sufficient to test $2\le j<J+T$ for a congruence cover. For $P$ drawn
+from primes at most $13$, one may instead use the common choices
+$J=13$ and $T=60$. For $b\ge5$, the lower bound $b^2-b+1$ makes
+every congruence witness proper for these primes.
+
+The check is finite in both variables. For each triple with largest
+prime $13$, for each $0\le a<M$ and each $2\le j\le72$, test whether
+there exist $p\in P$ and $1\le k<j$ with
+$(a^j+1)\bmod p=a^k\bmod p$. Discard the residues already covered
+by a pair within the triple, then apply the two global pair
+exclusions to $b$. The resulting tables above are the full
+equivalences checked in Lean by \texttt{genuine\_triple13}. A triple
+containing $2$ cannot be genuine because every difference is odd
+and the remaining two primes would give a cover.
+\end{proof}
+
+There are $416$ base classes modulo $15015$ after both pair families
+are removed. In $64$ classes, both of the first two rows apply.
+The third row has no overlap with either of them. These aggregate
+counts come from the independent modular-orbit enumeration.
+
+\newpage
+\section{Covers that avoid both 5 and 7}
+
+\begin{theorem}\label{thm:23}
+The smallest possible largest prime of a three-prime cover avoiding
+both $5$ and $7$ is $23$. The triple $\{3,17,23\}$ gives a genuine
+cover for every $b\equiv266\pmod{5865}$.
+\end{theorem}
+
+\begin{proof}
+For a triple with largest prime below $23$ avoiding $5$ and $7$,
+a triple containing $2$ reduces to an impossible two-prime cover.
+The remaining triples are the ten subsets of size three of
+$\{3,11,13,17,19\}$. For every residue modulo the corresponding
+prime product, at least one of $j=2,\ldots,9$ lacks a congruence
+witness. The finite check uses the same witness test as in the
+previous section. Lean replays all ten checks in
+\texttt{avoiding57\_max\_ge23}.
+
+For $b\equiv266\pmod{5865}$, the residues modulo $3,17,23$ are
+$2,11,13$, respectively. Prime $3$ handles every even $j$ using $k=1$.
+For odd $j$, the following witnesses modulo $17$ apply once $k<j$.
+\[
+\begin{array}{c|rrrrrrrr}
+ j\bmod16&1&3&5&7&9&11&13&15\\\hline
+ k&11&9&1&4&13&12&6&10
+\end{array}
+\]
+Among odd $j\ge3$, only $3,9,11$ fail eligibility. Modulo $23$,
+use $k=1,5,8$, respectively, for these three exponents. The
+residue checks repeat with the indicated period since the order
+modulo $17$ is $16$. Since $b\ge266$ all witnesses are proper.
+Finally, $b\equiv1\pmod5$ rules out both pair families.
+\end{proof}
+
+\paragraph{Enumeration through 19.}
+Two implementations agree on every residue for every triple of odd
+primes at most $19$. In addition to the three types at cutoff $13$,
+the following types admit genuine bases. The companion CSV contains
+the residues and the lifts that avoid both pair families. All
+congruence witnesses are proper for $b\ge5$. For $b=2,3,4$, the sole
+earlier difference at $j=2$ is already prime.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Largest prime & Triple & Least genuine base\\
+\midrule
+17 & $\{5,13,17\}$ & 673\\
+17 & $\{7,11,17\}$ & 80\\
+17 & $\{7,13,17\}$ & 80\\
+19 & $\{5,7,19\}$ & 88\\
+19 & $\{5,11,19\}$ & 183\\
+19 & $\{5,13,19\}$ & 127\\
+19 & $\{5,17,19\}$ & 27\\
+19 & $\{7,13,19\}$ & 89\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{An optimal universal set of primes}
+
+\begin{theorem}\label{thm:anchors}
+Every three-prime cover contains a prime from $\{3,5,7\}$. The minimum
+cardinality of a set of primes that meets every genuine three-prime
+cover is three.
+\end{theorem}
+
+\begin{proof}
+Suppose all three primes avoid $3,5,7$. The prime $2$ can be discarded
+from any cover, and the two-prime classification excludes that case.
+Call the prime witnessing $j=2$ the first prime. For two different
+exponents $u,v$, a common witnessing prime must divide the resultant
+of some $F_{u,k}$ and $F_{v,l}$. The following table records the
+possible odd prime divisors after removing $3,5,7$.
+\[
+\begin{array}{c|ccccccccc}
+(u,v)&(2,3)&(2,4)&(2,5)&(2,6)&(2,9)&(3,4)&(3,5)&(3,6)&(4,5)\\\hline
+ &\varnothing&\varnothing&\varnothing&\varnothing&\varnothing&
+ \varnothing&\varnothing&\{17,19\}&\{17\}
+\end{array}
+\]
+The entries can be checked by integer B\'ezout identities, as in
+the two-prime argument. In particular, there is no need to bound the
+three original primes or enumerate large candidate bases.
+
+The witnesses for $2$ and $3$ must be distinct, and neither can
+witness $4$ or $5$. Thus the third prime witnesses both $4$ and $5$,
+and the table forces it to be $17$. The only base residues modulo
+$17$ witnessing both exponents are $11$ and $14$. Neither residue
+allows a witness at $6$ or $9$. Since the first prime also cannot
+witness $6$ or $9$, the prime witnessing $3$ must supply both of
+them. It is $19$, since $17$ is already used. But modulo $19$ the
+only residues witnessing both $3$ and $6$ are $3$ and $13$, and
+neither witnesses $9$. This contradiction proves the universal
+set assertion. Every resultant obstruction used here and both
+short residue checks are replayed in Lean as
+\texttt{triple\_meets\_357}.
+
+For the lower bound on cardinality, the following three genuine
+covers are pairwise disjoint as sets of primes.
+\[
+\begin{array}{c|c|r}
+ b & P & \text{Power period used}\\\hline
+266 &\{3,17,23\} &176\\
+57 &\{5,11,31\} &60\\
+89 &\{7,13,19\} &36
+\end{array}
+\]
+The first row was proved above. For $57$ and $89$, check exponents
+$2$ through $70$ and $2$ through $54$, respectively, using the listed
+periods and start exponents $11$ and $19$. In each case a full
+period begins after every power residue is eligible. The order
+lists are $(4,10,6)$ and $(6,12,18)$, respectively. The lower bound
+$b^2-b+1$ exceeds every prime in the corresponding row. Theorem~1
+rules out both pair families at each listed base. Lean replays
+these covers and their pair exclusions. A set meeting all three
+disjoint covers needs at least three primes.
+\end{proof}
+
+\newpage
+\section{Classification of the optimal universal sets}
+
+\begin{theorem}\label{thm:optimal}
+The only sets of three primes meeting every genuine three-prime
+cover are $\{3,5,7\}$ and $\{5,7,17\}$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:anchors} establishes the first set. To test the
+second, suppose a three-prime cover avoids $5,7,17$. By
+Theorem~\ref{thm:anchors} it contains $3$. Modulo $3$, none of the
+three possible residues of the base can supply a witness at an odd
+exponent. It suffices to show that two other primes cannot cover the
+six odd exponents
+\[
+  J=\{3,5,7,9,11,15\}.
+\]
+
+For each unordered pair $u,v\in J$ and eligible exponents $k,l$, take
+the absolute resultant of $F_{u,k}$ and $F_{v,l}$. All these
+resultants are nonzero. After removing $2,3,5,7,17$, their prime
+divisors form a list of $90$ primes, the largest being $5801$.
+A prime outside this list and the excluded primes can witness at
+most one member of $J$. For each prime $p$ in the list, compute the
+subset of $J$ witnessed by $p$ at each base residue modulo $p$.
+Keep only subsets of size at least two and deduplicate them
+separately for each prime. The finite check gives $167$ subsets
+with their prime labels. Their maximum size is at most four, and
+no two with distinct prime labels have union $J$. A prime
+witnessing at most one exponent cannot complete a subset of size
+at most four. Hence the required two primes do not exist.
+
+For the exhaustion of all optimal sets, any such set must take
+one prime from each of the three disjoint covers in the previous
+proof. The $27$ resulting choices can be tested against three
+further genuine covers.
+\[
+\begin{array}{c|c}
+ b & P\\ \hline
+ 66 & \{7,23,29\}\\
+ 1304 & \{3,17,41\}\\
+ 127 & \{5,13,19\}
+\end{array}
+\]
+The fixed-base check of Section~5 verifies each cover by examining
+the eligible prefix and one full period. At each base,
+$b^2-b+1$ exceeds every prime in the triple, and neither pair
+family applies. The only two choices meeting all six examples
+are $\{3,5,7\}$ and $\{5,7,17\}$.
+\end{proof}
+
+\paragraph{Reproducing the finite proof.}
+The companion script \texttt{check\_optimal\_sets.py} uses the
+integer Sylvester determinant, exact trial division and modular
+exponentiation. It checks the nonzero resultants, all prime
+divisors, all signatures and their pairwise unions. It also
+checks the six covers and the $27$ choices. It requires only
+the Python standard library. Theorem~\ref{thm:optimal} is an
+exact computer-assisted result. Its finite check has yet to be
+formalized in Lean.
+
+\newpage
+\section{Complete classification in the branch avoiding 5 and 7}
+
+\begin{theorem}\label{thm:branch}
+The three-prime covers avoiding both $5$ and $7$ are exactly the
+following triples on the indicated base residues. A cover from
+this table is genuine exactly when $b\bmod5$ is $0$, $1$ or $4$.
+\[
+\begin{array}{c|c|l}
+P & \text{Modulus} & \text{Base residues}\\\hline
+\{3,17,23\}&1173&62,248,266,269,386,473,860,998\\
+\{3,17,41\}&2091&197,743,1304,1727
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+The two universal sets from Theorem~\ref{thm:optimal} force a
+cover in this branch to contain both $3$ and $17$. Write the
+third prime as $q$. For every base residue modulo $17$, at
+least two of the exponents $3,5,7,9$ lack a witness modulo $17$.
+The first two missing exponents are as follows.
+\[
+\begin{array}{c|l}
+\text{First two missing exponents}& b\bmod17\\\hline
+(3,5)&0,1,3,4,5,6,7,8,13,15,16\\
+(3,7)&2,9\\
+(3,9)&11,14\\
+(5,9)&10,12
+\end{array}
+\]
+Prime $3$ gives no witness at an odd exponent. Thus $q$ has
+to witness both of the missing exponents for its row, and must
+divide a resultant for that pair. These resultants are nonzero.
+After excluding $2,3,5,7,17$, their prime divisors give the
+complete candidate list
+\[
+  q\in\{11,19,23,29,41,47,53,71\}.
+\]
+For every such $q$, check all residues modulo $51q$ with the
+exponent bound in Section~5. Exactly the two rows in the theorem
+survive. The least positive representatives are $62$ and $197$.
+At these bases and above, $b^2-b+1$ exceeds the largest prime in
+the respective row, which makes every congruence witness proper.
+
+Every listed residue gives $b\equiv2\pmod3$. Therefore
+Theorem~\ref{thm:pairs} supplies a two-prime cover whenever
+$b\bmod5\in\{2,3\}$, and it supplies none when $b\bmod5\in\{0,1,4\}$.
+\end{proof}
+
+The exact finite check is implemented in
+\texttt{check\_avoiding\_57.py}. It uses the same integer determinant
+as the preceding certificate and reduces the unbounded search over
+$q$ to eight explicit possibilities. The classification in this
+section has yet to be formalized in Lean.
+
+\newpage
+\section{Unbounded optimal largest prime}
+
+The finite classification in the branch avoiding $5$ and $7$ does
+not extend to a uniform prime cutoff for all genuine triples.
+
+\begin{theorem}\label{thm:unbounded}
+For every prime $q>11$ with $q\equiv1\pmod6$, there are infinitely
+many bases whose minimum cover size is three and whose minimum
+largest prime among three-prime covers is $q$. On these bases
+$\{5,11,q\}$ is the unique three-prime cover with largest prime $q$.
+In particular, the optimal largest prime is unbounded.
+\end{theorem}
+
+\begin{proof}
+Choose a residue $a$ of multiplicative order six modulo $q$.
+Such an element exists because $6$ divides $q-1$ and the
+multiplicative group modulo $q$ is cyclic. Then
+$a^2-a+1\equiv0\pmod q$. By the Chinese remainder theorem choose
+$b\ge q$ with
+\[
+ b\equiv a\pmod q,qquad b\equiv2\pmod{55},\qquad
+ b\equiv0\pmod p\quad
+ (p<q\text{ prime},\ p\notin\{5,11\}).
+\]
+The same congruences apply throughout an infinite arithmetic
+progression of bases.
+
+For exponents $j\not\equiv2\pmod4$, use the modulo-$5$ table in
+Section~3 with $b\equiv2\pmod5$. If $j\equiv2\pmod4$ and
+$j\equiv2$ or $4\pmod6$, use $p=q$ and $k=1$ or $5$, respectively.
+These are the same order-six identities used earlier. The first
+applicable $j$ in these two cases is $2$ or $10$, respectively.
+The remaining exponents have $j\equiv6\pmod{12}$. For them use
+the following witnesses modulo $11$, with $b\equiv2\pmod{11}$.
+\[
+\begin{array}{c|rrrrr}
+ j\bmod60 & 6&18&30&42&54\\\hline
+ k & 5&2&1&4&9
+\end{array}
+\]
+The order of $2$ modulo $11$ is ten, so these witnesses repeat
+with period $60$ and are eligible at the smallest positive
+representatives. For every witness the difference is at least
+$b^2-b+1>q$. Thus $\{5,11,q\}$ is a cover.
+
+By construction $3\mid b$ and $7\mid b$, which rule out both
+two-prime families. At $j=2$ the only possible witness uses
+$k=1$. The difference $b^2-b+1$ is $1$ modulo each prime below
+$q$ other than $5$ and $11$, and is $3$ modulo $5$ and $11$.
+Thus even a larger set of primes below $q$ cannot cover this
+base. When primes are at most $q$, the only ones that can
+supply any witness are $5,11,q$, since a prime dividing $b$
+divides none of the differences. This proves uniqueness at $q$.
+
+Finally, primes admitting an element of order six are unbounded.
+If $A$ is a positive multiple of six and of all primes up to
+a proposed bound, any prime divisor of $A^2-A+1$ is above
+that bound. Its residue of $A$ has order six, since
+$(A+1)(A^2-A+1)=A^3+1$ and the prime is neither $2$ nor $3$.
+\end{proof}
+
+The witness construction and both obstructions are replayed in
+Lean as \texttt{covers\_5\_11\_q}, \texttt{no\_cover\_below\_q},
+and \texttt{no\_pair\_for\_unbounded\_family}, given the stated
+congruences. The Chinese remainder and order-six existence
+arguments are given above.
+
+\end{document}

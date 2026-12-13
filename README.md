@@ -31,6 +31,10 @@ Both counts are strictly below L for 105 < n ≤ 2^118 in Lean. Together with th
 | 4 | [100 terms](Base4Terms.lean) | [5, 17](PowerRelations.lean) |
 | 5 | [66 terms](Base5Terms.lean) | [6](PowerRelations.lean) |
 
+## Modular-cover research note
+
+The [paper and verification sources](research/modular-covers/) study fixed prime covers of the candidates `b^j + 1`. They classify all two-prime covers, prove that three primes are necessary and sufficient for a universal set meeting every three-prime cover, and classify the branch avoiding both 5 and 7. The variable-prime construction gives genuine covers whose optimal largest prime is arbitrarily large. The note labels the Lean-replayed results and the exact standalone computations.
+
 ## Reproduce the searches and certificates
 
 Follow the [base 2 extension instructions](verification/base2/) for the computation above 2^116. The [base 3 extension](verification/base3/) follows the Python checks through 3^45 and covers the rest through 3^50. Run `python3 generate_listed.py --check` to regenerate the base 4 and 5 Lean sources in memory and check every byte. The [packed checker](ListedCover.lean) verifies both inclusions for each table.

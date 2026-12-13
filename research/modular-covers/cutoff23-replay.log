@@ -1,0 +1,5 @@
+'ModularCovers.covers266' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_pair266' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.avoiding57_max_ge23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverWithout57
+replaying CoverAvoiding57Lower
