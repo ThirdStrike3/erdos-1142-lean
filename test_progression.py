@@ -56,7 +56,8 @@ class ProgressionTests(unittest.TestCase):
             self.assertLess(lower, m*first)
             self.assertLessEqual(m*(stop-1), upper)
             self.assertLess(upper, m*stop)
-            self.assertLess(2**exponent+469, m*first)
+            rows, _, _ = band_plan(bit, m, exponent, stop-first)
+            self.assertLess(2**exponent + max(p for p, _, _ in rows), m*first)
             for module, source in certificate_sources(bit):
                 self.assertEqual(source, (ROOT / f"{module}.lean").read_text(encoding="utf-8"))
             endpoint = upper
@@ -89,6 +90,20 @@ class ProgressionTests(unittest.TestCase):
                 check = survivors_bits if bit >= 89 else survivors
                 self.assertIsNone(next(check(first, stop, m, exponent, split_moduli,
                                              terminal_moduli), None))
+
+    def test_expanded_filters_reject_known_residual(self):
+        bit = 117
+        _, _, m, exponent, first, stop = band_parameters(bit)
+        rows, _, _ = band_plan(bit, m, exponent, stop-first)
+        i = 558847850738933
+        self.assertTrue(first <= i < stop)
+        for p, _, _ in rows:
+            if p <= 467:
+                self.assertNotIn(m*i % p, powers_by_doubling(p, exponent))
+        self.assertIn(487, [p for p, _, _ in rows])
+        delta = m*i - 2**95
+        self.assertGreater(delta, 487)
+        self.assertEqual(delta % 487, 0)
 
     def test_toy_example_and_removed_filter(self):
         # 7 has an odd multiplier but 7 ≡ 2 mod 5 for exponent 1.

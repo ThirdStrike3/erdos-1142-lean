@@ -41,6 +41,8 @@ import CertificateFrom112
 import CertificateFrom113
 import CertificateFrom114
 import CertificateFrom115
+import CertificateFrom116
+import CertificateFrom117
 
 namespace Erdos1142
 open Sieve
@@ -491,6 +493,54 @@ theorem classification116 {n : ℕ} (hi : n ≤ 2^116) :
     simp [a, b]
     omega
 
+/-- Adjoining progression certificates extend the classification to 2^117. -/
+theorem exclusion117 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^117) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^116
+  · exact exclusion116 lo previous membership
+  have clear := clear_of_mem membership
+  exact excludeFrom116 clear (by omega) (by omega)
+
+theorem strict_exclusion117 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^117) : ¬ Strict n :=
+  fun h => exclusion117 lo hi (weaken h)
+
+theorem classification117 {n : ℕ} (hi : n ≤ 2^117) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification116 (by omega)
+  · have a := exclusion117 (by omega : 105 < n) hi
+    have b := strict_exclusion117 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+/-- Adjoining progression certificates extend the classification to 2^118. -/
+theorem exclusion118 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^118) : ¬ A067526 n := by
+  intro membership
+  by_cases previous : n ≤ 2^117
+  · exact exclusion117 lo previous membership
+  have clear := clear_of_mem membership
+  exact excludeFrom117 clear (by omega) (by omega)
+
+theorem strict_exclusion118 {n : ℕ} (lo : 105 < n) (hi : n ≤ 2^118) : ¬ Strict n :=
+  fun h => exclusion118 lo hi (weaken h)
+
+theorem classification118 {n : ℕ} (hi : n ≤ 2^118) :
+    (A067526 n ↔ n ∈ [3,4,5,7,9,15,21,45,75,105]) ∧
+    (Strict n ↔ n ∈ [4,7,15,21,45,75,105]) := by
+  by_cases h : n ≤ 105
+  · exact classification117 (by omega)
+  · have a := exclusion118 (by omega : 105 < n) hi
+    have b := strict_exclusion118 (by omega : 105 < n) hi
+    simp [a, b]
+    omega
+
+#print axioms exclusion118
+#print axioms strict_exclusion118
+#print axioms classification118
+#print axioms exclusion117
+#print axioms strict_exclusion117
+#print axioms classification117
 #print axioms exclusion116
 #print axioms strict_exclusion116
 #print axioms classification116

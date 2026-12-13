@@ -57,7 +57,7 @@ lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq
 python3 verify.py --replay
 ```
 
-On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all 117 local modules with Lean's kernel. It defaults to one Lean worker to limit memory use. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
+On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays the 150 local modules with Lean's kernel. It starts a fresh process for each module and reports wall time and Linux peak resident memory. By default it replays one module at a time. Set `ERDOS_REPLAY_JOBS=2` to replay two concurrently on a machine with sufficient memory. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification116` — `propext`, `Classical.choice` and `Quot.sound`.
 
 ## How the base 2 proof works
 

@@ -8,9 +8,9 @@ MODULI = tuple(p for p in range(2, 470)
                if all(p % d for d in range(2, isqrt(p) + 1)))
 BASE = 558873012475635
 CRITICAL = (83, 101, 107)
-BANDS = range(77, 116)
-PREFIX_MODULE_DEPTHS = {114: 2, 115: 2}
-EXTRA_SPLITS = {108: 7, 109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 114: 7, 115: 7}
+BANDS = range(77, 118)
+PREFIX_MODULE_DEPTHS = {114: 2, 115: 2, 116: 2, 117: 2}
+EXTRA_SPLITS = {108: 7, 109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 114: 7, 115: 7, 116: 7, 117: 7}
 EXTRA_SPLIT_POSITIONS = {108: 2, 110: 2, 115: 3}
 # Per-band prefixes independently checked by the bounded sieve.
 TERMINAL_COUNTS = {
@@ -118,6 +118,11 @@ def full_band_plan(bit, multiplier, exponent, width):
     for prime, residues, _ in split_rows:
         splits.append((prime, residues, pow(stride, -1, prime)))
         stride *= prime
+    if bit == 117:
+        terminal.extend(row(multiplier, exponent, q)
+                        for q in range(max(MODULI) + 1, 998)
+                        if gcd(multiplier, q) == 1
+                        and all(q % d for d in range(2, isqrt(q) + 1)))
     return split_rows + terminal, splits, stride
 
 
@@ -125,6 +130,30 @@ def band_plan(bit, multiplier, exponent, width):
     rows, splits, stride = full_band_plan(bit, multiplier, exponent, width)
     count = TERMINAL_COUNTS.get(bit, len(rows) - len(splits))
     return rows[:len(splits) + count], splits, stride
+
+
+def table_check(theorem, table, function, count, row_type, sharded):
+    if not sharded:
+        return [f"private theorem {theorem} : {table}.all {function} := by decide +kernel"]
+
+    # Discharge independent sublists, then prove they concatenate to the original.
+    size = 8
+    groups = [f"{theorem}Chunk{i}" for i in range((count + size - 1) // size)]
+    lines = []
+    for i, group in enumerate(groups):
+        lines.extend([
+            f"private def {group} : List {row_type} := ({table}.drop {i*size}).take {size}",
+            f"private theorem {group}OK : {group}.all {function} := by decide +kernel",
+        ])
+    names = ", ".join(groups)
+    checks = ", ".join(f"{group}OK" for group in groups)
+    lines.extend([
+        f"private theorem {theorem}List : [{names}].flatten = {table} := by rfl",
+        f"private theorem {theorem} : {table}.all {function} := by",
+        f"  rw [← {theorem}List]",
+        f"  simp only [List.all_flatten, List.all_cons, List.all_nil, {checks}, Bool.and_true]",
+    ])
+    return lines
 
 
 def band_source(bit, prefix_modules=None):
@@ -251,9 +280,11 @@ def band_source(bit, prefix_modules=None):
     split_name = "splits0" if bit >= 96 else "splits"
     lines.extend([
         "",
-        f"private theorem filtersOK : rows.all (validProgression {multiplier} {exponent} {first}) := by decide +kernel",
+        *table_check("filtersOK", "rows", f"(validProgression {multiplier} {exponent} {first})",
+                     len(rows), "ProgressionRow", bit >= 116),
         f"private theorem splitsOK : splitChecks rows 1 {split_name} := by decide +kernel",
-        f"private theorem tilesOK : tiles.all (stridedOK (finalStride 1 {split_name}) {width} rows) := by decide +kernel",
+        *table_check("tilesOK", "tiles", f"(stridedOK (finalStride 1 {split_name}) {width} rows)",
+                     len(rows) - len(splits), "StridedRow", bit >= 116),
         "",
         f"theorem coverFrom{bit} : Covered {multiplier} {first} {stop} := by",
         "  refine progressionShort filtersOK splitsOK tilesOK (by decide) (by decide +kernel) (by decide +kernel) ?_",
