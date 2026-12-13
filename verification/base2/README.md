@@ -1,11 +1,11 @@
-# Base 2 numerical exclusion through 2^131
+# Base 2 numerical exclusion through 2^132
 
 The search extends the base 2 exclusion from the pinned Lean repository revision
 `8a7623cc885b5b9fda119e464d085ae659e7ac49`. The numerical interval is
-**[83076749736557242056487941267521537, 2722258935367507707706996859454145691648]**.
-It starts at $2^{116}+1$ and includes $2^{131}$. Combined with the preceding
+**[83076749736557242056487941267521537, 5444517870735015415413993718908291383296]**.
+It starts at $2^{116}+1$ and includes $2^{132}$. Combined with the preceding
 Lean result through $2^{116}$, the computations give the following lists
-through $2^{131}$ for $n>2$.
+through $2^{132}$ for $n>2$.
 
 | Convention | Terms |
 |---|---|
@@ -16,7 +16,7 @@ Both use positive exponents with 2^k < n. The search above 2^116 excludes the
 relaxed convention directly, so it also excludes the strict one. The A039669
 entry credits Max Alekseyev with an earlier exclusion below 2^120. The
 extension here is a reproducible numerical result. The existing Lean
-classification bound in the pinned revision is 2^116. Values above 2^131 remain
+classification bound in the pinned revision is 2^116. Values above 2^132 remain
 outside this computation.
 
 ## Exact exclusions and coverage
@@ -60,6 +60,7 @@ the leaf and word count bounds before enumeration.
 | 128 | 678801921088924311 | 1357603842177848621 |
 | 129 | 1357603842177848621 | 2715207684355697241 |
 | 130 | 20726776216455705 | 41453552432911409 |
+| 131 | 41453552432911409 | 82907104865822817 |
 
 `search.cpp` combines the surviving residues using successive CRT lifts with
 wheel (2, 131, 139, 149, 163, 173). Both wheels add 179 from band 121 onward.
@@ -83,7 +84,7 @@ and libraries (such as `libgmp-dev` on Debian), and Python 3.8 or later.
 The script stops on a pipeline failure or unresolved candidate and runs both
 complete enumerations. Use `bash verification/base2/reproduce.sh 121 127` to
 reproduce the seven bands of the previous extension or specify any pair of inclusive band
-indices from 116 to 130. Use `bash verification/base2/reproduce.sh 128 128`
+indices from 116 to 131. Use `bash verification/base2/reproduce.sh 128 128`
 to reproduce the historical band ending at 2^129. Use
 `bash verification/base2/reproduce.sh 129 130` for the two latest bands. The script uses temporary binaries and `CXX` selects
 the compiler. Compare the counters and endpoints to the saved logs. Timings
@@ -241,3 +242,14 @@ Logs for band 129 are [primary](primary-130.txt) and
 The [eight differential tests](tests-131.txt) cover both endpoints,
 a long progression under the reduced prime cap, and the strict 131
 threshold. The saved-log audit checks all fifteen bands.
+
+
+### Extension from 2^131 to 2^132
+
+Both traversals covered multiplier interval [41453552432911409,
+82907104865822817), with the factor 131 included in the forced product.
+The primary run visited 464,486,400 leaves in 80.87 s. The independent
+run visited 729,907,200 leaves in 137.18 s. Both exited successfully
+with zero unresolved candidates. The [primary log](primary-132.txt),
+[independent log](independent-132.txt) and [tests](tests-132.txt) record
+the run. The saved-log audit checks all sixteen bands.

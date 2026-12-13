@@ -446,3 +446,11 @@ passed the audit for all fifteen bands. In the band ending at 2^130,
 the primary walk took 77.52 s and the independent scalar walk took
 188.54 s. Through 2^131 the next band took 68.55 s and 72.49 s.
 The public Lean endpoint remains 2^116.
+
+
+## 2026-12-13 — Numerical band ending at 2^132
+
+The seven-modulus primary and independent CRT traversals both completed
+the band with zero unresolved candidates. The saved-log audit validates
+the exact endpoints and all sixteen consecutive bands. See the
+[base-2 logs](verification/base2/).

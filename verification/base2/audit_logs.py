@@ -57,3 +57,4 @@ if __name__ == "__main__":
     audit(range(128, 129), "primary-129.txt", "independent-129.txt")
     audit(range(129, 130), "primary-130.txt", "independent-130.txt")
     audit(range(130, 131), "primary-131.txt", "independent-131.txt")
+    audit(range(131, 132), "primary-132.txt", "independent-132.txt")

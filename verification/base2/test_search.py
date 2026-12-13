@@ -91,13 +91,13 @@ class SearchTest(unittest.TestCase):
         for bit, upper in [(116, False), (120, True), (127, True)]:
             first, stop, _ = plan.interval(bit)
             self.compares(bit, (stop - first - 65) if upper else 0, 65, 2000, [])
-        for bit in (128, 129, 130):
+        for bit in (128, 129, 130, 131):
             first, stop, _ = plan.interval(bit)
             self.compares(bit, 0, 65, 2000, [])
             self.compares(bit, stop - first - 65, 65, 2000, [])
 
     def test_full_endpoints_beyond_128_bits(self):
-        for bit in (127, 128, 129, 130):
+        for bit in (127, 128, 129, 130, 131):
             with self.subTest(bit=bit):
                 output = subprocess.check_output(
                     [self.primary, str(bit), "7", "0", "0", "1", "2000"], text=True)
