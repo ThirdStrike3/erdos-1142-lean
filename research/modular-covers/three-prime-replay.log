@@ -1,0 +1,9 @@
+(7, 11, 17) 1309 8 80
+(7, 17, 23) 2737 16 82
+(7, 17, 47) 5593 8 1557
+(7, 17, 61) 7259 8 1795
+(7, 17, 73) 8687 8 4651
+(7, 17, 103) 12257 8 10
+(7, 23, 29) 4669 8 66
+Verified six auxiliary primes for the branch containing 5.
+Verified 64 finite residue rows with 7 and without 5, outside the variable family.

@@ -33,7 +33,7 @@ Both counts are strictly below L for 105 < n ≤ 2^118 in Lean. Together with th
 
 ## Modular-cover research note
 
-The [paper and verification sources](research/modular-covers/) study fixed prime covers of the candidates `b^j + 1`. They classify all two-prime covers, prove that three primes are necessary and sufficient for a universal set meeting every three-prime cover, and classify the branch avoiding both 5 and 7. The variable-prime construction gives genuine covers whose optimal largest prime is arbitrarily large. The note labels the Lean-replayed results and the exact standalone computations.
+The [paper and verification sources](research/modular-covers/) study fixed prime covers of the candidates `b^j + 1`. They classify all two-prime covers, prove that three primes are necessary and sufficient for a universal set meeting every three-prime cover, and give a complete exact classification of genuine three-prime covers. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. The manuscript separates the previously replayed Lean results from the standalone exact classification. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large.
 
 ## Reproduce the searches and certificates
 

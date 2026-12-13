@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{13 December 2026 \quad\textbullet\quad Working draft}
+\date{13 December 2026 \quad\textbullet\quad Version 2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,7 @@ all fixed sets of at most two primes that can rule out every candidate with
 $j\ge2$ by proper divisors. The only possible pairs are $\{3,5\}$ and
 $\{5,7\}$, and we give their exact base classes and boundary cases. We also
 give infinite families with minimum cover size three and establish a sharp
-largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general.
+largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. A further exact classification gives all genuine three-prime covers, including an unbounded family without 5.
 \end{abstract}
 
 \section{Definitions and results}
@@ -603,5 +603,167 @@ Lean as \texttt{covers\_5\_11\_q}, \texttt{no\_cover\_below\_q},
 and \texttt{no\_pair\_for\_unbounded\_family}, given the stated
 congruences. The Chinese remainder and order-six existence
 arguments are given above.
+
+\newpage
+\section{Complete classification of genuine triples}
+
+Call a three-prime cover \emph{genuine} if the base admits no
+two-prime cover. By Theorem~\ref{thm:pairs}, testing this condition
+requires only the two pairs given there. Bases $2,3,4$ admit no
+cover because $D_{2,1}$ is prime (respectively $3,7,13$).
+Throughout this section assume $b\ge5$ and that neither pair
+covers $b$.
+
+\begin{theorem}\label{thm:all-triples}
+The complete list of genuine three-prime covers is as follows.
+\begin{enumerate}
+\item $\{5,r,q\}$ with $b\equiv2,3\pmod5$, where $q>7$ is a
+proper prime divisor of $D_{2,1}$ and $(r,b\bmod r)$ is a row of
+Table~\ref{tab:five}.
+\item $\{7,13,q\}$ with $b\equiv3,5\pmod7$ and
+$b\equiv2,6,7,11\pmod{13}$, where $q$ is a proper prime divisor
+of $D_{3,1}$ or $D_{3,2}$.
+\item The seven types in Table~\ref{tab:seven}, with the base
+congruent to a listed residue modulo the product of the primes.
+The companion CSV gives all 64 residues.
+\item The two types avoiding both $5$ and $7$ in Section~9,
+with the base congruences given there.
+\end{enumerate}
+Each listed set has three distinct primes.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rl}
+\toprule
+$r$ & $b\bmod r$ \\
+\midrule
+7 & $2,4$ \\
+11 & $2,6,7,8$ \\
+17 & $10,12$ \\
+19 & $2,3,10,13,14,15$ \\
+23 & $17,19$ \\
+73 & $18,36,41,57,69,71$ \\
+\bottomrule
+\end{tabular}
+\caption{Auxiliary primes for covers containing 5.}
+\label{tab:five}
+\end{table}
+
+\begin{proof}
+Suppose first that $5$ belongs to the cover. It supplies no
+witness unless $b\equiv2,3\pmod5$ and then misses $j\equiv2\pmod4$.
+The prime $q$ witnessing $j=2$ must exceed $7$. A witness from
+$3$ or $7$ would put the base in one of the two-prime families.
+A root of $X^2-X+1$ modulo $q>7$ has order six. For phases
+$0,1,3,5$ modulo six it supplies no witness. This follows by
+taking resultants with $1+X^j-X^k$ for $j=0,1,3,5$ and
+$1\le k\le6$. Their only possible prime factors are $2,3,7$.
+In the other two phases $j=2,4\pmod6$ the least positive
+witness exponents are $1,5$ respectively.
+
+Consequently the third prime $r$ must witness every
+$j\equiv6\pmod{12}$. The resultants for $j=6,18$ leave 24
+candidate primes after excluding $2,3,5$, with maximum $829$.
+For each candidate $r$, the certificate checks all initial
+eligible exponents and one full period $\operatorname{lcm}(12,r-1)$
+on that progression. It discards $b\equiv3,5\pmod7$, which
+already gives a pair, and yields Table~\ref{tab:five}.
+Conversely the modulo-$5$ witnesses, the two phases served by
+$q$, and the progression served by $r$ cover every $j$. The
+first uses of $q$ occur at $j=2,10$, and its properness at $j=2$
+suffices thereafter. At $j\ge6$ every difference exceeds $829$,
+even at $b=5$.
+
+Suppose next that $7$ belongs to the cover and $5$ does not.
+The residues $0,1,6\pmod7$ supply no witnesses. At residues $2,4$
+the prime $7$ supplies exactly the multiples of three. A prime
+$q>7$ witnessing $j=2$ would then leave $j=4,5,11$ to the
+third prime. Simultaneous witnesses at $4,5$ force that prime
+to be $17$ and $b\equiv11,14\pmod{17}$, by the
+resultants and common root test. Both residues miss $11$.
+If the prime at $j=2$ is $3$, the third prime must witness
+$5,7$. The finite joint test for these exponents followed by
+the period test below finds no cover. Thus $b\equiv3,5\pmod7$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Primes & Modulus & Number of residues \\
+\midrule
+$7,11,17$ & 1309 & 8 \\
+$7,17,23$ & 2737 & 16 \\
+$7,17,47$ & 5593 & 8 \\
+$7,17,61$ & 7259 & 8 \\
+$7,17,73$ & 8687 & 8 \\
+$7,17,103$ & 12257 & 8 \\
+$7,23,29$ & 4669 & 8 \\
+\bottomrule
+\end{tabular}
+\caption{Finite types containing 7 and avoiding 5, outside item 2.
+The global two-prime exclusion applies to each row.}
+\label{tab:seven}
+\end{table}
+
+At the remaining residues for $7$, the uncovered exponents
+are $j=4$ and $j\equiv3\pmod6$. Take $J=\{3,4,9,15\}$.
+If each remaining prime supplies at least two members of $J$,
+both occur in the finite joint tables for pairs from $J$.
+Otherwise one prime supplies at least three members of $J$.
+The only possibilities for that prime and its base residue are
+\[
+ (13,2),(13,6),(13,7),(13,11), (23,15),(23,20),(47,6),(47,8).
+\]
+With $7$, the four residues for $13$ cover every exponent
+except $3$. The check uses the prefix and one period of length
+$12$. Thus the exact additional condition is a proper witness
+at $3$, as in item 2. Every witness from $7$ or $13$ is proper
+since $D_{j,k}\ge b^2-b+1\ge21$. With $7$, the two
+residues for $23$ miss both $4,33$, and the two for $47$ miss
+both $3,33$. These pairs of exponents give finite joint tables
+for the last prime.
+
+For each candidate from the joint tables, the certificate
+combines the base residues by the Chinese remainder theorem.
+Let $d_p$ be the length of the orbit of $b^k\pmod p$ starting
+at $k=1$. Through $\max_p d_p$ the test requires a witness
+exponent $k<j$. Beyond that point, missing phases for each
+prime are fixed modulo $d_p$. A simultaneous missing exponent
+exists precisely when a choice of one missing phase per prime
+is pairwise congruent modulo the corresponding greatest
+common divisors. This is the generalized Chinese remainder
+theorem. The surviving 64 classes outside item 2 give
+Table~\ref{tab:seven}. In each class the certificate checks
+properness at its least positive base through every $j$ with
+$b^{j-1}(b-1)+1\le\max P$. All subsequent differences are
+strictly larger than every listed prime, and for fixed $j,k$
+the differences strictly increase with the base. Section~9
+handles covers avoiding both $5$ and $7$.
+\end{proof}
+
+\begin{theorem}
+There are bases admitting a genuine three-prime cover without
+$5$ whose optimal largest prime is arbitrarily large.
+\end{theorem}
+\begin{proof}
+Given a bound at least $13$, take a positive multiple $A$ of
+all primes up to the bound. Every prime factor $q$ of
+$A^3-A+1$ exceeds the bound. Choose $b\ge q$ by the Chinese
+remainder theorem with $b\equiv A\pmod q$, $b\equiv3\pmod7$,
+$b\equiv2\pmod{13}$, and $b\equiv0\pmod p$ for all primes
+$p<q$ other than $7,13$. This rules out both pairs and makes
+$q$ a proper divisor of $D_{3,1}$. By item 2 there is a cover.
+At $j=3$ neither $7$ nor $13$ supplies a witness and every
+other prime below $q$ divides $b$, hence divides none of the
+differences. No cover using only primes less than $q$ works.
+\end{proof}
+
+The new classification uses exact integer arithmetic in
+\texttt{classify\_three\_prime.py}. It checks the nonzero
+resultants, factors their absolute values, tests common roots,
+and regenerates the residue CSV. The classification in this
+section has yet to be formalized in Lean. The accompanying Lean
+sources and their previously replayed statements are unchanged.
 
 \end{document}

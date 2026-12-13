@@ -492,3 +492,30 @@ classes are covered by 5, 11 and q.
 See the [manuscript and separate companion replay](research/modular-covers/).
 The proof of the base-2 classification and its published endpoint are
 unchanged.
+
+### Complete classification of genuine three-prime modular covers
+
+For the manuscript, a genuine cover is a cover at a base admitting no
+two-prime cover. The branch containing 5 has six possible auxiliary
+primes: 7, 11, 17, 19, 23 and 73. Requiring simultaneous witnesses at
+exponents 6 and 18 gives 24 candidate primes, then a progression test
+gives the exact residue table. The order-three residues 2 and 4 modulo
+7 survive. Its order-six residues already give a two-prime cover.
+
+With 7 and without 5, the order-three residues give no covers.
+The order-six residues lead to a variable-prime family with fixed
+pair {7,13} and seven further prime triples with 64 residue classes.
+Requiring witnesses at selected pairs from {3,4,9,15} gives finite
+resultant tables. Two leftover cases require checking exponent 33.
+The unboundedness argument for the {7,13} family uses the constant
+term 1 of X^3-X+1 and the Chinese remainder theorem. The two prior
+types avoiding both 5 and 7 complete the classification.
+
+The v2 manuscript and standalone scripts record the exact checks,
+including equality, early exponents, and a direct period check on
+the finite list with prime-removal negative controls. The new global
+classification is pending Lean formalization. The manuscript builds
+on the earlier pair classification, resultant computation and
+Chinese remainder construction. No numerical classification bound
+changed. A next formalization target is a reusable checked
+certificate for joint witnesses and periodic coverage.
