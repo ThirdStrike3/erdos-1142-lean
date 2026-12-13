@@ -25,11 +25,18 @@ cp "$src"/{classify_three_prime.py,check_five_branch.py,check_optimal_sets.py} "
 python3 "$build/standalone/classify_three_prime.py"
 cmp "$src/finite-7-without-5.csv" "$build/standalone/finite-7-without-5.csv"
 python3 "$src/check_three_prime_residues.py"
+python3 "$src/check_residual_seven.py"
 lake env bash -ec '
     src=$1
     build=$2
     export LEAN_PATH="$build:$LEAN_PATH"
-    modules=(PowerRelations ModularCovers CoverBezout CoverTables CoverClassification CoverFamilies Audit CoverWithout57 CoverAvoiding57Lower CoverSharedEarly CoverStructural CoverShared45 CoverThreeAnchors CoverAnchorMinimal CoverUnbounded CoverJoint6_18 CoverJointWitness CoverJointResultant CoverFiveProgression CoverFiveAuxiliary CoverFiveBranch)
+    modules=(PowerRelations ModularCovers CoverBezout CoverTables CoverClassification CoverFamilies Audit CoverWithout57 CoverAvoiding57Lower CoverSharedEarly CoverStructural CoverShared45 CoverThreeAnchors CoverAnchorMinimal CoverUnbounded CoverJoint6_18 CoverJointWitness CoverJointResultant CoverFiveProgression CoverFiveAuxiliary CoverFiveBranch
+        CoverFiveGenuine CoverSevenPeriod CoverSevenFinite CoverSevenJoint CoverSevenNecessary
+        CoverSevenAnchor3_9 CoverSevenAnchor3_15 CoverSevenAnchor4_9 CoverSevenAnchor4_15
+        CoverSevenSplit CoverSevenAnchor3_33 CoverSevenAnchor4_33 CoverSevenVariable CoverSevenBounds CoverSevenAnchorRoots CoverSevenReject CoverSevenMixed
+        CoverSevenResidualTools CoverSevenResidualRows CoverSevenResidual3_1 CoverSevenResidual3_2
+        CoverSevenResidual4_1 CoverSevenResidual4_2 CoverSevenResidual4_3 CoverSevenResidualCheck CoverSevenComplete
+        CoverSevenAnchor3_7 CoverSevenAnchor5_9 CoverWithout57Roots CoverWithout57Rows CoverWithout57Complete CoverGenuineClassification)
     for module in "${modules[@]}"; do
         lean --root="$src" -o "$build/$module.olean" "$src/$module.lean"
     done

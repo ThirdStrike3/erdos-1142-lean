@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{13 December 2026 \quad\textbullet\quad Version 3}
+\date{13 December 2026 \quad\textbullet\quad Version 4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,7 @@ all fixed sets of at most two primes that can rule out every candidate with
 $j\ge2$ by proper divisors. The only possible pairs are $\{3,5\}$ and
 $\{5,7\}$, and we give their exact base classes and boundary cases. We also
 give infinite families with minimum cover size three and establish a sharp
-largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. A further exact classification gives all genuine three-prime covers, including an unbounded family without 5.
+largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. Lean 4 verifies the classification of all genuine three-prime covers, including the criterion for an unbounded family without 5.
 \end{abstract}
 
 \section{Definitions and results}
@@ -534,7 +534,12 @@ The exact finite check is implemented in
 \texttt{check\_avoiding\_57.py}. It uses the same integer determinant
 as the preceding certificate and reduces the unbounded search over
 $q$ to eight explicit possibilities. The classification in this
-section has yet to be formalized in Lean.
+section is verified by \texttt{covers\_without57\_iff} and
+\texttt{without57\_row\_no\_pair\_iff}. The Lean proof uses a different
+finite reduction. After forcing $3$, it assigns the exponents $3,5$
+to distinct primes. The exponents $7,9$ must also be split between
+those two primes. The checked joint-root tables reduce the two
+assignments to a finite check at exponents $2,11,13,15$.
 
 \newpage
 \section{Unbounded optimal largest prime}
@@ -765,40 +770,41 @@ differences. No cover using only primes less than $q$ works.
 
 \section{Verification scope}
 
-For item 1 of Theorem~\ref{thm:all-triples}, the Lean companion
-proves the cover criterion in both directions under the branch
-hypotheses. In \texttt{CoverJointResultant.lean}, evaluating the
-integer polynomial B\'ezout identity shows that a common witness
-divisor divides the corresponding resultant. A separate checked
-certificate in \texttt{CoverJoint6\_18.lean} proves the 24-prime
-restriction from all 85 eligible pairs of witness exponents at
-6 and 18. The certificate checks integer B\'ezout identities,
-the factorization of their common nonzero multiple, and primality
-of its factors.
+The Lean theorem \texttt{genuine\_triple\_classification} proves
+Theorem~\ref{thm:all-triples} as an equivalence for $b\ge2$,
+three distinct primes in increasing order, and a base admitting no
+two-prime cover. The witness definition keeps both $k<j$ and
+$p<D_{j,k}$. The theorem uses the following three checked branches.
 
-The theorem \texttt{covers\_five\_iff\_auxiliary\_row} applies to
-$b\ge5$ with $b\bmod5\in\{2,3\}$ and no cover $\{5,7\}$.
-It takes primes $q>7$ and $r\notin\{3,5\}$, with a proper
-witness from $q$ at $j=2$. It proves that $\{5,q,r\}$ covers
-the base precisely for the 22 entries of Table~\ref{tab:five}.
-The proof checks eligibility at the first representative of
-every covered phase and preserves it on each repeat. Properness
-at $j=2$ provides the threshold for $q$ even when $q>b$.
-The reductions from the genuine-cover hypotheses to these
-branch hypotheses are given in the proof of the theorem above.
+For the branch containing $5$, \texttt{covers\_five\_of\_no\_pair\_iff}
+derives the residue and exponent-two hypotheses from the genuine-cover
+condition. Integer B\'ezout certificates for the 85 eligible witness
+pairs at exponents $6$ and $18$ give the 24-prime restriction. The
+checked period and exclusion tables give the six auxiliary primes and
+the 22 rows of Table~\ref{tab:five}.
 
-The exact standalone computation for the other branches is
-\texttt{classify\_three\_prime.py}, together with the Section~9
-certificate. The former checks nonzero resultants, factors
-their absolute values, tests common roots, and regenerates the
-64-row CSV. An independent direct period test checks these rows
-and tests each prime removal. The global three-prime
-classification remains partly formalized.
+For the branch containing $7$ and avoiding $5$,
+\texttt{genuine\_seven\_without\_five\_iff} checks the variable
+family and all 64 finite rows. In the two residual cases, the
+same prime witnesses $33$ and either $3$ or $4$. The certificate
+checks an integer B\'ezout identity to bound its prime divisors and a
+modular B\'ezout identity, or a small finite check, to verify the
+common roots. The CRT check then assigns each case to a listed row
+or exhibits a missing exponent. Eight cases pass the shorter list
+of checks and fail at exponent $4125$. A verified modular recurrence
+checks that exponent without expanding the powers.
 
-The companion replay checks all 21 Lean modules with Lean 4.30.0
-and the pinned Mathlib revision. The new axiom audits use only
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The manuscript archive includes sources, deterministic certificate
-generators, the residue data, and the replay log.
+For the branch avoiding both $5$ and $7$, the two equivalences in
+Section~9 verify all 12 rows and the condition for a cover from
+that table to be genuine. The companion includes independent
+standalone checks for the finite results. The unboundedness
+constructions and the universal-set optimality computation also
+appear in the paper with their own verification scope.
+
+The recorded kernel replay covers all 53 companion modules
+with Lean 4.30.0 and pinned Mathlib. The classification uses
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The archive includes the sources, deterministic certificate
+generators, residue data and replay logs.
 
 \end{document}

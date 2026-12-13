@@ -1,0 +1,10 @@
+'ModularCovers.mem_sevenRoots_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.mem_sevenRoots_3_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.mem_sevenRoots_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.mem_sevenRoots_4_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverSevenAnchorRoots
+'ModularCovers.seven_mixed_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.seven_classification_except_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.genuine_seven_without_five_except_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverSevenMixed
+Direct full-period checks passed for 64 rows, with Lean CSV agreement, all 192 prime removals, and early threshold controls.

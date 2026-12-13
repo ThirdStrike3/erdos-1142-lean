@@ -1,0 +1,15 @@
+'ModularCovers.genuine_seven_without_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverSevenComplete
+/workspace/erdos-modular-publication/research/modular-covers/CoverGenuineClassification.lean:30:49: warning: 'tauto' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/erdos-modular-publication/research/modular-covers/CoverGenuineClassification.lean:30:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ModularCovers.genuine_triple_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoverGenuineClassification
+Exponent-33 certificates agree with the independent period check.
+The 4125 negative control rejects eight cases passing all earlier chosen checks.
+(3, 17, 23) 1173 [62, 248, 266, 269, 386, 473, 860, 998]
+(3, 17, 41) 2091 [197, 743, 1304, 1727]
+Eight possible third primes reduced to exactly two.

@@ -575,3 +575,44 @@ unchanged. Priorities for a later formalization are removing the
 branch hypotheses using the two-prime exclusion and checking the
 joint witness coverage and generalized CRT tests for the branch
 containing 7 and avoiding 5.
+
+### Formalization after Version 3
+
+The five-branch equivalence now derives its auxiliary-prime and residue
+hypotheses from the genuine-cover condition. In the seven branch, Lean
+excludes the inactive and order-three base residues modulo 7 and proves
+that the primes supporting exponents 3 and 4 are distinct. The anchor
+certificates at exponents 9, 15 and 33 reduce the remaining necessity
+argument to the variable {7,13,q} family and bounded lists of primes.
+The exact variable-family criterion and sufficiency of all 64 finite
+rows are kernel-checked. The mixed assignments for 9 and 15 now have checked common-root
+tables, explicit missing-exponent certificates and CRT verification.
+Only the two same-prime cases with 23 or 47 still need the common-root
+and exclusion checks at exponent 33. The standalone computation
+enumerates 164 and 132 oriented residual prime/residue pairs,
+respectively, before applying the two base residues modulo 7.
+These counts guide the remaining certificate work.
+
+The first finite-row implementation used random access into a witness
+array under kernel decision and exceeded the Cloud memory limit.
+Sequential checking of the indexed witness list replays the same
+periods. At the larger prime cutoffs, kernel reduction of the generic
+primality decision also exceeded the memory limit. The generated
+joint-witness modules now use `norm_num` to construct primality proofs,
+and the kernel checks those proofs.
+
+### Version 4 complete genuine three-prime classification
+
+The exponent-33 branch now uses integer Bézout certificates for the
+candidate primes and modular Bézout certificates for the common roots.
+The two residual tables close with eight explicit exclusion exponents.
+Eight cases in the branch with 23 survive the shorter list and fail
+at exponent 4125. A rolling modular recurrence handles that check with
+small residues. The independent Python checks confirm the residual
+results and all 12 rows in the branch avoiding both 5 and 7.
+
+The five and seven branches and the branch avoiding both are combined
+in `genuine_triple_classification`. It is an equivalence for bases
+admitting no two-prime cover and sorted distinct prime triples.
+All 53 companion modules passed kernel replay across the main and
+targeted runs. The numerical endpoint for base 2 remains 2^118.

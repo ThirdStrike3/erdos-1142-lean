@@ -1,6 +1,8 @@
 """Complete finite check of the branch avoiding both 5 and 7."""
 from itertools import product
 from math import lcm
+from pathlib import Path
+import re
 from check_optimal_sets import polynomial, prime_factors, resultant
 
 def hit(base,j,p):
@@ -44,6 +46,13 @@ def main():
     assert actual == {23:[62,248,266,269,386,473,860,998], 41:[197,743,1304,1727]}
     assert min(actual[23])**2-min(actual[23])+1 > 23
     assert min(actual[41])**2-min(actual[41])+1 > 41
+    source = Path(__file__).with_name("CoverWithout57Rows.lean").read_text()
+    literal = re.search(r"def without57Rows .* := \[([^\]]*)\]", source)
+    assert literal
+    declared = [tuple(map(int, row.split(","))) for row in
+                re.findall(r"\((\d+, \d+, \d+, \d+)\)", literal[1])]
+    expected = {(17, p, 51*p, b) for p, rs in actual.items() for b in rs}
+    assert len(declared) == len(expected) and set(declared) == expected
     for p, rs in actual.items():
         print((3,17,p),51*p,rs)
     print("Eight possible third primes reduced to exactly two.")

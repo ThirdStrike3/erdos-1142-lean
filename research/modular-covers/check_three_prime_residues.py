@@ -1,5 +1,6 @@
 """Independently check the finite residue rows by a direct period replay."""
 import csv
+import re
 from itertools import combinations
 from math import lcm
 from pathlib import Path
@@ -47,10 +48,17 @@ def main():
         for pair in combinations(primes, 2):
             assert not cover(base, pair)
     assert len(seen) == 64
+    lean_rows = table.with_name("CoverSevenFinite.lean").read_text()
+    literal = re.search(r"def sevenFiniteRows .* := \[([^\]]*)\]", lean_rows)
+    assert literal
+    declared = [tuple(map(int, row.split(","))) for row in
+                re.findall(r"\((\d+, \d+, \d+, \d+)\)", literal[1])]
+    expected = {(q, r, p*q*r, base) for (p, q, r), base in seen}
+    assert len(declared) == len(expected) and set(declared) == expected
     assert not witness(3, (7,), 2)  # A divisor equal to the difference fails.
     assert witness(10, (7,), 2)
     assert not witness(10, (103,), 2)
-    print("Direct full-period checks passed for 64 rows, all 192 prime removals, and early threshold controls.")
+    print("Direct full-period checks passed for 64 rows, with Lean CSV agreement, all 192 prime removals, and early threshold controls.")
 
 
 if __name__ == "__main__":

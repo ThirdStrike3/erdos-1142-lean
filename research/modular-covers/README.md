@@ -138,3 +138,22 @@ Both Python scripts are separate from the kernel proof.
 
 For Version 3, `v3-companion-replay.log` records the full 21-module
 replay and the standalone regeneration and comparison of the 64-row CSV.
+
+## Version 4 classification
+
+`genuine_triple_classification` in `CoverGenuineClassification.lean`
+is the equivalence for genuine covers by three distinct primes in
+increasing order. The five branch now derives its hypotheses.
+The seven branch certifies the exponent-33 residual roots and checks
+the remaining CRT cases, including eight rejections at exponent 4125.
+The branch avoiding both 5 and 7 certifies both prime triples and all
+12 residue classes, with a separate genuineness criterion.
+
+Run `bash verify.sh /path/to/erdos-1142-lean` for all 53 modules.
+The archived run replays 52 modules in `v4-companion-replay.log`
+and the final classification in `v4-classification-replay.log`.
+The latter also records the independent residual and table checks.
+Use `generate_residual_roots.py rows` for the root data and
+`generate_residual_roots.py j k` for each exponent-33 certificate.
+Pass `without57` to `generate_seven_anchor_roots.py` and
+`generate_seven_covers.py` for the final branch.
