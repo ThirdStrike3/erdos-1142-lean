@@ -23,13 +23,15 @@ The theorem `exact_relation` proves that the two definitions differ only at 3, 5
 
 The Lean proof checks small terms through 1,330, then excludes the remaining integers in 37 consecutive bands. [PowerCover.lean](PowerCover.lean) proves the CRT filter and checks explicit proper divisors for sparse surviving bits. [TernarySmall.lean](TernarySmall.lean) proves why trial divisors through 36 suffice in the initial interval.
 
-Two independent Python calculations reached the endpoints below. The extension from $3^{43}$ to $3^{45}$ and the base-4 and base-5 searches are computational results without Lean certificates. Each search starts at $b+1$ and includes its upper endpoint. Both conventions gave the same last term in each row.
+The table gives inclusive endpoints for the Lean certificates and the independently checked Python searches. Each search starts at $b+1$. The strict and relaxed lists have the same last term in each row.
 
-| Base | Inclusive endpoint | Strict count | Count allowing 1 | Last term found |
-| --- | ---: | ---: | ---: | ---: |
-| 3 | $3^{45}=2954312706550833698643$ | 20 | 22 | 1,330 |
-| 4 | $4^{18}=68719476736$ | 100 | 102 | 5,833,497 |
-| 5 | $5^{20}=95367431640625$ | 66 | 67 | 7,726,572 |
+| Base | Lean-certified endpoint | Independently checked Python endpoint | Strict count | Count allowing 1 | Last term found |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | [A067527 and relaxed base 3](Ternary.lean) through $3^{43}$ | $3^{45}=2954312706550833698643$ | 20 | 22 | 1,330 |
+| 4 | [A100348 and A067528](https://github.com/ThirdStrike3/erdos-1142-lean/blob/5d73b9ae54ec855606722d9b4d2e143b5cc0384f/Base4.lean) through $4^{18}$ | $4^{18}=68719476736$ | 100 | 102 | 5,833,497 |
+| 5 | [A067529 and relaxed base 5](https://github.com/ThirdStrike3/erdos-1142-lean/blob/5d73b9ae54ec855606722d9b4d2e143b5cc0384f/Base5.lean) through $5^{20}$ | $5^{20}=95367431640625$ | 66 | 67 | 7,726,572 |
+
+The base-4 and base-5 Lean certificates are in the linked `listed-powers` revision. For base 3, the interval $(3^{43},3^{45}]$ was checked by the two Python searches.
 
 [RepresentationCounts.lean](RepresentationCounts.lean) proves that for $n\ge 4$, [A397307](https://oeis.org/A397307) attains $\lfloor\log_2(n-2)\rfloor$ exactly at members of A067526. For $105<n\le 2^{116}$ both A397307 and [A109925](https://oeis.org/A109925) are strictly below that quantity. The second count includes exponent zero.
 
