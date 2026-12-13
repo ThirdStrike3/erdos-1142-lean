@@ -19,8 +19,8 @@ Compared on 12 December 2026 with the public [OEIS data mirror](https://github.c
 
 | Entry | Reporting status | Project contribution |
 | --- | --- | --- |
-| [A067526](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067526.seq) | Adam Whiteley proposed a [draft](https://oeis.org/draft/A067526) on 12 December. Check the draft before further edits. | Lean certifies 10 terms through 2^116. Both searches now reach 2^132. Allowing 1 adds exactly 3, 5 and 9 at any height. |
-| [A039669](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A039/A039669.seq) | Alekseyev reports no other terms below 2^120. A [working report](https://www.erdosproblemaday.com/report/1142) also discusses larger numerical searches. | Lean certifies 7 terms through 2^116. Both traversals exclude additional terms through 2^132. This goes beyond the interval discussed in that report. |
+| [A067526](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067526.seq) | Adam Whiteley proposed a [draft](https://oeis.org/draft/A067526) on 12 December. Check the draft before further edits. | Lean certifies 10 terms through 2^118. Both searches now reach 2^132. Allowing 1 adds exactly 3, 5 and 9 at any height. |
+| [A039669](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A039/A039669.seq) | Alekseyev reports no other terms below 2^120. A [working report](https://www.erdosproblemaday.com/report/1142) also discusses larger numerical searches. | Lean certifies 7 terms through 2^118. Both traversals exclude additional terms through 2^132. This goes beyond the interval discussed in that report. |
 
 The [numerical logs](verification/base2/) cover 16 consecutive bands starting immediately after 2^116. The final band alone visits 464,486,400 leaves in one traversal and 729,907,200 in the other. Neither has an unresolved candidate. The 2^132 result was absent from both entries in the snapshot. Check the draft and subsequent publications before reporting.
 
@@ -30,7 +30,7 @@ Write L = floor(log2(n−2)). Only exponents 1 through L can give a prime differ
 
 Including exponent zero adds one if n−1 is prime. For odd n ≥ 5 this cannot happen. For even n ≥ 8, the two differences n−2 and n−4 are both composite, so one extra contribution cannot restore equality. At n = 4 the count rises from 1 to 2 while L = 1. At n = 6 it rises from 1 to 2 while L = 2. See [full_count and full_count_zero](RepresentationCounts.lean).
 
-Through 2^116 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9, 15, 21, 45, 75, 105. For A109925 they are 5, 6, 7, 9, 15, 21, 45, 75, 105. Both counts are strictly below L from 106 through 2^116 by Lean. Combining the identities with the numerical base 2 exclusion extends the inequality computationally through 2^132.
+Through 2^118 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9, 15, 21, 45, 75, 105. For A109925 they are 5, 6, 7, 9, 15, 21, 45, 75, 105. Both counts are strictly below L from 106 through 2^118 by Lean. Combining the identities with the numerical base 2 exclusion extends the inequality computationally through 2^132.
 
 ## How to verify the lists
 

@@ -2,7 +2,7 @@
 
 ## Current result
 
-[Proof.lean](Proof.lean) proves both classifications through $2^{116}$ inclusive. See the [current proof guide and verification commands](README.md) for a fresh checkout. The entries below are chronological. Bounds, module counts, timings and local Cloud paths describe individual runs. The [archived verification directory](https://github.com/ThirdStrike3/erdos-1142-lean/tree/proof-2p116-audited/verification) preserves the earlier logs and audit data.
+[Proof.lean](Proof.lean) proves both classifications through $2^{118}$ inclusive. See the [current proof guide and verification commands](README.md) for a fresh checkout. The entries below are chronological. Bounds, module counts, timings and local Cloud paths describe individual runs. The [archived verification directory](https://github.com/ThirdStrike3/erdos-1142-lean/tree/proof-2p116-audited/verification) preserves the earlier logs and audit data.
 
 ## 2026-12-11 — finite classification
 
@@ -454,3 +454,26 @@ The seven-modulus primary and independent CRT traversals both completed
 the band with zero unresolved candidates. The saved-log audit validates
 the exact endpoints and all sixteen consecutive bands. See the
 [base-2 logs](verification/base2/).
+
+
+## 2026-12-13 — Full kernel replay through 2^118
+
+The compact inverse format now covers both adjoining bands from 2^116
+through 2^118 inclusive. The second plan's initial cap-467 rows leave
+multiplier 558847850738933. The witness with exponent 95 and divisor 487
+rules it out. The expanded plan uses terminal primes through 997.
+Both tables are checked in groups of eight so the kernel can release
+large intermediate terms between goals.
+
+The pinned build passed 28 Python tests. The complete verification
+replayed all 150 local modules, with each module in a fresh process.
+The new exclusion and classification theorems use only propext,
+Classical.choice and Quot.sound. The run records per-module time and
+peak Linux RSS. The earlier monolithic project replay for the recovered
+2^117 candidate had been terminated inside leanchecker.
+
+A matched sample of 48 leaves in the older band ending at 2^115 used
+eight explicit residuals and included forged-divisor and omitted-residual
+controls. It checked successfully, taking 2.81 user CPU seconds compared
+with 2.31 seconds for the full mask, and generated 12 KiB compared with
+4.5 KiB for the full mask. The full-mask plan is retained in production.
