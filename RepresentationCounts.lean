@@ -37,7 +37,7 @@ theorem full_count {n : Nat} (hn : 4 ≤ n) :
     have := (slots_spec (k:=j+1) hn).mp hj
     exact (h.2 (j+1) (by omega) (by omega)).resolve_right (by omega)
 
-private theorem even_count {n : Nat} (hn : 10 ≤ n) (even : 2 ∣ n) :
+private theorem even_count {n : Nat} (hn : 8 ≤ n) (even : 2 ∣ n) :
     A397307 n + 2 ≤ slots n := by
   have p : ¬(n-2).Prime := Nat.not_prime_of_dvd_of_lt
     (show 2 ∣ n-2 by omega) (by decide) (by omega)
@@ -60,6 +60,25 @@ private theorem even_count {n : Nat} (hn : 10 ≤ n) (even : 2 ∣ n) :
     subst m
     change List.countP _ [0,1] + 2 ≤ 2
     simp [p, q]
+
+/-- Including exponent zero trades the equality case 4 for 6.
+The other equality cases agree for every n, without a search cutoff. -/
+theorem full_count_zero {n : Nat} (hn : 4 ≤ n) :
+    A109925 n = slots n ↔ (A067526 n ∧ n ≠ 4) ∨ n = 6 := by
+  rw [← full_count hn]
+  by_cases small : n = 4 ∨ n = 6
+  · rcases small with rfl | rfl <;> decide +kernel
+  unfold A109925
+  split
+  · rename_i hp
+    have even : 2 ∣ n := by
+      by_contra e
+      exact Nat.not_prime_of_dvd_of_lt (show 2 ∣ n-1 by omega) (by decide) (by omega) hp
+    have := even_count (by omega) even
+    omega
+  · omega
+
+#print axioms full_count_zero
 
 theorem both_counts {n : Nat} (lo : 105 < n) (hi : n ≤ 2^116) :
     A397307 n < slots n ∧ A109925 n < slots n := by

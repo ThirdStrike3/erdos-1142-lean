@@ -31,7 +31,7 @@ def valid (b K lo d : Nat) (r : ProgressionRow) : Bool :=
   decide (1 < r.p ∧ b^K + r.p < lo ∧ d*r.inv % r.p = 1 ∧
     (r.mask ||| strikes b r.p r.inv K) = 2^r.p-1)
 
-private theorem pass {b K lo d n i : Nat} {r : ProgressionRow}
+theorem pass {b K lo d n i : Nat} {r : ProgressionRow}
     (hb : 0 < b) (h : Relaxed b n) (lower : lo ≤ n)
     (ok : valid b K lo d r) (eq : d*i ≡ n [MOD r.p]) : r.mask.testBit (i % r.p) := by
   obtain ⟨hp,ht,inv,allBits⟩ := of_decide_eq_true ok
@@ -72,7 +72,7 @@ def filterBits (a : Nat) : List Tile → Nat → Nat
       let r := t.row
       filterBits a ts (acc &&& (tile r.p r.mask t.depth >>> ((a*r.inv) % r.p)))
 
-private theorem survives {b K lo d width a j : Nat} {ts : List Tile}
+theorem survives {b K lo d width a j : Nat} {ts : List Tile}
     (hb : 0 < b) (ok : ts.all (tileOK b K lo d width)) (ha : lo ≤ a) (hj : j < width)
     (h : Relaxed b (a+d*j)) {x : Nat} (live : x.testBit j) :
     (filterBits a ts x).testBit j := by

@@ -1,0 +1,44 @@
+// Check packed phase indexing against exact modular arithmetic.
+#define main search_main
+#include "search.cpp"
+#undef main
+
+#include <cassert>
+#include <random>
+
+int main() {
+    const U lo = power(45) + 524;
+    const W step = 27033343920160130ULL;
+    const auto ps = primes(523);
+    auto filters = rows(lo, 45, 523, ps);
+    std::erase_if(filters, [step](const Row& row) { return step % row.p == 0; });
+    std::mt19937_64 random(1142);
+    int tested = 0;
+    for (size_t i = 0; i < filters.size();) {
+        int end = std::min(i + 3, filters.size());
+        W period = 1;
+        for (int j = i; j < end; ++j) period *= filters[j].p;
+        if (period > 740000) end = i + 1;
+        auto a = make_group(filters, i, end, step, false);
+        auto b = make_group(filters, i, end, step, true);
+        assert(a.p == b.p && a.inv == b.inv && a.words == b.words);
+        for (int sample = 0; sample < 120; ++sample) {
+            U start = lo + random();
+            W w = random() % 1000000;
+            W word = a.words[(W(start % a.p) * a.inv + w) % a.p];
+            for (int bit = 0; bit < 64; ++bit) {
+                U n = start + U(step) * (64*w + bit);
+                bool allowed = true;
+                for (int j = i; j < end; ++j) {
+                    unsigned p = filters[j].p;
+                    for (U x = 3; x <= power(45); x *= 3)
+                        if (n > x + p && (n-x) % p == 0) allowed = false;
+                }
+                assert(bool((word >> bit) & 1) == allowed);
+                ++tested;
+            }
+        }
+        i = end;
+    }
+    std::cout << "Checked " << tested << " mask bits against exact division.\n";
+}

@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from generate_listed import modules
 from generate_ternary import GROUPS
 from generate_progression import BANDS, certificate_modules
 
@@ -24,5 +25,6 @@ if "--replay" in sys.argv:
                     "Certificate61", "Extension64", "Certificate66", "Certificate77",
                     "Progression", "CriticalPrimes", "TargetReductions", "ProgressionFast", "ProgressionControls",
                     *(module for bit in BANDS for module in certificate_modules(bit)), "Proof", "RepresentationCounts",
-                    "PowerCover", "TernarySmall", *(f"TernaryTo{end}" for _, end in GROUPS), "Ternary"],
+                    "PowerCover", "TernarySmall", *(f"TernaryTo{end}" for _, end in GROUPS), "Ternary",
+                    "ListedCover", *modules()],
                    check=True)
