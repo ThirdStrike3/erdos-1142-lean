@@ -60,7 +60,7 @@ def plan(bit, skip, span, cap):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bit", type=int, choices=range(114, 131))
+    parser.add_argument("bit", type=int, choices=range(114, 132))
     parser.add_argument("--skip", type=int, default=0)
     parser.add_argument("--span", type=int, default=0)
     parser.add_argument("--cap", type=int, default=2000, choices=(200, 467, 2000))

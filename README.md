@@ -6,8 +6,8 @@ For n > b consider each difference n − b^k with k positive and b^k < n. **Stri
 
 | OEIS | Definition | Lean through | Search through | Terms | Last found | Proof |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [A039669](https://oeis.org/A039669) | Base 2 strict | 2^116 | 2^131 | 7 | 105 | [classification116](Proof.lean) |
-| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^116 | 2^131 | 10 | 105 | [classification116](Proof.lean) |
+| [A039669](https://oeis.org/A039669) | Base 2 strict | 2^116 | 2^132 | 7 | 105 | [classification116](Proof.lean) |
+| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^116 | 2^132 | 10 | 105 | [classification116](Proof.lean) |
 | [A067527](https://oeis.org/A067527) | Base 3 strict | 3^43 | 3^50 | 20 | 1,330 | [A067527](Ternary.lean) |
 | [A100348](https://oeis.org/A100348) | Base 4 strict | 4^18 | 4^18 | 100 | 5,833,497 | [A100348](Base4.lean) |
 | [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^18 | 4^18 | 102 | 5,833,497 | [A067528](Base4.lean) |
@@ -20,7 +20,7 @@ Two counting sequences have **unbounded** equality tests for n ≥ 4. Write L = 
 | [A397307](https://oeis.org/A397307) | Positive | Exactly at A067526 members in this range | [full_count](RepresentationCounts.lean) |
 | [A109925](https://oeis.org/A109925) | Nonnegative | Same inputs with 4 replaced by 6 | [full_count_zero](RepresentationCounts.lean) |
 
-Both counts are strictly below L for 105 < n ≤ 2^116 in Lean. Together with the base 2 search the identities extend this conclusion numerically through 2^131. The [results register](RESULTS.md) explains the exceptional cases and lists the evidence for each sequence.
+Both counts are strictly below L for 105 < n ≤ 2^116 in Lean. Together with the base 2 search the identities extend this conclusion numerically through 2^132. The [results register](RESULTS.md) explains the exceptional cases and lists the evidence for each sequence.
 
 ## Lists and unrestricted relations
 
