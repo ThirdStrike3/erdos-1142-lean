@@ -6,17 +6,19 @@ if (( $# != 0 && $# != 2 )); then
     exit 2
 fi
 first=${1:-116}
-last=${2:-128}
-if [[ ! $first =~ ^11[6-9]$|^12[0-8]$ || ! $last =~ ^11[6-9]$|^12[0-8]$ ]] ||
+last=${2:-130}
+if [[ ! $first =~ ^(11[6-9]|12[0-9]|130)$ || ! $last =~ ^(11[6-9]|12[0-9]|130)$ ]] ||
    (( first > last )); then
-    echo "Require 116 <= FIRST_BIT <= LAST_BIT <= 128." >&2
+    echo "Require 116 <= FIRST_BIT <= LAST_BIT <= 130." >&2
     exit 2
 fi
 
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 
-"${CXX:-g++}" -std=c++20 -O3 -Wall -Wextra -Werror search.cpp -lgmpxx -lgmp -o "$build/search"
+flags=()
+if [[ ${BASE2_NATIVE:-0} == 1 ]]; then flags+=(-march=native); fi
+"${CXX:-g++}" -std=c++20 -O3 "${flags[@]}" -Wall -Wextra -Werror search.cpp -lgmpxx -lgmp -o "$build/search"
 "${CXX:-g++}" -std=c++20 -O3 -Wall -Wextra -Werror check.cpp -o "$build/check"
 python3 test_search.py -v
 for ((bit=first; bit<=last; ++bit)); do

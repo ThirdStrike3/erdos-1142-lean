@@ -414,3 +414,35 @@ See the [sequence register](RESULTS.md) for the OEIS comparison and pending draf
 * **Counts** — [full_count_zero](RepresentationCounts.lean) uses the two composite even differences already available at n = 8 to extend the equality comparison to all n ≥ 4. Lean checks 4 and 6 separately.
 
 The generated base 4 and 5 files reuse the ternary CRT proof layout. Each 53-bit record stores an index, exponent and divisor. Lean validates the decoded arithmetic even if the lookup tree returns a record for the wrong start. The term tables come from the archived searches and are independently certified in Lean. Search code and logs do not enter the trusted kernel.
+
+
+## 2026-12-13 — Faster base-2 traversal and the 131 threshold
+
+The primary search now intersects eight mask words at once on AVX-512F
+machines. The full older band ending at 2^120 produced identical counters
+with the scalar and vector implementations. It took 29.01 s and 13.32 s,
+respectively, in the Cloud run. The independent traversal keeps its
+different CRT wheel and scalar mask construction. The reduced-cap test
+now also exercises a long progression with a known survivor in the
+vector loop.
+
+There is no multiple of 501298473603407557935 between 2^130 and
+2^130+131, including the latter endpoint. Both planners independently
+derive this gap and use the strict threshold to add 131 to the forced
+product throughout the following band. See the [numerical method and
+cost estimates](verification/base2/) and [additional OEIS
+cross-references](RESULTS.md#related-sequences-for-future-searches).
+
+The existing Cloud proof checkpoints show a standalone Lean aggregate
+for the adjoining band (2^117, 2^118]. The sharded aggregate checked
+with standard axioms. The separate full-project run for the extension
+through 2^117 was terminated inside leanchecker with exit status 143.
+Those checkpoints do not change the release's replay-backed bound.
+The new numerical traversal has no Lean inputs.
+
+Both complete traversals excluded every additional candidate through
+2^131 inclusive. Their independently derived endpoint and leaf counts
+passed the audit for all fifteen bands. In the band ending at 2^130,
+the primary walk took 77.52 s and the independent scalar walk took
+188.54 s. Through 2^131 the next band took 68.55 s and 72.49 s.
+The public Lean endpoint remains 2^116.

@@ -17,11 +17,12 @@ M = 501_298_473_603_407_557_935
 
 def scalar(bit, first, stop, cap):
     # Check divisibility in n coordinates, without wheel or table phases.
+    _, _, m = plan.interval(bit)
     powers = [2**e for e in range(1, bit + 1)]
     divisors = plan.primes(cap)
     survivors = []
     for i in range(first, stop):
-        differences = [M * i - power for power in powers]
+        differences = [m * i - power for power in powers]
         if not any(difference > p and difference % p == 0
                    for p in divisors for difference in differences):
             survivors.append(i)
@@ -36,14 +37,19 @@ class SearchTest(unittest.TestCase):
         cls.primary, cls.checker = (Path(cls.temp.name) / f for f in ('search', 'check'))
         for binary in (cls.primary, cls.checker):
             subprocess.run([os.environ.get("CXX", "g++"), "-std=c++20", "-O2",
-                            "-Wall", "-Wextra", "-Werror", str(HERE / (binary.name + ".cpp")),
+                            "-Wall", "-Wextra", "-Werror",
+                            *(["-march=native"] if os.environ.get("BASE2_NATIVE") == "1"
+                              and binary == cls.primary else []),
+                            str(HERE / (binary.name + ".cpp")),
                             "-o", str(binary),
                             *(["-lgmpxx", "-lgmp"] if binary == cls.primary else [])], check=True)
 
-    def compares(self, bit, skip, span, cap, expected):
+    def compares(self, bit, skip, span, cap, expected=None, wheel=None):
         first, stop, _ = plan.interval(bit, skip, span)
-        self.assertEqual(scalar(bit, first, stop, cap), expected)
-        wheel_size = "7" if bit >= 121 else "6"
+        direct = scalar(bit, first, stop, cap)
+        if expected is not None:
+            self.assertEqual(direct, expected)
+        wheel_size = str(wheel or (7 if bit >= 121 else 6))
         main = subprocess.run([self.primary, str(bit), wheel_size, "0", "0", "0", str(cap),
                                str(skip), str(span)], capture_output=True, text=True)
         layout = subprocess.check_output([sys.executable, str(HERE / "plan.py"), str(bit),
@@ -51,10 +57,10 @@ class SearchTest(unittest.TestCase):
                                           "--cap", str(cap)], text=True)
         alt = subprocess.run([self.checker], input=layout, capture_output=True, text=True)
         for result in (main, alt):
-            self.assertEqual(result.returncode, bool(expected), result.stderr)
+            self.assertEqual(result.returncode, bool(direct), result.stderr)
             got = [int(line.split("i=")[1]) for line in result.stdout.splitlines()
                    if line.startswith("unresolved ")]
-            self.assertEqual(sorted(got), expected)
+            self.assertEqual(sorted(got), direct)
             self.assertIn(f"first={first} stop={stop}", result.stdout)
 
     def test_control_survivor_and_divisor(self):
@@ -65,16 +71,33 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(KNOWN_I * M, KNOWN_N)
         self.assertEqual(KNOWN_N - 2**95, 487 * 575_255_718_558_297_318_868_055_749_457_101)
 
+    def test_long_progressions_with_residual(self):
+        first, _, _ = plan.interval(117)
+        # A two-prime wheel leaves over 512 positions in each progression.
+        # The known residual is inside a vector-sized batch when enabled.
+        self.compares(117, KNOWN_I - first - 160_000, 300_013, 467,
+                      [KNOWN_I], wheel=2)
+
+    def test_131_threshold_in_gap(self):
+        lower = 2**130
+        threshold = lower + 131
+        self.assertEqual(plan.forced(lower), M)
+        self.assertEqual(plan.forced(threshold - 1), M)
+        self.assertEqual(plan.forced(threshold), M * 131)
+        self.assertGreater((lower // M + 1) * M, threshold)
+        self.assertEqual(plan.interval(130)[2], M * 131)
+
     def test_edges(self):
         for bit, upper in [(116, False), (120, True), (127, True)]:
             first, stop, _ = plan.interval(bit)
             self.compares(bit, (stop - first - 65) if upper else 0, 65, 2000, [])
-        first, stop, _ = plan.interval(128)
-        self.compares(128, 0, 65, 2000, [])
-        self.compares(128, stop - first - 65, 65, 2000, [])
+        for bit in (128, 129, 130):
+            first, stop, _ = plan.interval(bit)
+            self.compares(bit, 0, 65, 2000, [])
+            self.compares(bit, stop - first - 65, 65, 2000, [])
 
     def test_full_endpoints_beyond_128_bits(self):
-        for bit in (127, 128):
+        for bit in (127, 128, 129, 130):
             with self.subTest(bit=bit):
                 output = subprocess.check_output(
                     [self.primary, str(bit), "7", "0", "0", "1", "2000"], text=True)
@@ -134,7 +157,7 @@ int main() {{
             threshold = 2**(q - 1) + q
             self.assertNotEqual(plan.forced(threshold - 1) % q, 0)
             self.assertEqual(plan.forced(threshold) % q, 0)
-        for bit in range(116, 129):
+        for bit in range(116, 130):
             first, stop, m = plan.interval(bit)
             self.assertEqual(m, M)
             self.assertLessEqual(m * (first - 1), 2**bit)

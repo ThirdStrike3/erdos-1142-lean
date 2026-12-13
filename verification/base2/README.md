@@ -1,13 +1,11 @@
-# Base 2 numerical exclusion through 2^129
+# Base 2 numerical exclusion through 2^131
 
 The search extends the base 2 exclusion from the pinned Lean repository revision
 `8a7623cc885b5b9fda119e464d085ae659e7ac49`. The numerical interval is
-**[83076749736557242056487941267521537, 680564733841876926926749214863536422912]**.
-It starts at 2^116 + 1 and includes 2^129. The newest band, added to branch
-commit `864ba59aa57f68c3e28695f9954024ffbedb590a`, is
-**[340282366920938463463374607431768211457, 680564733841876926926749214863536422912]**.
-Combined with the preceding Lean result through 2^116, the computations give
-the following lists through 2^129 for n > 2.
+**[83076749736557242056487941267521537, 2722258935367507707706996859454145691648]**.
+It starts at $2^{116}+1$ and includes $2^{131}$. Combined with the preceding
+Lean result through $2^{116}$, the computations give the following lists
+through $2^{131}$ for $n>2$.
 
 | Convention | Terms |
 |---|---|
@@ -18,7 +16,7 @@ Both use positive exponents with 2^k < n. The search above 2^116 excludes the
 relaxed convention directly, so it also excludes the strict one. The A039669
 entry credits Max Alekseyev with an earlier exclusion below 2^120. The
 extension here is a reproducible numerical result. The existing Lean
-classification bound in the pinned revision is 2^116. Values above 2^129 remain
+classification bound in the pinned revision is 2^116. Values above 2^131 remain
 outside this computation.
 
 ## Exact exclusions and coverage
@@ -27,7 +25,7 @@ For every prime q whose nonzero residues are all powers 2^e with 1 ≤ e < q,
 a qualifying n above 2^(q−1) + q must be a multiple of q. Otherwise one of those
 powers gives a positive difference divisible by q and strictly greater than q.
 Both implementations derive the product independently. In these bands the
-product is 501298473603407557935, over q = 3, 5, 11, 13, 19, 29, 37, 53, 59, 61,
+product through the band ending at $2^{130}$ is 501298473603407557935, over q = 3, 5, 11, 13, 19, 29, 37, 53, 59, 61,
 67, 83, 101 and 107.
 
 For each band (2^b, 2^(b+1)], write n = m i. The exact multiplier interval is
@@ -60,6 +58,8 @@ the leaf and word count bounds before enumeration.
 | 126 | 169700480272231078 | 339400960544462156 |
 | 127 | 339400960544462156 | 678801921088924311 |
 | 128 | 678801921088924311 | 1357603842177848621 |
+| 129 | 1357603842177848621 | 2715207684355697241 |
+| 130 | 20726776216455705 | 41453552432911409 |
 
 `search.cpp` combines the surviving residues using successive CRT lifts with
 wheel (2, 131, 139, 149, 163, 173). Both wheels add 179 from band 121 onward.
@@ -83,8 +83,9 @@ and libraries (such as `libgmp-dev` on Debian), and Python 3.8 or later.
 The script stops on a pipeline failure or unresolved candidate and runs both
 complete enumerations. Use `bash verification/base2/reproduce.sh 121 127` to
 reproduce the seven bands of the previous extension or specify any pair of inclusive band
-indices from 116 to 128. Use `bash verification/base2/reproduce.sh 128 128`
-for just the newest band. The script uses temporary binaries and `CXX` selects
+indices from 116 to 130. Use `bash verification/base2/reproduce.sh 128 128`
+to reproduce the historical band ending at 2^129. Use
+`bash verification/base2/reproduce.sh 129 130` for the two latest bands. The script uses temporary binaries and `CXX` selects
 the compiler. Compare the counters and endpoints to the saved logs. Timings
 can vary. Run `python3 verification/base2/audit_logs.py` to validate the saved
 logs against the exact endpoints and expected leaf counts.
@@ -177,3 +178,66 @@ The final `reproduce.sh 128 128` run exited 0. The [primary log](primary-129.txt
 records 55,665,225 CRT leaves in 187.28 seconds. The [independent log](independent-129.txt)
 records 85,353,345 leaves. Both runs leave zero candidates, and their counters
 match the initial concurrent runs. The saved-log audit accepts all thirteen bands.
+
+
+### Faster packed-word traversal
+
+On AVX-512F, the primary traversal intersects eight consecutive words at
+once. It tests whether the first four filters clear the batch before reading
+the other six masks. The last word still uses the scalar clip. On other
+machines the build uses the scalar path for every word. Select the native
+build with `BASE2_NATIVE=1 bash verification/base2/reproduce.sh`. To compare
+against the scalar loop on the same host and compiler flags, compile
+`search.cpp` with `-march=native -DSCALAR_MASKS`.
+
+On the same AMD EPYC 9V74 instance with GCC 14.2.0, 250,000-leaf samples
+in bands 119, 124, 127, 128 and 129 agreed on the word counts and found no
+survivors. The scalar/vector traversal times in seconds were 0.265/0.121,
+0.057/0.029, 0.370/0.160, 0.756/0.314 and 1.481/0.629. Both loops completed
+band 119 with zero survivors and identical counters. Those full traversals
+took 29.01 and 13.32 seconds, respectively, while other searches shared the
+machine. The bounded tests also include a 300,013-multiplier slice with a
+two-modulus wheel that reaches the vector loop and preserves the known
+cap-467 residual.
+
+### Crossing the 131 threshold
+
+In the band above $2^{130}$, the first multiple of the old forced product
+lies $13{,}532{,}139{,}368{,}954{,}311{,}511$ above the lower endpoint.
+There are no candidates through $2^{130}+131$, including equality. For
+every remaining candidate the inequality $n>2^{130}+131$ is strict.
+The 130 nonzero powers of 2 modulo 131 exhaust the nonzero residues, so
+131 can be multiplied into the old product for the entire band. The primary wheel replaces 131
+with 181, and the independent wheel uses 181 in place of its 131 column. Both
+planners independently derive this reduction by recomputing the forced
+product at one less than the first multiple. The new product is
+$65{,}670{,}100{,}042{,}046{,}390{,}089{,}485$.
+
+Run `python3 verification/base2/cost.py 129 138` to compare CRT leaf counts
+and upper bounds on packed words for different wheel widths before building
+tables. For the band ending at $2^{132}$, a seven-modulus wheel has
+464,486,400 leaves and at most 8,360,755,200 packed words. An eight-modulus
+wheel reduces the packed-word bound in the later bands before the next
+forced-prime transition at $2^{138}+139$, but its added leaf overhead
+outweighed the savings in the 100,000-leaf pilots. At the band ending
+at $2^{138}$, the observed rates project roughly 171 seconds for seven
+moduli and 232 seconds for eight. These are measurements of prefixes
+and estimates for complete bands. The pilots establish no new endpoint.
+
+
+### Extension from 2^129 to 2^131
+
+Both runs visited every CRT leaf with no unresolved candidate. These
+wall-clock traversal times include any contention from concurrent commands.
+
+| b | Primary leaves | Primary seconds | Independent leaves | Independent seconds |
+|---:|---:|---:|---:|---:|
+| 129 | 29,920,000 | 77.52 | 46,240,000 | 188.54 |
+| 130 | 606,379,851 | 68.55 | 944,824,419 | 72.49 |
+
+Logs for band 129 are [primary](primary-130.txt) and
+[independent](independent-130.txt). Logs for band 130 are
+[primary](primary-131.txt) and [independent](independent-131.txt).
+The [eight differential tests](tests-131.txt) cover both endpoints,
+a long progression under the reduced prime cap, and the strict 131
+threshold. The saved-log audit checks all fifteen bands.

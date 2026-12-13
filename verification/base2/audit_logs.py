@@ -27,6 +27,8 @@ def audit(bits, primary_name, independent_name):
     for bit, header, result, check in zip(bits, primary[::2], primary[1::2], independent):
         first, stop, m = interval(bit)
         wheel = (2, 131, 139, 149, 163, 173) + ((179,) if bit >= 121 else ())
+        if m % 131 == 0:
+            wheel = tuple(p for p in wheel if p != 131) + (181,)
         rows_by_prime = rows(bit, first, m, 2000)
         leaves = prod(sum(rows_by_prime[p]) for p in wheel)
         stride = prod(wheel)
@@ -53,3 +55,5 @@ if __name__ == "__main__":
     audit(range(116, 121), "primary.txt", "independent.txt")
     audit(range(121, 128), "primary-128.txt", "independent-128.txt")
     audit(range(128, 129), "primary-129.txt", "independent-129.txt")
+    audit(range(129, 130), "primary-130.txt", "independent-130.txt")
+    audit(range(130, 131), "primary-131.txt", "independent-131.txt")

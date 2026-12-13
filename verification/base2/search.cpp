@@ -11,6 +11,9 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#if defined(__AVX512F__) && !defined(SCALAR_MASKS)
+#include <immintrin.h>
+#endif
 
 using U = std::uint64_t;
 using Big = mpz_class;
@@ -37,7 +40,8 @@ static unsigned inverse(U x, unsigned p) {
 
 static Big forced(Big lower) {
     Big product = 1;
-    for (unsigned q = 3; q <= 129; q += 2) {
+    const auto bits = mpz_sizeinbase(lower.get_mpz_t(), 2);
+    for (unsigned q = 3; q <= bits; q += 2) {
         if (!prime(q) || lower < (Big(1) << (q - 1)) + q) continue;
         std::vector<bool> residues(q, false);
         unsigned r = 1;
@@ -76,6 +80,9 @@ struct Search {
            U skip = 0, U span = 0)
         : lower(Big(1) << bit), upper(Big(1) << (bit + 1)), m(forced(lower)),
           limit(leaf_limit), k(bit), modulus_limit(cap), alternate(alt) {
+        // No multiple of m lies strictly between lower and this first candidate.
+        // Apply any additional critical-prime thresholds in that empty interval.
+        m = forced(m * (lower / m + 1) - 1);
         first = checked_multiplier(lower / m + 1);
         stop = checked_multiplier(upper / m + 1);
         if (skip || span) {
@@ -199,7 +206,28 @@ struct Search {
         }
         auto nwords = (count + 63) / 64;
         words += nwords;
-        for (U w = 0; w < nwords; ++w) {
+        U w = 0;
+#if defined(__AVX512F__) && !defined(SCALAR_MASKS)
+        // Leave the final word to the scalar loop, which clips it to count.
+        for (; w + 8 < nwords; w += 8) {
+            __m512i live = _mm512_loadu_si512(masks[0] + w);
+            for (unsigned j = 1; j < 4; ++j)
+                live = _mm512_and_si512(live, _mm512_loadu_si512(masks[j] + w));
+            if (!_mm512_test_epi64_mask(live, live)) continue;
+            for (unsigned j = 4; j < packed_rows; ++j)
+                live = _mm512_and_si512(live, _mm512_loadu_si512(masks[j] + w));
+            unsigned lanes = _mm512_test_epi64_mask(live, live);
+            if (!lanes) continue;
+            std::array<U, 8> bits;
+            _mm512_storeu_si512(bits.data(), live);
+            while (lanes) {
+                unsigned lane = std::countr_zero(lanes);
+                check_word(a, w + lane, bits[lane]);
+                lanes &= lanes - 1;
+            }
+        }
+#endif
+        for (; w < nwords; ++w) {
             U live = masks[0][w] & masks[1][w] & masks[2][w] & masks[3][w];
             if (!live) continue;
             live &= masks[4][w] & masks[5][w] & masks[6][w];
@@ -207,11 +235,15 @@ struct Search {
             live &= masks[7][w] & masks[8][w] & masks[9][w];
             if (w + 1 == nwords && count % 64)
                 live &= (U(1) << (count % 64)) - 1;
-            while (live) {
-                auto b = std::countr_zero(live);
-                candidate(a + (64 * w + b) * stride);
-                live &= live - 1;
-            }
+            check_word(a, w, live);
+        }
+    }
+
+    void check_word(U a, U w, U live) {
+        while (live) {
+            auto b = std::countr_zero(live);
+            candidate(a + (64 * w + b) * stride);
+            live &= live - 1;
         }
     }
 
@@ -258,8 +290,8 @@ int main(int argc, char** argv) {
     if (argc < 3 || argc > 9 || argc == 8)
         throw std::invalid_argument("expected BIT WHEEL_SIZE [LEAF_LIMIT] [ALTERNATE] [ESTIMATE] [MODULUS_LIMIT] [SKIP SPAN]");
     auto bit = std::stoul(argv[1]), size = std::stoul(argv[2]);
-    if (bit < 114 || bit > 128 || size < 2 || size > 7)
-        throw std::invalid_argument("expected BIT 114..128 and WHEEL_SIZE 2..7");
+    if (bit < 114 || bit > 138 || size < 2 || size > 8)
+        throw std::invalid_argument("expected BIT 114..138 and WHEEL_SIZE 2..8");
     U limit = argc > 3 ? std::stoull(argv[3]) : 0;
     bool alternate = argc > 4 && std::stoi(argv[4]);
     bool estimate = argc > 5 && std::stoi(argv[5]);

@@ -19,10 +19,10 @@ Compared on 12 December 2026 with the public [OEIS data mirror](https://github.c
 
 | Entry | Reporting status | Project contribution |
 | --- | --- | --- |
-| [A067526](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067526.seq) | Adam Whiteley proposed a [draft](https://oeis.org/draft/A067526) on 12 December. Check the draft before further edits. | Lean certifies 10 terms through 2^116. Both searches now reach 2^129. Allowing 1 adds exactly 3, 5 and 9 at any height. |
-| [A039669](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A039/A039669.seq) | Alekseyev reports no other terms below 2^120. A [working report](https://www.erdosproblemaday.com/report/1142) also discusses larger numerical searches. | Lean certifies 7 terms through 2^116. Both traversals exclude additional terms through 2^129. This goes beyond the interval discussed in that report. |
+| [A067526](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067526.seq) | Adam Whiteley proposed a [draft](https://oeis.org/draft/A067526) on 12 December. Check the draft before further edits. | Lean certifies 10 terms through 2^116. Both searches now reach 2^131. Allowing 1 adds exactly 3, 5 and 9 at any height. |
+| [A039669](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A039/A039669.seq) | Alekseyev reports no other terms below 2^120. A [working report](https://www.erdosproblemaday.com/report/1142) also discusses larger numerical searches. | Lean certifies 7 terms through 2^116. Both traversals exclude additional terms through 2^131. This goes beyond the interval discussed in that report. |
 
-The [numerical logs](verification/base2/) cover 13 consecutive bands starting immediately after 2^116. The final band alone visits 55,665,225 leaves in one traversal and 85,353,345 in the other. Neither has an unresolved candidate. The 2^129 result was absent from both entries in the snapshot. Check the draft and subsequent publications before reporting.
+The [numerical logs](verification/base2/) cover 15 consecutive bands starting immediately after 2^116. The final band alone visits 606,379,851 leaves in one traversal and 944,824,419 in the other. Neither has an unresolved candidate. The 2^131 result was absent from both entries in the snapshot. Check the draft and subsequent publications before reporting.
 
 ## Why the counting identities work
 
@@ -30,7 +30,7 @@ Write L = floor(log2(n−2)). Only exponents 1 through L can give a prime differ
 
 Including exponent zero adds one if n−1 is prime. For odd n ≥ 5 this cannot happen. For even n ≥ 8, the two differences n−2 and n−4 are both composite, so one extra contribution cannot restore equality. At n = 4 the count rises from 1 to 2 while L = 1. At n = 6 it rises from 1 to 2 while L = 2. See [full_count and full_count_zero](RepresentationCounts.lean).
 
-Through 2^116 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9, 15, 21, 45, 75, 105. For A109925 they are 5, 6, 7, 9, 15, 21, 45, 75, 105. Both counts are strictly below L from 106 through 2^116 by Lean. Combining the identities with the numerical base 2 exclusion extends the inequality computationally through 2^129.
+Through 2^116 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9, 15, 21, 45, 75, 105. For A109925 they are 5, 6, 7, 9, 15, 21, 45, 75, 105. Both counts are strictly below L from 106 through 2^116 by Lean. Combining the identities with the numerical base 2 exclusion extends the inequality computationally through 2^131.
 
 ## How to verify the lists
 
@@ -41,3 +41,26 @@ Through 2^116 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9,
 * [PowerRelations.lean](PowerRelations.lean) proves the unrestricted identities for bases 3, 4 and 5. [Saved searches](verification/powers/) record both conventions separately via status codes.
 
 The [listed-term checker](ListedCover.lean) validates each positive difference by a gcd with a factorial through min(n−1, 2800), where n here denotes the difference. A composite below 2801² has a proper prime factor at most 2800. For exclusions the checker uses [modular filters](PowerCover.lean) followed by packed 53-bit records. Each surviving position must point to a listed term, a unit difference or a checked proper divisor. Lean checks the resulting bitmap against the survivors, so the lookup tree needs no trust.
+
+
+## Related sequences for future searches
+
+[A067530](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A067/A067530.seq)
+asks that every positive difference from a factorial $j!$ with $j>1$ be prime
+or 1. The mirrored entry excludes further terms through $6\times10^9$.
+The proper-divisor sieve transfers by replacing the power residues with
+factorial residues. Near that endpoint there are eleven eligible factorials,
+from $2!$ to $12!$. Modulo 2, 3 and 5 the only allowed classes are 1, 1 and 3,
+respectively, so every candidate there is 13 modulo 30. Unlike positive powers
+modulo an odd prime, factorials eventually strike residue zero as well.
+Any larger search needs its own coverage and residual checks.
+
+[A397305](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A397/A397305.seq)
+is the all-composite counterpart of A039669. For $n>2$, membership is equivalent
+to A397307$(n)=0$ and $n\ne 2^k+1$ for every positive $k$: an eligible positive
+difference that is neither prime nor 1 is composite. For
+[A398389](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A398/A398389.seq)
+the same test on even $n>2$ needs only the zero count, because all eligible
+differences are even. [A397306](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A397/A397306.seq)
+is the level set A397307$(n)=1$. These give additional checks for
+representation-count implementations.

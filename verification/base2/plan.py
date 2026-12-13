@@ -18,6 +18,8 @@ def forced(lower):
 def interval(bit, skip=0, span=0):
     lower, upper = 2**bit, 2**(bit + 1)
     m = forced(lower)
+    first_candidate = (lower // m + 1) * m
+    m = forced(first_candidate - 1)
     first, stop = lower // m + 1, upper // m + 1
     if skip or span:
         if not 0 <= skip < stop - first or not 0 < span <= stop - first - skip:
@@ -44,6 +46,8 @@ def plan(bit, skip, span, cap):
     wheel = (2, 131, 139, 149, 163, 197)
     if bit >= 121:
         wheel += (179,)
+    if 131 not in table:
+        wheel = tuple(181 if p == 131 else p for p in wheel)
     stride = prod(wheel)
     columns = []
     for p in wheel:
@@ -56,7 +60,7 @@ def plan(bit, skip, span, cap):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bit", type=int, choices=range(114, 129))
+    parser.add_argument("bit", type=int, choices=range(114, 131))
     parser.add_argument("--skip", type=int, default=0)
     parser.add_argument("--span", type=int, default=0)
     parser.add_argument("--cap", type=int, default=2000, choices=(200, 467, 2000))
