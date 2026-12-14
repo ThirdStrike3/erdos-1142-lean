@@ -33,7 +33,9 @@ Both counts are strictly below L for 105 < n ≤ 2^118 in Lean. Together with th
 
 ## Modular-cover research note
 
-The [paper and verification sources](research/modular-covers/) study fixed prime covers of the candidates `b^j + 1`. They classify all two-prime covers, prove that three primes are necessary and sufficient for a universal set meeting every three-prime cover, and give a complete exact classification of genuine three-prime covers. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. The manuscript separates the previously replayed Lean results from the standalone exact classification. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large. The Lean theorem `genuine_triple_classification` checks the complete three-prime classification for bases admitting no two-prime cover. Version 4 includes the manuscript, sources, and replay evidence.
+[Version 5 of the paper](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/modular-covers-paper-v5) studies fixed prime covers of the candidates `b^j + 1`. It classifies all two-prime covers and genuine three-prime covers. A triple is genuine when no pair covers the same base. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large.
+
+The only minimum sets meeting every genuine triple are {3,5,7} and {5,7,17}. The Lean theorem `genuine_triple_classification` checks the classification for bases admitting no two-prime cover. The lemma `six_witness_forcing` proves necessity given the six intersections. The [companion](research/modular-covers/) includes the manuscript, counterexamples to each witness deletion, and a [full replay of 54 modules](research/modular-covers/v5-companion-replay.log).
 
 ## Reproduce the searches and certificates
 
@@ -73,6 +75,8 @@ On Windows use `python` for `python3`. The cache command is optional. [verify.py
 
 ### Why the certificates are smaller
 
+The [early certificate audit](verification/audit/) measures compilation and kernel replay separately. For the seven bands below $2^{44}$, the generator now shares the multiplier bound across filters and uses the same inverse check as the segmented certificates. Median user CPU across three runs of `Certificate` fell from 9.89 to 3.45 seconds for compilation and from 5.06 to 1.23 for replay. These are module timings. The published endpoints are unchanged.
+
 For a filter prime $p$, Lean checks an inverse of the multiplier modulo $p$. It reconstructs forbidden residues from $m^{-1}2^k \bmod p$ and checks that these bits together with the supplied mask cover every residue. The strict threshold is checked separately. This lets the generator omit packed exponents for these filters. The 90 Lean files in the compact base 2 snapshot total 1,596,682 bytes with LF line endings, down 38.3% from the [audited release](https://doi.org/10.5281/zenodo.25125477). This measures source size only.
 
 ### Reproduce the certificates
@@ -89,7 +93,11 @@ Python proposes witnesses. Lean checks them using `decide +kernel`. The [researc
 
 ## Releases and citation
 
-For the latest project snapshot see the [Zenodo series](https://doi.org/10.5281/zenodo.25106975). The [base 3 milestone](https://doi.org/10.5281/zenodo.25135451) contains the earlier proof through 3^43.
+[Audited release through 2^118](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/proof-2p118-audited) · [Full verification log](verification/audit/replay.log) · [150-module profile](verification/audit/modules.csv)
+
+All 28 tests passed, the pinned build succeeded and the kernel replayed all 150 local modules. The inverse-mask and bound changes apply to the early binary certificates. The numerical search still reaches 2^132.
+
+The [software series](https://doi.org/10.5281/zenodo.25106975) and [preprint series](https://doi.org/10.5281/zenodo.25151255) have separate Zenodo records. For the precise source and verification evidence, use the matching release tag. The [base 3 milestone](https://doi.org/10.5281/zenodo.25135451) contains the earlier proof through 3^43.
 
 **[Download or cite the earlier base-2 snapshot on Zenodo](https://doi.org/10.5281/zenodo.25127567)** for [commit `66be43c`](https://github.com/ThirdStrike3/erdos-1142-lean/commit/66be43ca9e68e237b5f3660cae010735b774aefd). To reproduce this snapshot after cloning, run `git switch --detach 66be43c`. All 17 tests passed on Windows. The archive includes checksums and the kernel replay log for the parent commit, whose 90 Lean files are byte-for-byte identical.
 

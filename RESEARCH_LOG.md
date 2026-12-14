@@ -616,3 +616,56 @@ in `genuine_triple_classification`. It is an equivalence for bases
 admitting no two-prime cover and sorted distinct prime triples.
 All 53 companion modules passed kernel replay across the main and
 targeted runs. The numerical endpoint for base 2 remains 2^118.
+
+## 2026-12-14 — Witness audit and early binary certificates
+
+This Cloud machine initially had no checkout. A fresh shallow clone of
+ThirdStrike3/erdos-1142-lean at 3df594164962020fc9bbb51055851f27c730fdca
+(main, modular-covers-paper-v4) was clean. All 105 original companion
+checksums passed before editing. The two archived v4 logs name 53
+distinct modules in 54 replay lines because CoverSevenComplete occurs
+twice. Neither the source of minimum_universal_iff nor its reported
+54-module replay was present. The checksum list covers the archive
+files but cannot by itself tie a replay to particular source bytes.
+
+For the paper, a genuine triple requires absence of any prime pair
+at its base. The minimum concerns cardinality over all bases. The
+archived covers_without57_iff gives a short sufficiency argument
+because all twelve rows contain 3 and 17. The disjoint triples at
+266, 57, 89 consume three choices. The tests at 1304, 66 and 127
+force 3 or 17, then 7, then 5. The new standalone six_witness_forcing
+replayed on pinned Lean with only the allowed axioms. This checks
+the implication from six intersections, not the missing equivalence.
+Deleting the rows in order 266, 57, 89, 66, 1304, 127 admits respectively
+1, 14, 5, 12, 7, 4 extra triples within their union. No row is
+redundant. An independent rolling-power check in verification/audit
+also found an exponent requiring each prime of every row. Genuineness
+still uses the pair classification. No finite endpoint changed.
+
+The early-chain profile found the original Certificate most expensive
+to elaborate and largest by object bytes. Certificate77 used the most
+compiler memory (2,216,332 KiB) and 4.706 user seconds for replay in
+its sample. The older CRT timing figures above are historical.
+Reusing Segment's maskPass with inverses alone barely affected
+elaboration and grew the object. Factoring the bounds into keepMask
+and sharing one index proof per band reduced the median compiler
+and replay CPU to 3.451 and 1.228 seconds from 9.893 and 5.062.
+The object shrank from 1,037,728 to 620,632 bytes. Peak RSS was
+similar. The public keep statement and original force checks remain.
+See verification/audit for commands, raw timings, controls and axioms.
+
+Version 5 passed the full companion verifier after building the pinned
+Mathlib imports from source. The new log records exactly 54 distinct
+modules, matching all 54 Lean files. The added module is CoverWitnessForcing.
+Its role differs from that of the unavailable CoverOptimalUniversal.
+All ten modules of the early chain in verification/audit/chain.txt
+also passed isolated compilation and replay.
+
+The final `python3 verify.py --replay` exited 0 after 28 tests,
+a successful 764-job build and 150 distinct local kernel replays.
+The log matches every Lake root. The printout for classification118
+lists only propext, Classical.choice and Quot.sound.
+CertificateFrom112 led both build and replay wall time (965 and
+401.91 seconds). Base5To17 had the largest replay RSS (6,977 MiB)
+and olean (6,514,752 bytes). Base5To20 had the largest Lean source
+(365,376 bytes). See verification/audit/modules.csv and replay.log.

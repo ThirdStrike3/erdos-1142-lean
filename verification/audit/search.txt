@@ -1,0 +1,8 @@
+test_boundaries_and_masks (test_search.Tests.test_boundaries_and_masks) ... ok
+test_direct (test_search.Tests.test_direct) ... ok
+test_regeneration (test_search.Tests.test_regeneration) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.306s
+
+OK

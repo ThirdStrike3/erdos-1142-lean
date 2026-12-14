@@ -1,0 +1,6 @@
+266 first exponents requiring each prime {3: 2, 23: 3, 17: 5} deletion decoy (5, 7, 41)
+57 first exponents requiring each prime {31: 2, 5: 3, 11: 6} deletion decoy (3, 7, 13)
+89 first exponents requiring each prime {7: 2, 19: 3, 13: 4} deletion decoy (3, 5, 23)
+66 first exponents requiring each prime {7: 2, 23: 3, 29: 4} deletion decoy (3, 5, 13)
+1304 first exponents requiring each prime {3: 2, 17: 3, 41: 5} deletion decoy (5, 7, 23)
+127 first exponents requiring each prime {13: 2, 5: 4, 19: 6} deletion decoy (3, 7, 11)

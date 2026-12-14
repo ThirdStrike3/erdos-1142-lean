@@ -1,0 +1,942 @@
+test_boundaries_and_critical_primes (test_extension64.Extension64.test_boundaries_and_critical_primes) ... ok
+test_independent_sieve_and_regeneration (test_extension64.Extension64.test_independent_sieve_and_regeneration) ... ok
+test_next_threshold (test_extension64.Extension64.test_next_threshold) ... ok
+test_endpoints (test_extension77.Extension77.test_endpoints) ... ok
+test_force_table_and_negative_controls (test_extension77.Extension77.test_force_table_and_negative_controls) ... ok
+test_independent_sieve_and_regeneration (test_extension77.Extension77.test_independent_sieve_and_regeneration) ... ok
+test_coverage (test_listed.Listed.test_coverage) ... ok
+test_tables (test_listed.Listed.test_tables) ... ok
+test_witness (test_listed.Listed.test_witness) ... ok
+test_archived_lists (test_powers.Powers.test_archived_lists) ... ok
+test_power_edges (test_powers.Powers.test_power_edges) ... ok
+test_small_intervals (test_powers.Powers.test_small_intervals) ... ok
+test_boundaries_and_regeneration (test_progression.ProgressionTests.test_boundaries_and_regeneration) ... ok
+test_critical_tables_and_negative_controls (test_progression.ProgressionTests.test_critical_tables_and_negative_controls) ... ok
+test_expanded_filters_reject_known_residual (test_progression.ProgressionTests.test_expanded_filters_reject_known_residual) ... ok
+test_independent_methods_agree_with_scalar_search (test_progression.ProgressionTests.test_independent_methods_agree_with_scalar_search) ... ok
+test_independent_progressions (test_progression.ProgressionTests.test_independent_progressions) ... ok
+test_toy_example_and_removed_filter (test_progression.ProgressionTests.test_toy_example_and_removed_filter) ... ok
+test_boundaries_and_masks (test_search.Tests.test_boundaries_and_masks) ... ok
+test_direct (test_search.Tests.test_direct) ... ok
+test_regeneration (test_search.Tests.test_regeneration) ... ok
+test_all_positions (test_segments.Segments.test_all_positions) ... ok
+test_interval (test_segments.Segments.test_interval) ... ok
+test_regeneration (test_segments.Segments.test_regeneration) ... ok
+test_contiguous (test_ternary.Ternary.test_contiguous) ... ok
+test_early_regeneration (test_ternary.Ternary.test_early_regeneration) ... ok
+test_first_band (test_ternary.Ternary.test_first_band) ... ok
+test_hits (test_ternary.Ternary.test_hits) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1717.717s
+
+OK
+✔ [610/764] Built Sieve (2.6s)
+✔ [612/764] Built Certificate (6.5s)
+✔ [614/764] Built Segment (2.2s)
+✔ [615/764] Built Certificate66 (2.0s)
+✔ [616/764] Built Certificate61 (1.2s)
+✔ [617/764] Built Certificate59 (2.2s)
+✔ [618/764] Built Certificate53 (10s)
+ℹ [620/764] Built Certificate52 (7.3s)
+info: Certificate52.lean:72:0: 'Sieve.exclude52' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [622/764] Built Extension64 (1.5s)
+info: Extension64.lean:39:0: 'Sieve.dvd53' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:40:0: 'Sieve.dvd59' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:41:0: 'Sieve.dvd61' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:42:0: 'Sieve.bridge52' depends on axioms: [propext, Quot.sound]
+info: Extension64.lean:43:0: 'Sieve.exclude64' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [623/764] Built Certificate77 (15s)
+info: Certificate77.lean:154:0: 'Sieve.dvd67' depends on axioms: [propext, Quot.sound]
+info: Certificate77.lean:155:0: 'Sieve.exclude77Band' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [624/764] Built Progression (9.8s)
+info: Progression.lean:214:0: 'Sieve.wideForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progression.lean:215:0: 'Sieve.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [625/764] Built PowerRelations (9.1s)
+info: PowerRelations.lean:114:0: 'PowerRelations.A067528_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerRelations.lean:115:0: 'PowerRelations.base3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerRelations.lean:116:0: 'PowerRelations.base5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [626/764] Built ProgressionControls (4.6s)
+ℹ [627/764] Built ProgressionFast (2.7s)
+info: ProgressionFast.lean:62:0: 'Sieve.shortBlock_eq' depends on axioms: [propext, Quot.sound]
+info: ProgressionFast.lean:63:0: 'Sieve.progressionShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [628/764] Built CriticalPrimes (4.3s)
+info: CriticalPrimes.lean:21:0: 'Sieve.dvd83' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalPrimes.lean:22:0: 'Sieve.dvd46386460035477705' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalPrimes.lean:38:0: 'Sieve.dvd101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalPrimes.lean:39:0: 'Sieve.dvd4685032463583248205' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalPrimes.lean:55:0: 'Sieve.dvd107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalPrimes.lean:56:0: 'Sieve.dvd501298473603407557935' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [629/764] Built PowerCover (5.9s)
+info: PowerCover.lean:163:0: 'PowerCover.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [630/764] Built CertificateFrom117Data (5.0s)
+✔ [631/764] Built CertificateFrom116Data (3.5s)
+✔ [632/764] Built CertificateFrom115Data (3.4s)
+✔ [633/764] Built CertificateFrom114Data (3.5s)
+ℹ [634/764] Built CertificateFrom113 (762s)
+info: CertificateFrom113.lean:686:0: 'Sieve.coverFrom113' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom113.lean:687:0: 'Sieve.excludeFrom113' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [635/764] Built CertificateFrom112 (965s)
+info: CertificateFrom112.lean:746:0: 'Sieve.coverFrom112' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom112.lean:747:0: 'Sieve.excludeFrom112' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [636/764] Built CertificateFrom111 (597s)
+info: CertificateFrom111.lean:780:0: 'Sieve.coverFrom111' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom111.lean:781:0: 'Sieve.excludeFrom111' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [637/764] Built CertificateFrom110 (262s)
+info: CertificateFrom110.lean:418:0: 'Sieve.coverFrom110' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom110.lean:419:0: 'Sieve.excludeFrom110' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [638/764] Built CertificateFrom109 (199s)
+info: CertificateFrom109.lean:894:0: 'Sieve.coverFrom109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom109.lean:895:0: 'Sieve.excludeFrom109' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [639/764] Built CertificateFrom108 (74s)
+info: CertificateFrom108.lean:331:0: 'Sieve.coverFrom108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom108.lean:332:0: 'Sieve.excludeFrom108' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [640/764] Built CertificateFrom107 (192s)
+info: CertificateFrom107.lean:1011:0: 'Sieve.coverFrom107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom107.lean:1012:0: 'Sieve.excludeFrom107' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [641/764] Built CertificateFrom106 (65s)
+info: CertificateFrom106.lean:141:0: 'Sieve.coverFrom106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom106.lean:142:0: 'Sieve.excludeFrom106' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [642/764] Built CertificateFrom105 (78s)
+info: CertificateFrom105.lean:196:0: 'Sieve.coverFrom105' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom105.lean:197:0: 'Sieve.excludeFrom105' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [643/764] Built CertificateFrom104 (59s)
+info: CertificateFrom104.lean:208:0: 'Sieve.coverFrom104' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom104.lean:209:0: 'Sieve.excludeFrom104' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [644/764] Built CertificateFrom103 (74s)
+info: CertificateFrom103.lean:244:0: 'Sieve.coverFrom103' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom103.lean:245:0: 'Sieve.excludeFrom103' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [645/764] Built CertificateFrom102 (69s)
+info: CertificateFrom102.lean:284:0: 'Sieve.coverFrom102' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom102.lean:285:0: 'Sieve.excludeFrom102' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [646/764] Built CertificateFrom101 (112s)
+info: CertificateFrom101.lean:111:0: 'Sieve.coverFrom101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom101.lean:112:0: 'Sieve.excludeFrom101' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [647/764] Built CertificateFrom100 (95s)
+info: CertificateFrom100.lean:122:0: 'Sieve.coverFrom100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom100.lean:123:0: 'Sieve.excludeFrom100' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [648/764] Built CertificateFrom99 (37s)
+info: CertificateFrom99.lean:136:0: 'Sieve.coverFrom99' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom99.lean:137:0: 'Sieve.excludeFrom99' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [649/764] Built CertificateFrom98 (34s)
+info: CertificateFrom98.lean:156:0: 'Sieve.coverFrom98' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom98.lean:157:0: 'Sieve.excludeFrom98' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [650/764] Built CertificateFrom97 (39s)
+info: CertificateFrom97.lean:170:0: 'Sieve.coverFrom97' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom97.lean:171:0: 'Sieve.excludeFrom97' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [651/764] Built CertificateFrom96 (34s)
+info: CertificateFrom96.lean:204:0: 'Sieve.coverFrom96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom96.lean:205:0: 'Sieve.excludeFrom96' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [652/764] Built CertificateFrom95 (47s)
+info: CertificateFrom95.lean:117:0: 'Sieve.coverFrom95' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom95.lean:118:0: 'Sieve.excludeFrom95' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [653/764] Built CertificateFrom94 (45s)
+info: CertificateFrom94.lean:120:0: 'Sieve.coverFrom94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom94.lean:121:0: 'Sieve.excludeFrom94' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [654/764] Built CertificateFrom93 (60s)
+info: CertificateFrom93.lean:107:0: 'Sieve.coverFrom93' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom93.lean:108:0: 'Sieve.excludeFrom93' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [655/764] Built CertificateFrom92 (46s)
+info: CertificateFrom92.lean:108:0: 'Sieve.coverFrom92' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom92.lean:109:0: 'Sieve.excludeFrom92' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [656/764] Built CertificateFrom91 (50s)
+info: CertificateFrom91.lean:107:0: 'Sieve.coverFrom91' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom91.lean:108:0: 'Sieve.excludeFrom91' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [657/764] Built CertificateFrom90 (56s)
+info: CertificateFrom90.lean:116:0: 'Sieve.coverFrom90' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom90.lean:117:0: 'Sieve.excludeFrom90' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [658/764] Built CertificateFrom89 (63s)
+info: CertificateFrom89.lean:117:0: 'Sieve.coverFrom89' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom89.lean:118:0: 'Sieve.excludeFrom89' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [659/764] Built CertificateFrom88 (12s)
+info: CertificateFrom88.lean:84:0: 'Sieve.coverFrom88' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom88.lean:85:0: 'Sieve.excludeFrom88' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [660/764] Built CertificateFrom87 (12s)
+info: CertificateFrom87.lean:90:0: 'Sieve.coverFrom87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom87.lean:91:0: 'Sieve.excludeFrom87' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [661/764] Built CertificateFrom86 (13s)
+info: CertificateFrom86.lean:82:0: 'Sieve.coverFrom86' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom86.lean:83:0: 'Sieve.excludeFrom86' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [662/764] Built CertificateFrom85 (10s)
+info: CertificateFrom85.lean:80:0: 'Sieve.coverFrom85' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom85.lean:81:0: 'Sieve.excludeFrom85' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [663/764] Built CertificateFrom84 (7.4s)
+info: CertificateFrom84.lean:80:0: 'Sieve.coverFrom84' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom84.lean:81:0: 'Sieve.excludeFrom84' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [664/764] Built CertificateFrom83 (11s)
+info: CertificateFrom83.lean:84:0: 'Sieve.coverFrom83' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom83.lean:85:0: 'Sieve.excludeFrom83' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [665/764] Built CertificateFrom82 (13s)
+info: CertificateFrom82.lean:84:0: 'Sieve.coverFrom82' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom82.lean:85:0: 'Sieve.excludeFrom82' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [666/764] Built CertificateFrom81 (7.3s)
+info: CertificateFrom81.lean:86:0: 'Sieve.coverFrom81' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom81.lean:87:0: 'Sieve.excludeFrom81' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [667/764] Built CertificateFrom80 (6.8s)
+info: CertificateFrom80.lean:90:0: 'Sieve.coverFrom80' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom80.lean:91:0: 'Sieve.excludeFrom80' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [668/764] Built CertificateFrom79 (9.0s)
+info: CertificateFrom79.lean:90:0: 'Sieve.coverFrom79' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom79.lean:91:0: 'Sieve.excludeFrom79' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [669/764] Built CertificateFrom78 (4.7s)
+info: CertificateFrom78.lean:78:0: 'Sieve.coverFrom78' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom78.lean:79:0: 'Sieve.excludeFrom78' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [670/764] Built CertificateFrom77 (6.1s)
+info: CertificateFrom77.lean:74:0: 'Sieve.coverFrom77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom77.lean:75:0: 'Sieve.excludeFrom77' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [671/764] Built TargetReductions (4.6s)
+info: TargetReductions.lean:22:0: 'Sieve.targetMultipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TargetReductions.lean:23:0: 'Sieve.residues131' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [672/764] Built ListedCover (4.2s)
+info: ListedCover.lean:146:0: 'Listed.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ListedCover.lean:147:0: 'Listed.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [673/764] Built TernaryTo43 (415s)
+✔ [674/764] Built TernaryTo42 (620s)
+✔ [675/764] Built TernaryTo41 (314s)
+✔ [676/764] Built TernaryTo40 (185s)
+✔ [677/764] Built TernaryTo39 (84s)
+✔ [678/764] Built TernaryTo38 (66s)
+✔ [679/764] Built TernaryTo37 (57s)
+✔ [680/764] Built TernaryTo35 (26s)
+✔ [681/764] Built TernaryTo31 (22s)
+ℹ [682/764] Built TernarySmall (21s)
+info: TernarySmall.lean:77:0: 'PowerCover.strict_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [683/764] Built CertificateFrom117Prefix13 (313s)
+info: CertificateFrom117Prefix13.lean:827:0: 'Sieve.coverFrom117Prefix13' depends on axioms: [propext]
+ℹ [684/764] Built CertificateFrom117Prefix12 (348s)
+info: CertificateFrom117Prefix12.lean:827:0: 'Sieve.coverFrom117Prefix12' depends on axioms: [propext]
+ℹ [685/764] Built CertificateFrom117Prefix11 (360s)
+info: CertificateFrom117Prefix11.lean:827:0: 'Sieve.coverFrom117Prefix11' depends on axioms: [propext]
+ℹ [686/764] Built CertificateFrom117Prefix10 (320s)
+info: CertificateFrom117Prefix10.lean:827:0: 'Sieve.coverFrom117Prefix10' depends on axioms: [propext]
+ℹ [687/764] Built CertificateFrom117Prefix9 (371s)
+info: CertificateFrom117Prefix9.lean:827:0: 'Sieve.coverFrom117Prefix9' depends on axioms: [propext]
+ℹ [688/764] Built CertificateFrom117Prefix8 (317s)
+info: CertificateFrom117Prefix8.lean:827:0: 'Sieve.coverFrom117Prefix8' depends on axioms: [propext]
+ℹ [689/764] Built CertificateFrom117Prefix7 (307s)
+info: CertificateFrom117Prefix7.lean:827:0: 'Sieve.coverFrom117Prefix7' depends on axioms: [propext]
+ℹ [690/764] Built CertificateFrom117Prefix6 (353s)
+info: CertificateFrom117Prefix6.lean:827:0: 'Sieve.coverFrom117Prefix6' depends on axioms: [propext]
+ℹ [691/764] Built CertificateFrom117Prefix5 (239s)
+info: CertificateFrom117Prefix5.lean:827:0: 'Sieve.coverFrom117Prefix5' depends on axioms: [propext]
+ℹ [692/764] Built CertificateFrom117Prefix4 (357s)
+info: CertificateFrom117Prefix4.lean:827:0: 'Sieve.coverFrom117Prefix4' depends on axioms: [propext]
+ℹ [693/764] Built CertificateFrom117Prefix3 (429s)
+info: CertificateFrom117Prefix3.lean:827:0: 'Sieve.coverFrom117Prefix3' depends on axioms: [propext]
+ℹ [694/764] Built CertificateFrom117Prefix2 (411s)
+info: CertificateFrom117Prefix2.lean:827:0: 'Sieve.coverFrom117Prefix2' depends on axioms: [propext]
+ℹ [695/764] Built CertificateFrom117Prefix1 (425s)
+info: CertificateFrom117Prefix1.lean:827:0: 'Sieve.coverFrom117Prefix1' depends on axioms: [propext]
+ℹ [696/764] Built CertificateFrom117Prefix0 (218s)
+info: CertificateFrom117Prefix0.lean:827:0: 'Sieve.coverFrom117Prefix0' depends on axioms: [propext]
+ℹ [697/764] Built CertificateFrom116Prefix14 (151s)
+info: CertificateFrom116Prefix14.lean:887:0: 'Sieve.coverFrom116Prefix14' depends on axioms: [propext]
+ℹ [698/764] Built CertificateFrom116Prefix13 (180s)
+info: CertificateFrom116Prefix13.lean:887:0: 'Sieve.coverFrom116Prefix13' depends on axioms: [propext]
+ℹ [699/764] Built CertificateFrom116Prefix12 (141s)
+info: CertificateFrom116Prefix12.lean:887:0: 'Sieve.coverFrom116Prefix12' depends on axioms: [propext]
+ℹ [700/764] Built CertificateFrom116Prefix11 (135s)
+info: CertificateFrom116Prefix11.lean:887:0: 'Sieve.coverFrom116Prefix11' depends on axioms: [propext]
+ℹ [701/764] Built CertificateFrom116Prefix10 (132s)
+info: CertificateFrom116Prefix10.lean:887:0: 'Sieve.coverFrom116Prefix10' depends on axioms: [propext]
+ℹ [702/764] Built CertificateFrom116Prefix9 (112s)
+info: CertificateFrom116Prefix9.lean:887:0: 'Sieve.coverFrom116Prefix9' depends on axioms: [propext]
+ℹ [703/764] Built CertificateFrom116Prefix8 (121s)
+info: CertificateFrom116Prefix8.lean:887:0: 'Sieve.coverFrom116Prefix8' depends on axioms: [propext]
+ℹ [704/764] Built CertificateFrom116Prefix7 (137s)
+info: CertificateFrom116Prefix7.lean:887:0: 'Sieve.coverFrom116Prefix7' depends on axioms: [propext]
+ℹ [705/764] Built CertificateFrom116Prefix6 (134s)
+info: CertificateFrom116Prefix6.lean:887:0: 'Sieve.coverFrom116Prefix6' depends on axioms: [propext]
+ℹ [706/764] Built CertificateFrom116Prefix5 (138s)
+info: CertificateFrom116Prefix5.lean:887:0: 'Sieve.coverFrom116Prefix5' depends on axioms: [propext]
+ℹ [707/764] Built CertificateFrom116Prefix4 (120s)
+info: CertificateFrom116Prefix4.lean:887:0: 'Sieve.coverFrom116Prefix4' depends on axioms: [propext]
+ℹ [708/764] Built CertificateFrom116Prefix3 (134s)
+info: CertificateFrom116Prefix3.lean:887:0: 'Sieve.coverFrom116Prefix3' depends on axioms: [propext]
+ℹ [709/764] Built CertificateFrom116Prefix2 (126s)
+info: CertificateFrom116Prefix2.lean:887:0: 'Sieve.coverFrom116Prefix2' depends on axioms: [propext]
+ℹ [710/764] Built CertificateFrom116Prefix1 (131s)
+info: CertificateFrom116Prefix1.lean:887:0: 'Sieve.coverFrom116Prefix1' depends on axioms: [propext]
+ℹ [711/764] Built CertificateFrom116Prefix0 (152s)
+info: CertificateFrom116Prefix0.lean:887:0: 'Sieve.coverFrom116Prefix0' depends on axioms: [propext]
+ℹ [712/764] Built CertificateFrom115Prefix15 (63s)
+info: CertificateFrom115Prefix15.lean:229:0: 'Sieve.coverFrom115Prefix15' depends on axioms: [propext]
+ℹ [713/764] Built CertificateFrom115Prefix14 (53s)
+info: CertificateFrom115Prefix14.lean:229:0: 'Sieve.coverFrom115Prefix14' depends on axioms: [propext]
+ℹ [714/764] Built CertificateFrom115Prefix13 (55s)
+info: CertificateFrom115Prefix13.lean:229:0: 'Sieve.coverFrom115Prefix13' depends on axioms: [propext]
+ℹ [715/764] Built CertificateFrom115Prefix12 (56s)
+info: CertificateFrom115Prefix12.lean:229:0: 'Sieve.coverFrom115Prefix12' depends on axioms: [propext]
+ℹ [716/764] Built CertificateFrom115Prefix11 (68s)
+info: CertificateFrom115Prefix11.lean:229:0: 'Sieve.coverFrom115Prefix11' depends on axioms: [propext]
+ℹ [717/764] Built CertificateFrom115Prefix10 (67s)
+info: CertificateFrom115Prefix10.lean:229:0: 'Sieve.coverFrom115Prefix10' depends on axioms: [propext]
+ℹ [718/764] Built CertificateFrom115Prefix9 (64s)
+info: CertificateFrom115Prefix9.lean:229:0: 'Sieve.coverFrom115Prefix9' depends on axioms: [propext]
+ℹ [719/764] Built CertificateFrom115Prefix8 (61s)
+info: CertificateFrom115Prefix8.lean:229:0: 'Sieve.coverFrom115Prefix8' depends on axioms: [propext]
+ℹ [720/764] Built CertificateFrom115Prefix7 (60s)
+info: CertificateFrom115Prefix7.lean:229:0: 'Sieve.coverFrom115Prefix7' depends on axioms: [propext]
+ℹ [721/764] Built CertificateFrom115Prefix6 (53s)
+info: CertificateFrom115Prefix6.lean:229:0: 'Sieve.coverFrom115Prefix6' depends on axioms: [propext]
+ℹ [722/764] Built CertificateFrom115Prefix5 (47s)
+info: CertificateFrom115Prefix5.lean:229:0: 'Sieve.coverFrom115Prefix5' depends on axioms: [propext]
+ℹ [723/764] Built CertificateFrom115Prefix4 (39s)
+info: CertificateFrom115Prefix4.lean:229:0: 'Sieve.coverFrom115Prefix4' depends on axioms: [propext]
+ℹ [724/764] Built CertificateFrom115Prefix3 (45s)
+info: CertificateFrom115Prefix3.lean:229:0: 'Sieve.coverFrom115Prefix3' depends on axioms: [propext]
+ℹ [725/764] Built CertificateFrom115Prefix2 (43s)
+info: CertificateFrom115Prefix2.lean:229:0: 'Sieve.coverFrom115Prefix2' depends on axioms: [propext]
+ℹ [726/764] Built CertificateFrom115Prefix1 (70s)
+info: CertificateFrom115Prefix1.lean:229:0: 'Sieve.coverFrom115Prefix1' depends on axioms: [propext]
+ℹ [727/764] Built CertificateFrom115Prefix0 (55s)
+info: CertificateFrom115Prefix0.lean:229:0: 'Sieve.coverFrom115Prefix0' depends on axioms: [propext]
+ℹ [728/764] Built CertificateFrom114Prefix16 (38s)
+info: CertificateFrom114Prefix16.lean:38:0: 'Sieve.coverFrom114Prefix16' depends on axioms: [propext]
+ℹ [729/764] Built CertificateFrom114Prefix15 (28s)
+info: CertificateFrom114Prefix15.lean:38:0: 'Sieve.coverFrom114Prefix15' depends on axioms: [propext]
+ℹ [730/764] Built CertificateFrom114Prefix14 (27s)
+info: CertificateFrom114Prefix14.lean:38:0: 'Sieve.coverFrom114Prefix14' depends on axioms: [propext]
+ℹ [731/764] Built CertificateFrom114Prefix13 (25s)
+info: CertificateFrom114Prefix13.lean:38:0: 'Sieve.coverFrom114Prefix13' depends on axioms: [propext]
+ℹ [732/764] Built CertificateFrom114Prefix12 (32s)
+info: CertificateFrom114Prefix12.lean:38:0: 'Sieve.coverFrom114Prefix12' depends on axioms: [propext]
+ℹ [733/764] Built CertificateFrom114Prefix11 (29s)
+info: CertificateFrom114Prefix11.lean:38:0: 'Sieve.coverFrom114Prefix11' depends on axioms: [propext]
+ℹ [734/764] Built CertificateFrom114Prefix10 (30s)
+info: CertificateFrom114Prefix10.lean:38:0: 'Sieve.coverFrom114Prefix10' depends on axioms: [propext]
+ℹ [735/764] Built CertificateFrom114Prefix9 (27s)
+info: CertificateFrom114Prefix9.lean:38:0: 'Sieve.coverFrom114Prefix9' depends on axioms: [propext]
+ℹ [736/764] Built CertificateFrom114Prefix8 (29s)
+info: CertificateFrom114Prefix8.lean:38:0: 'Sieve.coverFrom114Prefix8' depends on axioms: [propext]
+ℹ [737/764] Built CertificateFrom114Prefix7 (35s)
+info: CertificateFrom114Prefix7.lean:38:0: 'Sieve.coverFrom114Prefix7' depends on axioms: [propext]
+ℹ [738/764] Built CertificateFrom114Prefix6 (24s)
+info: CertificateFrom114Prefix6.lean:38:0: 'Sieve.coverFrom114Prefix6' depends on axioms: [propext]
+ℹ [739/764] Built CertificateFrom114Prefix5 (28s)
+info: CertificateFrom114Prefix5.lean:38:0: 'Sieve.coverFrom114Prefix5' depends on axioms: [propext]
+ℹ [740/764] Built CertificateFrom114Prefix4 (28s)
+info: CertificateFrom114Prefix4.lean:38:0: 'Sieve.coverFrom114Prefix4' depends on axioms: [propext]
+ℹ [741/764] Built CertificateFrom114Prefix3 (28s)
+info: CertificateFrom114Prefix3.lean:38:0: 'Sieve.coverFrom114Prefix3' depends on axioms: [propext]
+ℹ [742/764] Built CertificateFrom114Prefix2 (29s)
+info: CertificateFrom114Prefix2.lean:38:0: 'Sieve.coverFrom114Prefix2' depends on axioms: [propext]
+ℹ [743/764] Built CertificateFrom114Prefix1 (28s)
+info: CertificateFrom114Prefix1.lean:38:0: 'Sieve.coverFrom114Prefix1' depends on axioms: [propext]
+ℹ [744/764] Built CertificateFrom114Prefix0 (22s)
+info: CertificateFrom114Prefix0.lean:38:0: 'Sieve.coverFrom114Prefix0' depends on axioms: [propext]
+✔ [745/764] Built Base5Terms (2.2s)
+✔ [746/764] Built Base4Terms (2.4s)
+ℹ [747/764] Built Ternary (2.0s)
+info: Ternary.lean:52:0: 'PowerCover.A067527' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ternary.lean:53:0: 'PowerCover.relaxed3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [748/764] Built CertificateFrom117 (25s)
+info: CertificateFrom117.lean:120:0: 'Sieve.coverFrom117' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom117.lean:121:0: 'Sieve.excludeFrom117' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [749/764] Built CertificateFrom116 (5.8s)
+info: CertificateFrom116.lean:83:0: 'Sieve.coverFrom116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom116.lean:84:0: 'Sieve.excludeFrom116' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [750/764] Built CertificateFrom115 (4.5s)
+info: CertificateFrom115.lean:48:0: 'Sieve.coverFrom115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom115.lean:49:0: 'Sieve.excludeFrom115' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [751/764] Built CertificateFrom114 (4.9s)
+info: CertificateFrom114.lean:49:0: 'Sieve.coverFrom114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CertificateFrom114.lean:50:0: 'Sieve.excludeFrom114' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [752/764] Built Base5To20 (199s)
+✔ [753/764] Built Base5To19 (84s)
+✔ [754/764] Built Base5To18 (43s)
+⚠ [755/764] Built Base5To17 (52s)
+warning: Base5To17.lean:12:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:114:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:217:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:320:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:423:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:526:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:630:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:734:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:838:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:942:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:1046:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base5To17.lean:1150:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [756/764] Built Base4To18 (169s)
+✔ [757/764] Built Base4To17 (105s)
+✔ [758/764] Built Base4To16 (26s)
+⚠ [759/764] Built Base4To15 (28s)
+warning: Base4To15.lean:12:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:114:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:216:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:318:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:420:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:522:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:624:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:726:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:828:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:930:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:1032:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Base4To15.lean:1134:19: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [760/764] Built Proof (9.3s)
+info: Proof.lean:538:0: 'Erdos1142.exclusion118' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:539:0: 'Erdos1142.strict_exclusion118' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:540:0: 'Erdos1142.classification118' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:541:0: 'Erdos1142.exclusion117' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:542:0: 'Erdos1142.strict_exclusion117' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:543:0: 'Erdos1142.classification117' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:544:0: 'Erdos1142.exclusion116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:545:0: 'Erdos1142.strict_exclusion116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:546:0: 'Erdos1142.classification116' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:547:0: 'Erdos1142.exclusion115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:548:0: 'Erdos1142.strict_exclusion115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:549:0: 'Erdos1142.classification115' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:550:0: 'Erdos1142.exclusion114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:551:0: 'Erdos1142.strict_exclusion114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:552:0: 'Erdos1142.classification114' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:553:0: 'Erdos1142.exclusion109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:554:0: 'Erdos1142.strict_exclusion109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:555:0: 'Erdos1142.classification109' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:556:0: 'Erdos1142.exclusion108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:557:0: 'Erdos1142.strict_exclusion108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:558:0: 'Erdos1142.classification108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:559:0: 'Erdos1142.exclusion107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:560:0: 'Erdos1142.strict_exclusion107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:561:0: 'Erdos1142.classification107' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:562:0: 'Erdos1142.exclusion106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:563:0: 'Erdos1142.strict_exclusion106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:564:0: 'Erdos1142.classification106' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:565:0: 'Erdos1142.exclusion100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:566:0: 'Erdos1142.strict_exclusion100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:567:0: 'Erdos1142.classification100' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:568:0: 'Erdos1142.exclusion96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:569:0: 'Erdos1142.strict_exclusion96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:570:0: 'Erdos1142.classification96' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:571:0: 'Erdos1142.exclusion94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:572:0: 'Erdos1142.strict_exclusion94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:573:0: 'Erdos1142.classification94' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:574:0: 'Erdos1142.exclusion87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:575:0: 'Erdos1142.strict_exclusion87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:576:0: 'Erdos1142.classification87' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:577:0: 'Erdos1142.exclusion77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:578:0: 'Erdos1142.strict_exclusion77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:579:0: 'Erdos1142.classification77' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:580:0: 'Erdos1142.exclusion66' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:581:0: 'Erdos1142.strict_exclusion66' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:582:0: 'Erdos1142.classification66' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:583:0: 'Erdos1142.exclusion64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:584:0: 'Erdos1142.strict_exclusion64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:585:0: 'Erdos1142.classification64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:586:0: 'Erdos1142.exclusion52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:587:0: 'Erdos1142.strict_exclusion52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:588:0: 'Erdos1142.classification52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:589:0: 'Erdos1142.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:590:0: 'Erdos1142.strict_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:591:0: 'Erdos1142.exact_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proof.lean:592:0: 'Erdos1142.equivalent' depends on axioms: [propext, Quot.sound]
+info: Proof.lean:593:0: 'Erdos1142.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [761/764] Built Base5 (1.8s)
+info: Base5.lean:18:0: 'Base5.A067529' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Base5.lean:19:0: 'Base5.relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [762/764] Built Base4 (1.0s)
+info: Base4.lean:18:0: 'Base4.A100348' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Base4.lean:19:0: 'Base4.A067528' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [763/764] Built RepresentationCounts (2.5s)
+info: RepresentationCounts.lean:81:0: 'Erdos1142.full_count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RepresentationCounts.lean:98:0: 'Erdos1142.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RepresentationCounts.lean:99:0: 'Erdos1142.both_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (764 jobs).
+Checking PowerRelations
+replaying PowerRelations
+PowerRelations: 5.15s, peak RSS 1549.1 MiB, exit 0
+Checking Sieve
+replaying Sieve
+Sieve: 2.42s, peak RSS 786.4 MiB, exit 0
+Checking Certificate
+replaying Certificate
+Certificate: 2.91s, peak RSS 786.1 MiB, exit 0
+Checking Segment
+replaying Segment
+Segment: 2.70s, peak RSS 786.8 MiB, exit 0
+Checking Certificate52
+replaying Certificate52
+Certificate52: 3.79s, peak RSS 844.3 MiB, exit 0
+Checking Certificate53
+replaying Certificate53
+Certificate53: 3.97s, peak RSS 806.0 MiB, exit 0
+Checking Certificate59
+replaying Certificate59
+Certificate59: 2.53s, peak RSS 786.4 MiB, exit 0
+Checking Certificate61
+replaying Certificate61
+Certificate61: 2.55s, peak RSS 786.8 MiB, exit 0
+Checking Extension64
+replaying Extension64
+Extension64: 2.76s, peak RSS 787.3 MiB, exit 0
+Checking Certificate66
+replaying Certificate66
+Certificate66: 3.09s, peak RSS 786.7 MiB, exit 0
+Checking Certificate77
+replaying Certificate77
+Certificate77: 5.58s, peak RSS 851.6 MiB, exit 0
+Checking Progression
+replaying Progression
+Progression: 3.36s, peak RSS 1537.5 MiB, exit 0
+Checking CriticalPrimes
+replaying CriticalPrimes
+CriticalPrimes: 3.22s, peak RSS 1537.7 MiB, exit 0
+Checking TargetReductions
+replaying TargetReductions
+TargetReductions: 3.04s, peak RSS 1542.5 MiB, exit 0
+Checking ProgressionFast
+replaying ProgressionFast
+ProgressionFast: 3.24s, peak RSS 1537.2 MiB, exit 0
+Checking ProgressionControls
+replaying ProgressionControls
+ProgressionControls: 3.03s, peak RSS 1538.3 MiB, exit 0
+Checking CertificateFrom77
+replaying CertificateFrom77
+CertificateFrom77: 4.69s, peak RSS 1614.9 MiB, exit 0
+Checking CertificateFrom78
+replaying CertificateFrom78
+CertificateFrom78: 5.01s, peak RSS 1636.1 MiB, exit 0
+Checking CertificateFrom79
+replaying CertificateFrom79
+CertificateFrom79: 4.35s, peak RSS 1682.8 MiB, exit 0
+Checking CertificateFrom80
+replaying CertificateFrom80
+CertificateFrom80: 4.16s, peak RSS 1687.0 MiB, exit 0
+Checking CertificateFrom81
+replaying CertificateFrom81
+CertificateFrom81: 5.69s, peak RSS 1720.5 MiB, exit 0
+Checking CertificateFrom82
+replaying CertificateFrom82
+CertificateFrom82: 6.08s, peak RSS 1672.1 MiB, exit 0
+Checking CertificateFrom83
+replaying CertificateFrom83
+CertificateFrom83: 5.15s, peak RSS 1680.2 MiB, exit 0
+Checking CertificateFrom84
+replaying CertificateFrom84
+CertificateFrom84: 5.30s, peak RSS 1692.3 MiB, exit 0
+Checking CertificateFrom85
+replaying CertificateFrom85
+CertificateFrom85: 4.80s, peak RSS 1721.4 MiB, exit 0
+Checking CertificateFrom86
+replaying CertificateFrom86
+CertificateFrom86: 5.29s, peak RSS 1782.8 MiB, exit 0
+Checking CertificateFrom87
+replaying CertificateFrom87
+CertificateFrom87: 6.44s, peak RSS 1901.6 MiB, exit 0
+Checking CertificateFrom88
+replaying CertificateFrom88
+CertificateFrom88: 7.07s, peak RSS 2071.8 MiB, exit 0
+Checking CertificateFrom89
+replaying CertificateFrom89
+CertificateFrom89: 21.89s, peak RSS 1732.4 MiB, exit 0
+Checking CertificateFrom90
+replaying CertificateFrom90
+CertificateFrom90: 20.68s, peak RSS 1743.1 MiB, exit 0
+Checking CertificateFrom91
+replaying CertificateFrom91
+CertificateFrom91: 19.76s, peak RSS 1761.3 MiB, exit 0
+Checking CertificateFrom92
+replaying CertificateFrom92
+CertificateFrom92: 18.92s, peak RSS 1804.5 MiB, exit 0
+Checking CertificateFrom93
+replaying CertificateFrom93
+CertificateFrom93: 15.72s, peak RSS 1891.5 MiB, exit 0
+Checking CertificateFrom94
+replaying CertificateFrom94
+CertificateFrom94: 15.34s, peak RSS 2085.1 MiB, exit 0
+Checking CertificateFrom95
+replaying CertificateFrom95
+CertificateFrom95: 14.53s, peak RSS 2405.9 MiB, exit 0
+Checking CertificateFrom96
+replaying CertificateFrom96
+CertificateFrom96: 12.94s, peak RSS 1855.8 MiB, exit 0
+Checking CertificateFrom97
+replaying CertificateFrom97
+CertificateFrom97: 15.14s, peak RSS 1943.1 MiB, exit 0
+Checking CertificateFrom98
+replaying CertificateFrom98
+CertificateFrom98: 20.51s, peak RSS 2225.3 MiB, exit 0
+Checking CertificateFrom99
+replaying CertificateFrom99
+CertificateFrom99: 25.29s, peak RSS 2768.4 MiB, exit 0
+Checking CertificateFrom100
+replaying CertificateFrom100
+CertificateFrom100: 30.14s, peak RSS 2285.6 MiB, exit 0
+Checking CertificateFrom101
+replaying CertificateFrom101
+CertificateFrom101: 35.19s, peak RSS 2678.1 MiB, exit 0
+Checking CertificateFrom102
+replaying CertificateFrom102
+CertificateFrom102: 30.41s, peak RSS 1757.7 MiB, exit 0
+Checking CertificateFrom103
+replaying CertificateFrom103
+CertificateFrom103: 29.14s, peak RSS 1789.0 MiB, exit 0
+Checking CertificateFrom104
+replaying CertificateFrom104
+CertificateFrom104: 25.01s, peak RSS 1931.4 MiB, exit 0
+Checking CertificateFrom105
+replaying CertificateFrom105
+CertificateFrom105: 26.20s, peak RSS 2304.2 MiB, exit 0
+Checking CertificateFrom106
+replaying CertificateFrom106
+CertificateFrom106: 26.74s, peak RSS 2779.5 MiB, exit 0
+Checking CertificateFrom107
+replaying CertificateFrom107
+CertificateFrom107: 102.96s, peak RSS 1950.4 MiB, exit 0
+Checking CertificateFrom108
+replaying CertificateFrom108
+CertificateFrom108: 44.17s, peak RSS 2263.8 MiB, exit 0
+Checking CertificateFrom109
+replaying CertificateFrom109
+CertificateFrom109: 101.39s, peak RSS 2034.9 MiB, exit 0
+Checking CertificateFrom110
+replaying CertificateFrom110
+CertificateFrom110: 117.79s, peak RSS 2646.3 MiB, exit 0
+Checking CertificateFrom111
+replaying CertificateFrom111
+CertificateFrom111: 239.43s, peak RSS 2426.6 MiB, exit 0
+Checking CertificateFrom112
+replaying CertificateFrom112
+CertificateFrom112: 401.91s, peak RSS 3041.5 MiB, exit 0
+Checking CertificateFrom113
+replaying CertificateFrom113
+CertificateFrom113: 344.80s, peak RSS 2838.1 MiB, exit 0
+Checking CertificateFrom114Data
+replaying CertificateFrom114Data
+CertificateFrom114Data: 4.45s, peak RSS 1538.7 MiB, exit 0
+Checking CertificateFrom114Prefix0
+replaying CertificateFrom114Prefix0
+CertificateFrom114Prefix0: 28.36s, peak RSS 2517.0 MiB, exit 0
+Checking CertificateFrom114Prefix1
+replaying CertificateFrom114Prefix1
+CertificateFrom114Prefix1: 29.80s, peak RSS 2520.6 MiB, exit 0
+Checking CertificateFrom114Prefix2
+replaying CertificateFrom114Prefix2
+CertificateFrom114Prefix2: 29.68s, peak RSS 2513.3 MiB, exit 0
+Checking CertificateFrom114Prefix3
+replaying CertificateFrom114Prefix3
+CertificateFrom114Prefix3: 28.88s, peak RSS 2520.7 MiB, exit 0
+Checking CertificateFrom114Prefix4
+replaying CertificateFrom114Prefix4
+CertificateFrom114Prefix4: 24.74s, peak RSS 2510.0 MiB, exit 0
+Checking CertificateFrom114Prefix5
+replaying CertificateFrom114Prefix5
+CertificateFrom114Prefix5: 24.26s, peak RSS 2519.0 MiB, exit 0
+Checking CertificateFrom114Prefix6
+replaying CertificateFrom114Prefix6
+CertificateFrom114Prefix6: 25.89s, peak RSS 2514.1 MiB, exit 0
+Checking CertificateFrom114Prefix7
+replaying CertificateFrom114Prefix7
+CertificateFrom114Prefix7: 32.56s, peak RSS 2514.8 MiB, exit 0
+Checking CertificateFrom114Prefix8
+replaying CertificateFrom114Prefix8
+CertificateFrom114Prefix8: 27.03s, peak RSS 2523.4 MiB, exit 0
+Checking CertificateFrom114Prefix9
+replaying CertificateFrom114Prefix9
+CertificateFrom114Prefix9: 27.15s, peak RSS 2514.6 MiB, exit 0
+Checking CertificateFrom114Prefix10
+replaying CertificateFrom114Prefix10
+CertificateFrom114Prefix10: 25.39s, peak RSS 2516.5 MiB, exit 0
+Checking CertificateFrom114Prefix11
+replaying CertificateFrom114Prefix11
+CertificateFrom114Prefix11: 23.53s, peak RSS 2515.1 MiB, exit 0
+Checking CertificateFrom114Prefix12
+replaying CertificateFrom114Prefix12
+CertificateFrom114Prefix12: 23.98s, peak RSS 2517.5 MiB, exit 0
+Checking CertificateFrom114Prefix13
+replaying CertificateFrom114Prefix13
+CertificateFrom114Prefix13: 24.33s, peak RSS 2513.4 MiB, exit 0
+Checking CertificateFrom114Prefix14
+replaying CertificateFrom114Prefix14
+CertificateFrom114Prefix14: 24.25s, peak RSS 2521.5 MiB, exit 0
+Checking CertificateFrom114Prefix15
+replaying CertificateFrom114Prefix15
+CertificateFrom114Prefix15: 24.19s, peak RSS 2518.9 MiB, exit 0
+Checking CertificateFrom114Prefix16
+replaying CertificateFrom114Prefix16
+CertificateFrom114Prefix16: 24.55s, peak RSS 2514.6 MiB, exit 0
+Checking CertificateFrom114
+replaying CertificateFrom114
+CertificateFrom114: 5.98s, peak RSS 1806.0 MiB, exit 0
+Checking CertificateFrom115Data
+replaying CertificateFrom115Data
+CertificateFrom115Data: 2.85s, peak RSS 1538.6 MiB, exit 0
+Checking CertificateFrom115Prefix0
+replaying CertificateFrom115Prefix0
+CertificateFrom115Prefix0: 36.79s, peak RSS 2076.0 MiB, exit 0
+Checking CertificateFrom115Prefix1
+replaying CertificateFrom115Prefix1
+CertificateFrom115Prefix1: 37.50s, peak RSS 2071.5 MiB, exit 0
+Checking CertificateFrom115Prefix2
+replaying CertificateFrom115Prefix2
+CertificateFrom115Prefix2: 37.68s, peak RSS 2075.6 MiB, exit 0
+Checking CertificateFrom115Prefix3
+replaying CertificateFrom115Prefix3
+CertificateFrom115Prefix3: 50.08s, peak RSS 2072.0 MiB, exit 0
+Checking CertificateFrom115Prefix4
+replaying CertificateFrom115Prefix4
+CertificateFrom115Prefix4: 45.14s, peak RSS 2073.4 MiB, exit 0
+Checking CertificateFrom115Prefix5
+replaying CertificateFrom115Prefix5
+CertificateFrom115Prefix5: 43.39s, peak RSS 2070.4 MiB, exit 0
+Checking CertificateFrom115Prefix6
+replaying CertificateFrom115Prefix6
+CertificateFrom115Prefix6: 44.42s, peak RSS 2071.9 MiB, exit 0
+Checking CertificateFrom115Prefix7
+replaying CertificateFrom115Prefix7
+CertificateFrom115Prefix7: 40.12s, peak RSS 2072.8 MiB, exit 0
+Checking CertificateFrom115Prefix8
+replaying CertificateFrom115Prefix8
+CertificateFrom115Prefix8: 38.70s, peak RSS 2065.8 MiB, exit 0
+Checking CertificateFrom115Prefix9
+replaying CertificateFrom115Prefix9
+CertificateFrom115Prefix9: 39.42s, peak RSS 2064.5 MiB, exit 0
+Checking CertificateFrom115Prefix10
+replaying CertificateFrom115Prefix10
+CertificateFrom115Prefix10: 41.21s, peak RSS 2069.8 MiB, exit 0
+Checking CertificateFrom115Prefix11
+replaying CertificateFrom115Prefix11
+CertificateFrom115Prefix11: 40.05s, peak RSS 2073.9 MiB, exit 0
+Checking CertificateFrom115Prefix12
+replaying CertificateFrom115Prefix12
+CertificateFrom115Prefix12: 45.09s, peak RSS 2070.2 MiB, exit 0
+Checking CertificateFrom115Prefix13
+replaying CertificateFrom115Prefix13
+CertificateFrom115Prefix13: 42.83s, peak RSS 2065.7 MiB, exit 0
+Checking CertificateFrom115Prefix14
+replaying CertificateFrom115Prefix14
+CertificateFrom115Prefix14: 42.63s, peak RSS 2072.6 MiB, exit 0
+Checking CertificateFrom115Prefix15
+replaying CertificateFrom115Prefix15
+CertificateFrom115Prefix15: 37.68s, peak RSS 2088.8 MiB, exit 0
+Checking CertificateFrom115
+replaying CertificateFrom115
+CertificateFrom115: 5.81s, peak RSS 1808.9 MiB, exit 0
+Checking CertificateFrom116Data
+replaying CertificateFrom116Data
+CertificateFrom116Data: 3.00s, peak RSS 1539.0 MiB, exit 0
+Checking CertificateFrom116Prefix0
+replaying CertificateFrom116Prefix0
+CertificateFrom116Prefix0: 82.80s, peak RSS 1764.8 MiB, exit 0
+Checking CertificateFrom116Prefix1
+replaying CertificateFrom116Prefix1
+CertificateFrom116Prefix1: 83.72s, peak RSS 1779.9 MiB, exit 0
+Checking CertificateFrom116Prefix2
+replaying CertificateFrom116Prefix2
+CertificateFrom116Prefix2: 81.83s, peak RSS 1770.8 MiB, exit 0
+Checking CertificateFrom116Prefix3
+replaying CertificateFrom116Prefix3
+CertificateFrom116Prefix3: 80.60s, peak RSS 1775.5 MiB, exit 0
+Checking CertificateFrom116Prefix4
+replaying CertificateFrom116Prefix4
+CertificateFrom116Prefix4: 85.66s, peak RSS 1767.8 MiB, exit 0
+Checking CertificateFrom116Prefix5
+replaying CertificateFrom116Prefix5
+CertificateFrom116Prefix5: 84.23s, peak RSS 1775.3 MiB, exit 0
+Checking CertificateFrom116Prefix6
+replaying CertificateFrom116Prefix6
+CertificateFrom116Prefix6: 90.31s, peak RSS 1758.9 MiB, exit 0
+Checking CertificateFrom116Prefix7
+replaying CertificateFrom116Prefix7
+CertificateFrom116Prefix7: 94.40s, peak RSS 1765.7 MiB, exit 0
+Checking CertificateFrom116Prefix8
+replaying CertificateFrom116Prefix8
+CertificateFrom116Prefix8: 85.84s, peak RSS 1779.5 MiB, exit 0
+Checking CertificateFrom116Prefix9
+replaying CertificateFrom116Prefix9
+CertificateFrom116Prefix9: 84.82s, peak RSS 1771.3 MiB, exit 0
+Checking CertificateFrom116Prefix10
+replaying CertificateFrom116Prefix10
+CertificateFrom116Prefix10: 83.45s, peak RSS 1763.9 MiB, exit 0
+Checking CertificateFrom116Prefix11
+replaying CertificateFrom116Prefix11
+CertificateFrom116Prefix11: 84.87s, peak RSS 1744.4 MiB, exit 0
+Checking CertificateFrom116Prefix12
+replaying CertificateFrom116Prefix12
+CertificateFrom116Prefix12: 86.53s, peak RSS 1746.8 MiB, exit 0
+Checking CertificateFrom116Prefix13
+replaying CertificateFrom116Prefix13
+CertificateFrom116Prefix13: 85.64s, peak RSS 1772.6 MiB, exit 0
+Checking CertificateFrom116Prefix14
+replaying CertificateFrom116Prefix14
+CertificateFrom116Prefix14: 109.37s, peak RSS 1757.7 MiB, exit 0
+Checking CertificateFrom116
+replaying CertificateFrom116
+CertificateFrom116: 8.06s, peak RSS 1644.3 MiB, exit 0
+Checking CertificateFrom117Data
+replaying CertificateFrom117Data
+CertificateFrom117Data: 3.38s, peak RSS 1525.2 MiB, exit 0
+Checking CertificateFrom117Prefix0
+replaying CertificateFrom117Prefix0
+CertificateFrom117Prefix0: 145.63s, peak RSS 1983.0 MiB, exit 0
+Checking CertificateFrom117Prefix1
+replaying CertificateFrom117Prefix1
+CertificateFrom117Prefix1: 147.02s, peak RSS 2170.5 MiB, exit 0
+Checking CertificateFrom117Prefix2
+replaying CertificateFrom117Prefix2
+CertificateFrom117Prefix2: 153.22s, peak RSS 1978.4 MiB, exit 0
+Checking CertificateFrom117Prefix3
+replaying CertificateFrom117Prefix3
+CertificateFrom117Prefix3: 159.64s, peak RSS 1978.9 MiB, exit 0
+Checking CertificateFrom117Prefix4
+replaying CertificateFrom117Prefix4
+CertificateFrom117Prefix4: 154.27s, peak RSS 2062.6 MiB, exit 0
+Checking CertificateFrom117Prefix5
+replaying CertificateFrom117Prefix5
+CertificateFrom117Prefix5: 179.82s, peak RSS 2072.5 MiB, exit 0
+Checking CertificateFrom117Prefix6
+replaying CertificateFrom117Prefix6
+CertificateFrom117Prefix6: 154.87s, peak RSS 2008.0 MiB, exit 0
+Checking CertificateFrom117Prefix7
+replaying CertificateFrom117Prefix7
+CertificateFrom117Prefix7: 157.32s, peak RSS 2112.4 MiB, exit 0
+Checking CertificateFrom117Prefix8
+replaying CertificateFrom117Prefix8
+CertificateFrom117Prefix8: 162.17s, peak RSS 2017.1 MiB, exit 0
+Checking CertificateFrom117Prefix9
+replaying CertificateFrom117Prefix9
+CertificateFrom117Prefix9: 149.58s, peak RSS 2127.5 MiB, exit 0
+Checking CertificateFrom117Prefix10
+replaying CertificateFrom117Prefix10
+CertificateFrom117Prefix10: 152.65s, peak RSS 2010.4 MiB, exit 0
+Checking CertificateFrom117Prefix11
+replaying CertificateFrom117Prefix11
+CertificateFrom117Prefix11: 147.69s, peak RSS 1992.3 MiB, exit 0
+Checking CertificateFrom117Prefix12
+replaying CertificateFrom117Prefix12
+CertificateFrom117Prefix12: 158.74s, peak RSS 2002.8 MiB, exit 0
+Checking CertificateFrom117Prefix13
+replaying CertificateFrom117Prefix13
+CertificateFrom117Prefix13: 174.34s, peak RSS 2023.4 MiB, exit 0
+Checking CertificateFrom117
+replaying CertificateFrom117
+CertificateFrom117: 20.96s, peak RSS 1774.2 MiB, exit 0
+Checking Proof
+replaying Proof
+Proof: 6.30s, peak RSS 1735.5 MiB, exit 0
+Checking RepresentationCounts
+replaying RepresentationCounts
+RepresentationCounts: 4.41s, peak RSS 1597.8 MiB, exit 0
+Checking PowerCover
+replaying PowerCover
+PowerCover: 3.63s, peak RSS 1523.2 MiB, exit 0
+Checking TernarySmall
+replaying TernarySmall
+TernarySmall: 13.60s, peak RSS 2543.7 MiB, exit 0
+Checking TernaryTo31
+replaying TernaryTo31
+TernaryTo31: 9.89s, peak RSS 2112.2 MiB, exit 0
+Checking TernaryTo35
+replaying TernaryTo35
+TernaryTo35: 13.00s, peak RSS 3248.0 MiB, exit 0
+Checking TernaryTo37
+replaying TernaryTo37
+TernaryTo37: 24.91s, peak RSS 3808.7 MiB, exit 0
+Checking TernaryTo38
+replaying TernaryTo38
+TernaryTo38: 23.25s, peak RSS 1674.0 MiB, exit 0
+Checking TernaryTo39
+replaying TernaryTo39
+TernaryTo39: 33.69s, peak RSS 1981.3 MiB, exit 0
+Checking TernaryTo40
+replaying TernaryTo40
+TernaryTo40: 68.04s, peak RSS 2920.6 MiB, exit 0
+Checking TernaryTo41
+replaying TernaryTo41
+TernaryTo41: 141.38s, peak RSS 3298.6 MiB, exit 0
+Checking TernaryTo42
+replaying TernaryTo42
+TernaryTo42: 227.35s, peak RSS 3032.3 MiB, exit 0
+Checking TernaryTo43
+replaying TernaryTo43
+TernaryTo43: 148.56s, peak RSS 1941.0 MiB, exit 0
+Checking Ternary
+replaying Ternary
+Ternary: 3.31s, peak RSS 1528.8 MiB, exit 0
+Checking ListedCover
+replaying ListedCover
+ListedCover: 3.25s, peak RSS 1522.9 MiB, exit 0
+Checking Base4Terms
+replaying Base4Terms
+Base4Terms: 3.11s, peak RSS 1580.7 MiB, exit 0
+Checking Base4To15
+replaying Base4To15
+Base4To15: 27.08s, peak RSS 5068.8 MiB, exit 0
+Checking Base4To16
+replaying Base4To16
+Base4To16: 17.20s, peak RSS 2881.7 MiB, exit 0
+Checking Base4To17
+replaying Base4To17
+Base4To17: 59.31s, peak RSS 4561.0 MiB, exit 0
+Checking Base4To18
+replaying Base4To18
+Base4To18: 105.72s, peak RSS 2652.9 MiB, exit 0
+Checking Base4
+replaying Base4
+Base4: 2.94s, peak RSS 1526.5 MiB, exit 0
+Checking Base5Terms
+replaying Base5Terms
+Base5Terms: 3.17s, peak RSS 1564.3 MiB, exit 0
+Checking Base5To17
+replaying Base5To17
+Base5To17: 48.75s, peak RSS 6977.0 MiB, exit 0
+Checking Base5To18
+replaying Base5To18
+Base5To18: 35.69s, peak RSS 5506.6 MiB, exit 0
+Checking Base5To19
+replaying Base5To19
+Base5To19: 45.39s, peak RSS 2128.8 MiB, exit 0
+Checking Base5To20
+replaying Base5To20
+Base5To20: 118.29s, peak RSS 4337.7 MiB, exit 0
+Checking Base5
+replaying Base5
+Base5: 3.98s, peak RSS 1548.0 MiB, exit 0

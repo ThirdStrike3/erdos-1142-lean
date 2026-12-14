@@ -22,6 +22,11 @@ class Tests(unittest.TestCase):
             candidates = range(lo//m+1, hi//m+1)
             for p, z, s in masks(lo,hi,m,K):
                 self.assertLessEqual((1<<K)+p,lo)
+                inv = pow(m, -1, p)
+                self.assertEqual(m * inv % p, 1)
+                self.assertNotEqual(m * (inv + 1) % p, 1)
+                self.assertEqual({r for r in range(p) if not z >> r & 1},
+                                 {inv * (1 << k) % p for k in range(1, K+1)})
                 c = code(m,p,K)
                 for r in range(p):
                     if not (z >> r) & 1:

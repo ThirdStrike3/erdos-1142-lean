@@ -3,12 +3,55 @@ namespace Sieve
 set_option maxRecDepth 4096
 set_option maxHeartbeats 2000000
 
+/-- Residues of inv * 2^k for positive exponents through K. -/
+def forbidden (p inv : Nat) : Nat → Nat
+  | 0 => 0
+  | k+1 => forbidden p inv k ||| 2^((inv * 2^(k+1)) % p)
+
+def maskOK (m p K mask inv : Nat) : Bool :=
+  decide (1 < p ∧ m * inv % p = 1 ∧ (mask ||| forbidden p inv K) = 2^p - 1)
+
+theorem maskPass {m i p K mask inv : Nat}
+    (h : Clear (m*i)) (ht : 2^K + p < m*i) (hc : maskOK m p K mask inv) :
+    mask.testBit (i % p) := by
+  obtain ⟨hp, hi, eq⟩ := of_decide_eq_true hc
+  have allBits : (mask ||| forbidden p inv K).testBit (i % p) := by
+    rw [eq]
+    simp [Nat.mod_lt i (show 0 < p by omega)]
+  rw [Nat.testBit_or, Bool.or_eq_true] at allBits
+  rcases allBits with kept | bad
+  · exact kept
+  exfalso
+  clear eq hc
+  induction K with
+  | zero => simp [forbidden] at bad
+  | succ k ih =>
+    rw [forbidden, Nat.testBit_or, Bool.or_eq_true, Nat.testBit_two_pow,
+        decide_eq_true_eq] at bad
+    rcases bad with prev | e
+    · exact ih (Nat.lt_of_le_of_lt (Nat.add_le_add_right
+        (Nat.pow_le_pow_right (by decide) (Nat.le_succ k)) _) ht) prev
+    apply h p (k+1) hp (by omega) ht
+    calc
+      m*i % p = m*(i%p) % p := (Nat.mul_mod_mod ..).symm
+      _ = m*(inv*2^(k+1)) % p := by rw [← e, Nat.mul_mod_mod]
+      _ = 2^(k+1) % p := by rw [← Nat.mul_assoc, ← Nat.mod_mul_mod, hi, Nat.one_mul]
+
 theorem keep {i x m : Nat} (h : Clear (m*i)) (prev : x.testBit i)
     (p K z c d : Nat) (hp : 1 < p) (ht : 2^K + p < m*i)
     (hi : i < p * 2^d) (hc : check m p K z c) :
     (x &&& tile p z d).testBit i := by
   rw [Nat.testBit_and, Bool.and_eq_true]
   exact ⟨prev, bit_tile hi (passes h hp ht hc)⟩
+
+private theorem keepMask {i x m lo stop : Nat} (h : Clear (m*i))
+    (lower : lo < m*i) (upper : i < stop) (prev : x.testBit i)
+    (p K z inv d : Nat)
+    (bounds : 2^K + p ≤ lo ∧ stop ≤ p * 2^d) (hc : maskOK m p K z inv) :
+    (x &&& tile p z d).testBit i := by
+  rw [Nat.testBit_and, Bool.and_eq_true]
+  exact ⟨prev, bit_tile (Nat.lt_of_lt_of_le upper bounds.2)
+    (maskPass h (Nat.lt_of_le_of_lt bounds.1 lower) hc)⟩
 
 theorem dead {i x : Nat} (hx : x.testBit i) (e : x = 0) : False := by
   simp [e] at hx
@@ -60,199 +103,206 @@ theorem dvd43730115 {n : Nat} (h : Clear n) (lo : 68719476773 < n) : 43730115 �
 
 theorem band0 {n : Nat} (h : Clear n) (lo : 105 < n) (hi : n ≤ 273) : False := by
   obtain ⟨i, rfl⟩ := dvd15 h (by omega)
-  have b0 := inside (a:=8) (b:=19) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 6 2 6 4
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 6 105 83902848 2
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 11 6 1673 1407450112602240 1
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 19 := by omega
+  have b0 := inside (a:=8) (b:=19) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 6 2 1 4
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 6 105 1 2
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 11 6 1673 3 1
+    (by decide) (by decide +kernel)
   exact dead b3 (by decide +kernel)
 
 theorem band1 {n : Nat} (h : Clear n) (lo : 273 < n) (hi : n ≤ 1035) : False := by
   obtain ⟨i, rfl⟩ := dvd15 h (by omega)
-  have b0 := inside (a:=19) (b:=70) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 8 2 8 6
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 8 105 134246784 4
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 11 8 137 8215973170436386944 3
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b4 := keep h b3 13 8 1697 33646862316758497501248 3
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b5 := keep h b4 17 8 23785 81704949287274118509192307008 3
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 70 := by omega
+  have b0 := inside (a:=19) (b:=70) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 8 2 1 6
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 8 105 1 4
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 11 8 137 3 3
+    (by decide) (by decide +kernel)
+  have b4 := keepMask h lo ib b3 13 8 1697 7 3
+    (by decide) (by decide +kernel)
+  have b5 := keepMask h lo ib b4 17 8 23785 8 3
+    (by decide) (by decide +kernel)
   exact dead b5 (by decide +kernel)
 
 theorem band2 {n : Nat} (h : Clear n) (lo : 1035 < n) (hi : n ≤ 4109) : False := by
   obtain ⟨i, rfl⟩ := dvd165 h (by omega)
-  have b0 := inside (a:=7) (b:=25) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 9 2 9 4
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 9 105 117477888 2
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 13 9 281 9673083512105897857536 1
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b4 := keep h b3 19 9 453257 713053472077725941971485221184 1
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b5 := keep h b4 23 9 8047849 2596623800967304988414759233663104 1
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b6 := keep h b5 47 9 136180525760239 57896044679318132004035087846957912956728677960646703569510192181078275391488 0
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 25 := by omega
+  have b0 := inside (a:=7) (b:=25) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 9 2 1 4
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 9 105 2 2
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 13 9 281 3 1
+    (by decide) (by decide +kernel)
+  have b4 := keepMask h lo ib b3 19 9 453257 3 1
+    (by decide) (by decide +kernel)
+  have b5 := keepMask h lo ib b4 23 9 8047849 6 1
+    (by decide) (by decide +kernel)
+  have b6 := keepMask h lo ib b5 47 9 136180525760239 2 0
+    (by decide) (by decide +kernel)
   exact dead b6 (by decide +kernel)
 
 theorem band3 {n : Nat} (h : Clear n) (lo : 4109 < n) (hi : n ≤ 262163) : False := by
   obtain ⟨i, rfl⟩ := dvd2145 h (by omega)
-  have b0 := inside (a:=2) (b:=123) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 11 2 11 6
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 11 23 765580541952 5
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 17 11 107287 212813747615999304140587008 3
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b4 := keep h b3 19 11 91025 334663472313732507715183582687872 3
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b5 := keep h b4 23 11 8047777 1298232672507671696514206527955520 3
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b6 := keep h b5 139 11 673075198683781185937835376771141122129919 853505873739328192502246335209557981104193511032613255139951017184552607497417253253756640282375271878463952144563490904762265722345924335525959555576778489186222368332699643269770093394064335932308439819511122914831177268210607060082378145792 0
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 123 := by omega
+  have b0 := inside (a:=2) (b:=123) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 11 2 1 6
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 11 23 5 5
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 17 11 107287 6 3
+    (by decide) (by decide +kernel)
+  have b4 := keepMask h lo ib b3 19 11 91025 9 3
+    (by decide) (by decide +kernel)
+  have b5 := keepMask h lo ib b4 23 11 8047777 4 3
+    (by decide) (by decide +kernel)
+  have b6 := keepMask h lo ib b5 139 11 673075198683781185937835376771141122129919 95 0
+    (by decide) (by decide +kernel)
   exact dead b6 (by decide +kernel)
 
 theorem band4 {n : Nat} (h : Clear n) (lo : 262163 < n) (hi : n ≤ 268435485) : False := by
   obtain ⟨i, rfl⟩ := dvd40755 h (by omega)
-  have b0 := inside (a:=7) (b:=6587) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 17 2 17 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 17 105 285279168 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 17 17 107287 232161957555401461774417920 9
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b4 := keep h b3 23 17 340831 60921447547903970352485984174846081236992 9
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b5 := keep h b4 29 17 5344543 3427054423690914429584795007659604748452895295275008 8
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b6 := keep h b5 31 17 2130571191 289909687580969089273657398621122398441439232 8
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b7 := keep h b6 37 17 128019047189 401734564567399731368234271891001237464895676297548729680960 8
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b8 := keep h b7 41 17 330669160651 17972230157196841854024180802803994919933328069542803988398133663032676352 8
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b9 := keep h b8 43 17 7273500371863 19441868979608774258099702554521976312286230571883673355102337479935524864 8
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b10 := keep h b9 47 17 136111369796919 43422033512647954891301579841225162282304930296760517140823416947342927986688 8
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b11 := keep h b10 53 17 1577865713024511 8604535451927100594914572575022437631908125698505949990642065624876131586823050641134757871616 7
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b12 := keep h b11 59 17 494034720351303551 1539830918214459367165279376398968602358072451044692378057466822843972604209624228120495206045935730688 7
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b13 := keep h b12 61 17 2287668829190582751 273406340597946426804539578447534416653460387251483565413996608013022818054393911043276290350120960 7
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b14 := keep h b13 67 17 126812335746028730089 630434654356641725327550582116167355348824901814622773951329118446963008379471411122040840251028457562531321985675904 7
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b15 := keep h b14 71 17 2341420874380932447907 236412063012397999117081822331271959919948003408096582374482613850909115964339825854684939806710292701187696830189568 7
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b16 := keep h b15 89 17 618875562206954767737421823 2233529972340131499227420732434944725682511816052396083675434941801378625151706825459387929462488031819927759549847743109244899695049834496 7
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 6587 := by omega
+  have b0 := inside (a:=7) (b:=6587) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 17 2 1 12
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 17 105 1 10
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 17 17 107287 3 9
+    (by decide) (by decide +kernel)
+  have b4 := keepMask h lo ib b3 23 17 340831 22 9
+    (by decide) (by decide +kernel)
+  have b5 := keepMask h lo ib b4 29 17 5344543 3 8
+    (by decide) (by decide +kernel)
+  have b6 := keepMask h lo ib b5 31 17 2130571191 3 8
+    (by decide) (by decide +kernel)
+  have b7 := keepMask h lo ib b6 37 17 128019047189 35 8
+    (by decide) (by decide +kernel)
+  have b8 := keepMask h lo ib b7 41 17 330669160651 1 8
+    (by decide) (by decide +kernel)
+  have b9 := keepMask h lo ib b8 43 17 7273500371863 19 8
+    (by decide) (by decide +kernel)
+  have b10 := keepMask h lo ib b9 47 17 136111369796919 8 8
+    (by decide) (by decide +kernel)
+  have b11 := keepMask h lo ib b10 53 17 1577865713024511 26 7
+    (by decide) (by decide +kernel)
+  have b12 := keepMask h lo ib b11 59 17 494034720351303551 21 7
+    (by decide) (by decide +kernel)
+  have b13 := keepMask h lo ib b12 61 17 2287668829190582751 35 7
+    (by decide) (by decide +kernel)
+  have b14 := keepMask h lo ib b13 67 17 126812335746028730089 60 7
+    (by decide) (by decide +kernel)
+  have b15 := keepMask h lo ib b14 71 17 2341420874380932447907 1 7
+    (by decide) (by decide +kernel)
+  have b16 := keepMask h lo ib b15 89 17 618875562206954767737421823 38 7
+    (by decide) (by decide +kernel)
   exact dead b16 (by decide +kernel)
 
 theorem band5 {n : Nat} (h : Clear n) (lo : 268435485 < n) (hi : n ≤ 68719476773) : False := by
   obtain ⟨i, rfl⟩ := dvd1181895 h (by omega)
-  have b0 := inside (a:=228) (b:=58144) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 27 2 27 15
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 27 105 436311744 14
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 17 27 23785 1771499449772753132093278631552 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b4 := keep h b3 23 27 340831 110699893730386929285230274512446885462016 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b5 := keep h b4 31 27 1844952959 9727793433762193362171826289055224585961454627192832 11
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b6 := keep h b5 37 27 289429705 2141067422364873649513420330189362475154777502373280097043166015616 11
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b7 := keep h b6 41 27 1870503675703 7333135652478212124266328226834889307823571656005663356055899926691840 11
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b8 := keep h b7 43 27 8708213513599 2106888608624603191364080682375887422884827244095440604584313094144 11
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b9 := keep h b8 47 27 4626135339999 1605252134868657691907185683590931870157521798220998796392722307572468911761256349696 11
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b10 := keep h b9 53 27 7661596023386313 24444533827547489504055369964072856052838098630793936143096742624933801616253708412418876736 11
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b11 := keep h b10 59 27 571639162875824257 58405902476002871903270083434061814386985216854366907987867561166139010613363796764742700840064 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b12 := keep h b11 61 27 2189225900046655081 2241932045199475502962509644020235519660542154695846409076431302167830407172521390170836077925346940416 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b13 := keep h b12 67 27 27013609562760256343 3444695149810448485348566629752284001240631143115122700470165889913727041846384527325351021402958667690755092472904024064 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b14 := keep h b13 71 27 2360875552519634479233 6880495916321820058639959221474815652553555190814291427297592794357225749059484288677488151266741430879680 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b15 := keep h b14 73 27 9444732613620665937847 11441469857569195482893800326815367461898271245596671277265439895553352194891004282404864 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b16 := keep h b15 79 27 519294250121603353860809 4279643443935134308066652277429908534134333299491424545607261340598843769273278843038156074672962176129551454956187111438922731924513416000 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b17 := keep h b16 83 27 9671378521679485751692833 749253774093224869392125790433151539393830878941621721176204794072716503991901153464988308575607013393711693225059136 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b18 := keep h b17 89 27 618667622167054078346985193 19053641054174757271884748923066487075757333561907866097676554819404125416017906883414794485339726832448787598368289079339926213985596633850944 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b19 := keep h b18 101 27 444144203258618323131984502783 37994176049267451986775425748095919269290465458716174906528129531157557616201997477290064540075370640985183259271598287849589878611800104444057183558741615467326935681457828531273728 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b20 := keep h b19 103 27 10041181858875473107602902086623 495023103339183491428873045001954770845189998180387813592670850391493559546336722457804783350217365059946656971169961085434657805393946026607842016364879593789088683930943488 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b21 := keep h b20 107 27 161517632006452421906736310906807 64841128096528998864982821236118101039450971289422155174892298358400479195086248400883305650580790879115069984377612003550680939421105993541279173146511393823764517393956807114752 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b22 := keep h b21 113 27 2473344726595399841772314428325481 517750729897383554622153272205086363222312737605267348247881293320719823177891288041044835577608710046052508415127544045397410783895116071289624603682533485783181238513860403187686727044520596243319149312 10
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 58144 := by omega
+  have b0 := inside (a:=228) (b:=58144) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 27 2 1 15
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 27 105 1 14
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 17 27 23785 13 12
+    (by decide) (by decide +kernel)
+  have b4 := keepMask h lo ib b3 23 27 340831 19 12
+    (by decide) (by decide +kernel)
+  have b5 := keepMask h lo ib b4 31 27 1844952959 14 11
+    (by decide) (by decide +kernel)
+  have b6 := keepMask h lo ib b5 37 27 289429705 28 11
+    (by decide) (by decide +kernel)
+  have b7 := keepMask h lo ib b6 41 27 1870503675703 17 11
+    (by decide) (by decide +kernel)
+  have b8 := keepMask h lo ib b7 43 27 8708213513599 14 11
+    (by decide) (by decide +kernel)
+  have b9 := keepMask h lo ib b8 47 27 4626135339999 10 11
+    (by decide) (by decide +kernel)
+  have b10 := keepMask h lo ib b9 53 27 7661596023386313 21 11
+    (by decide) (by decide +kernel)
+  have b11 := keepMask h lo ib b10 59 27 571639162875824257 17 10
+    (by decide) (by decide +kernel)
+  have b12 := keepMask h lo ib b11 61 27 2189225900046655081 58 10
+    (by decide) (by decide +kernel)
+  have b13 := keepMask h lo ib b12 67 27 27013609562760256343 9 10
+    (by decide) (by decide +kernel)
+  have b14 := keepMask h lo ib b13 71 27 2360875552519634479233 49 10
+    (by decide) (by decide +kernel)
+  have b15 := keepMask h lo ib b14 73 27 9444732613620665937847 38 10
+    (by decide) (by decide +kernel)
+  have b16 := keepMask h lo ib b15 79 27 519294250121603353860809 23 10
+    (by decide) (by decide +kernel)
+  have b17 := keepMask h lo ib b16 83 27 9671378521679485751692833 73 10
+    (by decide) (by decide +kernel)
+  have b18 := keepMask h lo ib b17 89 27 618667622167054078346985193 32 10
+    (by decide) (by decide +kernel)
+  have b19 := keepMask h lo ib b18 101 27 444144203258618323131984502783 72 10
+    (by decide) (by decide +kernel)
+  have b20 := keepMask h lo ib b19 103 27 10041181858875473107602902086623 24 10
+    (by decide) (by decide +kernel)
+  have b21 := keepMask h lo ib b20 107 27 161517632006452421906736310906807 103 10
+    (by decide) (by decide +kernel)
+  have b22 := keepMask h lo ib b21 113 27 2473344726595399841772314428325481 109 10
+    (by decide) (by decide +kernel)
   exact dead b22 (by decide +kernel)
 
 theorem band6 {n : Nat} (h : Clear n) (lo : 68719476773 < n) (hi : n ≤ 17592186044415) : False := by
   obtain ⟨i, rfl⟩ := dvd43730115 h (by omega)
-  have b0 := inside (a:=1572) (b:=402290) (i:=i) (by omega) (by omega)
-  have b1 := keep h b0 2 35 2 35 18
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b2 := keep h b1 7 35 105 553793664 16
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b3 := keep h b2 17 35 107287 561109113630990882270609408 15
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b4 := keep h b3 23 35 8047777 10062372789960832128201111948863040 15
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b5 := keep h b4 31 35 394231807 49830249085202290132885449728728190026870880571148468224 14
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b6 := keep h b5 41 35 1870503675703 12509465467157945998889592815469170199254680196943508769100514217164800 14
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b7 := keep h b6 43 35 7273500371863 58316103557616510153187075137596301290849762858515919913582124836548247552 14
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b8 := keep h b7 47 35 4626135339999 2838692628991128244365886535004414888239610664120475609737952306025886001457688215552 14
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b9 := keep h b8 53 35 1341130022585383 211982981162342541691318399307727960441551755790835291219827015391428342897937804971534758969344 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b10 := keep h b9 59 35 570436305432742401 33431839917930593013612282938422345751464681588395422574850051543731614538678203557036229985216 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b11 := keep h b10 61 35 413819498590789761 78749882043650867751909428701635857725871805657098962355515083930299960590460886078403812149718126516527972544 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b12 := keep h b11 67 35 126771792972404002889 630434654356641764698322282890513041767955260354569413305209034443475289971924146019216884593965219652124945661604480 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b13 := keep h b12 71 35 2341131200001827039361 354618088662717177772785171411071963320313625152831222362111559625354583314681154111351488222362323425054698964271296 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b14 := keep h b13 73 35 9444732613620665937847 15421027083293601488123191216338627835872619767727046716990144601118664910822462693572608 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b15 := keep h b14 79 35 90006347645284565987127 6204371123526290488413333707414295280239843147646385226621673172968560817986105097535920804196625602606604710708919550921560996623530829807616 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b16 := keep h b15 83 35 9354110960588614945852833 14480767215546335269007697429093457961283237368939929390328851812003870841371444246396890291720946325640332781563987241296666204977973331634240 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b17 := keep h b16 89 35 526902649706345079186128895 5577670590629867950835600364961865366538289182857507551155303880978852135512696584611763022603786695081173439293000810034281857926491326179125460922022232064 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b18 := keep h b17 97 35 153343531425527981259583069023 471745303555769314637212071389465186357270152593271100776129334142889426614552255366726355458130796150609358352357244045002210381775502883501337619567023951895444062208 13
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b19 := keep h b18 101 35 2173503439175079552662923261545 34444356289607961584849281980989559567302375135152461669935255930574548942138701531213955816748684641091516562243019453833363330028470243609484303929468853979011099337352301052864 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b20 := keep h b19 103 35 9809419865673161636066521866217 11143718580344699853367931134914227411386008226838578477311240801291038691725685085403769928484732233075221660419865636341996266141720513209735021485718448923960099542262578554944 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b21 := keep h b20 113 35 8921638867623431046925341962399671 62193110026504133483031704994980598513162952845258561427011616516064218021754350752554442893838049974283268530590054501462899276157683686027547981770536078025789912085542137525080164350312248786026496 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b22 := keep h b21 139 35 127914262466498023084090474213181364606463 34568195384338048797318758576578373906025098114356943624893439865160706181428669522913696196403164996533498670608476152971105154933552678505674847036768589228997157126554946431432735178903160559798441029182569762369847531920650429450382101561043058688 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
-  have b23 := keep h b22 157 35 150975729195846354581615171251933912714192484351 2553094069152721038037826014282390242585031226293560172211629016555053429006703312799043116086673710376232952365070721533003674854358229719500338980086056085509465631272570203948798186638205065933446165571878927210809782699385459371532980583298781532481536465513176373949506781184 12
-    (by decide) (by omega) (by omega) (by decide +kernel)
+  have ib : i < 402290 := by omega
+  have b0 := inside (a:=1572) (b:=402290) (i:=i) (by omega) ib
+  have b1 := keepMask h lo ib b0 2 35 2 1 18
+    (by decide) (by decide +kernel)
+  have b2 := keepMask h lo ib b1 7 35 105 4 16
+    (by decide) (by decide +kernel)
+  have b3 := keepMask h lo ib b2 17 35 107287 10 15
+    (by decide) (by decide +kernel)
+  have b4 := keepMask h lo ib b3 23 35 8047777 3 15
+    (by decide) (by decide +kernel)
+  have b5 := keepMask h lo ib b4 31 35 394231807 23 14
+    (by decide) (by decide +kernel)
+  have b6 := keepMask h lo ib b5 41 35 1870503675703 6 14
+    (by decide) (by decide +kernel)
+  have b7 := keepMask h lo ib b6 43 35 7273500371863 12 14
+    (by decide) (by decide +kernel)
+  have b8 := keepMask h lo ib b7 47 35 4626135339999 46 14
+    (by decide) (by decide +kernel)
+  have b9 := keepMask h lo ib b8 53 35 1341130022585383 2 13
+    (by decide) (by decide +kernel)
+  have b10 := keepMask h lo ib b9 59 35 570436305432742401 18 13
+    (by decide) (by decide +kernel)
+  have b11 := keepMask h lo ib b10 61 35 413819498590789761 23 13
+    (by decide) (by decide +kernel)
+  have b12 := keepMask h lo ib b11 67 35 126771792972404002889 60 13
+    (by decide) (by decide +kernel)
+  have b13 := keepMask h lo ib b12 71 35 2341131200001827039361 9 13
+    (by decide) (by decide +kernel)
+  have b14 := keepMask h lo ib b13 73 35 9444732613620665937847 3 13
+    (by decide) (by decide +kernel)
+  have b15 := keepMask h lo ib b14 79 35 90006347645284565987127 54 13
+    (by decide) (by decide +kernel)
+  have b16 := keepMask h lo ib b15 83 35 9354110960588614945852833 76 13
+    (by decide) (by decide +kernel)
+  have b17 := keepMask h lo ib b16 89 35 526902649706345079186128895 61 13
+    (by decide) (by decide +kernel)
+  have b18 := keepMask h lo ib b17 97 35 153343531425527981259583069023 83 13
+    (by decide) (by decide +kernel)
+  have b19 := keepMask h lo ib b18 101 35 2173503439175079552662923261545 62 12
+    (by decide) (by decide +kernel)
+  have b20 := keepMask h lo ib b19 103 35 9809419865673161636066521866217 9 12
+    (by decide) (by decide +kernel)
+  have b21 := keepMask h lo ib b20 113 35 8921638867623431046925341962399671 6 12
+    (by decide) (by decide +kernel)
+  have b22 := keepMask h lo ib b21 139 35 127914262466498023084090474213181364606463 7 12
+    (by decide) (by decide +kernel)
+  have b23 := keepMask h lo ib b22 157 35 150975729195846354581615171251933912714192484351 140 12
+    (by decide) (by decide +kernel)
   exact dead b23 (by decide +kernel)
 
 theorem exclude {n : Nat} (h : Clear n) (lo : 105 < n) (hi : n < 2^44) : False := by
