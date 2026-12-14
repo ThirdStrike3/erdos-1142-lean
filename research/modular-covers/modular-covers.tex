@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{13 December 2026 \quad\textbullet\quad Version 4}
+\date{14 December 2026 \quad\textbullet\quad Version 5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -421,6 +421,11 @@ disjoint covers needs at least three primes.
 \newpage
 \section{Classification of the optimal universal sets}
 
+Here a universal set meets every genuine three-prime cover over
+all bases $b\ge2$. Genuineness excludes any two-prime cover at the
+same base, even one using other primes. Minimum refers to cardinality,
+not inclusion or the largest prime.
+
 \begin{theorem}\label{thm:optimal}
 The only sets of three primes meeting every genuine three-prime
 cover are $\{3,5,7\}$ and $\{5,7,17\}$.
@@ -453,8 +458,7 @@ at most four. Hence the required two primes do not exist.
 
 For the exhaustion of all optimal sets, any such set must take
 one prime from each of the three disjoint covers in the previous
-proof. The $27$ resulting choices can be tested against three
-further genuine covers.
+proof. Consider three further genuine covers.
 \[
 \begin{array}{c|c}
  b & P\\ \hline
@@ -466,8 +470,20 @@ further genuine covers.
 The fixed-base check of Section~5 verifies each cover by examining
 the eligible prefix and one full period. At each base,
 $b^2-b+1$ exceeds every prime in the triple, and neither pair
-family applies. The only two choices meeting all six examples
-are $\{3,5,7\}$ and $\{5,7,17\}$.
+family applies. Write $a,b',c$ for the choices from the
+rows at $266,57,89$, respectively. Only $a$ can meet the row at
+$1304$, so $a\in\{3,17\}$. This rules out $23$, forcing $c=7$
+at $66$. Hence neither $13$ nor $19$ was chosen, forcing $b'=5$
+at $127$. Both possibilities for $a$ work by the first part.
+
+All six tests are necessary. In order
+of omitted base $266,57,89,66,1304,127$, examples meeting exactly
+the other five are
+\[
+ \{5,7,41\},\quad\{3,7,13\},\quad\{3,5,23\},\quad
+ \{3,5,13\},\quad\{5,7,23\},\quad\{3,7,11\}.
+\]
+These are counterexamples to the reduced tests only.
 \end{proof}
 
 \paragraph{Reproducing the finite proof.}
@@ -476,9 +492,12 @@ integer Sylvester determinant, exact trial division and modular
 exponentiation. It checks the nonzero resultants, all prime
 divisors, all signatures and their pairwise unions. It also
 checks the six covers and the $27$ choices. It requires only
-the Python standard library. Theorem~\ref{thm:optimal} is an
-exact computer-assisted result. Its finite check has yet to be
-formalized in Lean.
+the Python standard library. The Lean lemma
+\texttt{six\_witness\_forcing} verifies the implication from six
+intersections for a sorted triple. Its hypotheses do not establish
+genuineness or sufficiency. Independently, the Lean table in the
+next section gives sufficiency directly since every row avoiding $5,7$
+contains both $3$ and $17$.
 
 \newpage
 \section{Complete classification in the branch avoiding 5 and 7}
@@ -801,7 +820,8 @@ standalone checks for the finite results. The unboundedness
 constructions and the universal-set optimality computation also
 appear in the paper with their own verification scope.
 
-The recorded kernel replay covers all 53 companion modules
+Version 5 replays all 54 companion modules, including the
+six-intersection lemma,
 with Lean 4.30.0 and pinned Mathlib. The classification uses
 only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The archive includes the sources, deterministic certificate

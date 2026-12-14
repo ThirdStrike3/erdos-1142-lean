@@ -4,9 +4,18 @@ The manuscript is in modular-covers.tex. Compile twice with pdflatex
 to resolve cross-references. The code proves and checks results about
 fixed prime covers. It does not change any finite Erdős #1142 bound.
 
+## Version 5
+
+[Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255)
+
+The full run in `v5-companion-replay.log` checks all 54 distinct
+modules on Lean 4.30.0. It adds the six-intersection argument to
+the 53 modules of version 4. Section 8 gives an explicit counterexample
+for each witness deletion. The two universal sets are unchanged.
+
 ## Lean and numerical evidence
 
-The supplied replay logs record the checks by stage. In the latest
+The supplied replay logs record the checks by stage. In an earlier
 stage, CoverShared45, CoverThreeAnchors and CoverAnchorMinimal compiled
 and replayed successfully. The theorem triple_meets_357 establishes
 that every three-prime cover meets {3,5,7}. The last module checks
@@ -14,18 +23,39 @@ the covers at 57 and 89 and their two-prime exclusions. Together
 with the previous verified cover at 266, these disjoint sets prove
 that three primes are necessary in a universal set.
 
-The classification of both optimal universal sets and the complete
-classification of triples avoiding both 5 and 7 use exact standalone
-computations. These latter two classifications have yet to be
-formalized in Lean. Their certificates use the Python standard
-library and cover the unbounded primes by deriving finite candidate
-lists from nonzero resultants.
+The version 4 theorem `covers_without57_iff` handles sorted distinct
+prime triples avoiding 5 and 7, without assuming genuineness. Every
+one of the twelve rows contains 3 and 17, so both proposed sets
+meet even non-genuine triples. The independent resultant calculation
+in `check_optimal_sets.py` provides a second route.
+
+Here genuine means that **no** prime pair covers the same base.
+Universal in the optimal-set theorem quantifies over all genuine
+triples across bases at least two. Minimum means least cardinality.
+`Covers` itself requires positive earlier exponents, congruence and a
+strict proper divisor. Primality and distinctness are separate hypotheses.
+
+`CoverWitnessForcing.lean` proves the finite necessity step for
+an increasing triple. The six intersection hypotheses force 3 or
+17, then 7, then 5. The printed axioms and isolated kernel replay
+are in `forcing-replay.log`. The forcing lemma assumes six intersections.
+It does not formalize the full minimum-universal-set equivalence.
+The Python check also removes each row in turn
+and enumerates additional triples within the union of all six rows.
+The paper gives one counterexample per deletion.
 
 ## Reproduce
 
-Use a checkout of proof-2p118-compact at
-d4a53a7ca537b9c8b98f991841ee1c2f2e909445 with Lean 4.30.0 and its pinned
-Mathlib dependencies built. This bundle provides the following commands.
+Use the repository root with Lean 4.30.0 and the Mathlib revision in
+`lake-manifest.json`. Build the companion imports from that root first
+if they are absent from the cache.
+
+```sh
+lake build Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq Mathlib.Data.Int.Basic \
+  Mathlib.Tactic.Ring Mathlib.Tactic.NormNum.Prime Mathlib.RingTheory.Polynomial.Resultant.Basic
+```
+
+Run the following commands from the companion directory.
 
 ```sh
 python3 check_optimal_sets.py
@@ -69,9 +99,8 @@ python3 check_three_prime_residues.py
 
 The argument and its arithmetic checks for completeness appear in the
 Version 2 manuscript. The independent check verifies the listed finite
-rows and does not certify completeness on its own. The branch containing 5 is now checked in Lean under the branch
-hypotheses described below. The remaining three-prime cases use
-standalone exact arithmetic.
+rows and does not certify completeness on its own. Version 4 completed the Lean classification
+for all branches.
 
 ## Joint witnesses at exponents 6 and 18
 
@@ -149,7 +178,7 @@ the remaining CRT cases, including eight rejections at exponent 4125.
 The branch avoiding both 5 and 7 certifies both prime triples and all
 12 residue classes, with a separate genuineness criterion.
 
-Run `bash verify.sh /path/to/erdos-1142-lean` for all 53 modules.
+Run `bash verify.sh /path/to/erdos-1142-lean` for the 53 version 4 modules plus the forcing lemma.
 The archived run replays 52 modules in `v4-companion-replay.log`
 and the final classification in `v4-classification-replay.log`.
 The latter also records the independent residual and table checks.

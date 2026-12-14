@@ -88,6 +88,18 @@ def main():
     remaining={tuple(sorted(s)) for s in product(*disjoint)
                if all(set(s)&set(ps) for _, ps in examples)}
     assert remaining=={(3,5,7),(5,7,17)}
+    # Recompute from the full union, since a deleted row can be
+    # one of the three disjoint rows used to derive the 27 choices.
+    pool = sorted({p for _, row in examples for p in row})
+    extra = [[] for _ in examples]
+    for triple in combinations(pool, 3):
+        missed = [i for i, (_, row) in enumerate(examples)
+                  if set(triple).isdisjoint(row)]
+        if len(missed) == 1:
+            extra[missed[0]].append(triple)
+    assert list(map(len, extra)) == [1, 14, 5, 12, 7, 4]
+    for (base, _), choices in zip(examples, extra):
+        print(f"Without {base}: {len(choices)} additional triples in union, e.g. {choices[0]}")
     print("90 candidate primes, 167 signatures. No two distinct primes cover the six odd exponents.")
     print("Six genuine cover witnesses leave exactly {3,5,7} and {5,7,17} as optimal universal sets.")
 
