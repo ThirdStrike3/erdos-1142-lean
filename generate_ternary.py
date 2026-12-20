@@ -8,6 +8,7 @@ from power_search import LIMIT, plan, branches, patterns, powers, small_primes
 BASE = 3
 END = 43
 GROUPS = [(6,31), (31,35), (35,37)] + [(k,k+1) for k in range(37,END)]
+EXTENSION_GROUPS = [(43,44)]
 ROOT = Path(__file__).resolve().parent
 
 
@@ -26,7 +27,10 @@ def interval(k):
 
 
 def data(k):
-    lo, stop = interval(k)
+    return interval_data(k, *interval(k))
+
+
+def interval_data(k, lo, stop):
     wheel, rows, d = plan(BASE, k, stop-lo, 1 << 23)
     width = (stop-1-lo)//d + 1
     if k >= 37:
@@ -77,8 +81,9 @@ def band(k):
     return render(3, k, lo, stop, wheel, tiles, width, hits=hits)
 
 
-def render(b, k, lo, stop, wheel, tiles, width, *, hits=None, lookup=None):
-    lines = [f"namespace Band{k}"]
+def render(b, k, lo, stop, wheel, tiles, width, *, hits=None, lookup=None, namespace=None):
+    namespace = namespace or f"Band{k}"
+    lines = [f"namespace {namespace}"]
     def table(name, kind, items):
         lines.append(f"private def {name} : List {kind} := [" + ",\n  ".join(items) + "]")
     table("rs", "ProgressionRow", (f"⟨{p}, {sum(1<<r for r in kept)}, 1⟩" for p, kept in wheel))
@@ -130,28 +135,42 @@ def render(b, k, lo, stop, wheel, tiles, width, *, hits=None, lookup=None):
                       f"  Listed.certify (K:={k}) (width:={width}) (rs:=rs) (ss:=ss0) (ts:=ts)",
                       f"    (fuel:={fuel}) (codes:=codes) (by decide) (by decide +kernel)",
                       "    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) part0",
-                      f"end Band{k}", ""])
+                      f"end {namespace}", ""])
         return "\n".join(lines)
     lines.extend([f"theorem empty : EmptyBand 3 {lo} {stop} :=",
                   f"  certify (K:={k}) (width:={width}) (rs:=rs) (ss:=ss0) (ts:=ts) (ws:=ws)",
                   "    (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)",
                   "    (by decide +kernel) (by decide +kernel) (by decide +kernel) part0",
-                  f"end Band{k}", ""])
+                  f"end {namespace}", ""])
     return "\n".join(lines)
+
+
+def gap43():
+    # Band 42 ended at 3^43 inclusive. Until the next safe threshold,
+    # reuse its exponent cap on the 467 integers after that endpoint.
+    lo, stop = BASE**43 + 1, BASE**43 + LIMIT + 1
+    wheel, tiles, hits, width = interval_data(42, lo, stop)
+    return render(BASE, 42, lo, stop, wheel, tiles, width,
+                  hits=hits, namespace="Gap43")
 
 
 def source(start, end):
     return "\n".join(["import PowerCover", "open Sieve", "namespace PowerCover",
                       "set_option maxRecDepth 8192", "set_option maxHeartbeats 0",
                       "set_option Elab.async false", "",
+                      *([gap43()] if start == 43 else []),
                       *(band(k) for k in range(start,end)), "end PowerCover", ""])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--module", type=int, choices=[end for _, end in GROUPS + EXTENSION_GROUPS],
+                        help="generate or compare only TernaryToN")
     parser.add_argument("--check", action="store_true", help="compare without writing")
     args = parser.parse_args()
-    for start, end in GROUPS:
+    for start, end in GROUPS + EXTENSION_GROUPS:
+        if args.module is not None and args.module != end:
+            continue
         path = ROOT / f"TernaryTo{end}.lean"
         expected = source(start, end).encode()
         if args.check:
