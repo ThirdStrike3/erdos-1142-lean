@@ -8,7 +8,7 @@ Compared on 20 December 2026 with the public [OEIS data mirror](https://github.c
 
 | Entry | What the entry already reports | Result to consider reporting |
 | --- | --- | --- |
-| [A067527](https://github.com/oeis/oeisdata/blob/44796b6a021f8a455bdb1e726f06fd8086ba366f/seq/A067/A067527.seq) | Max Alekseyev excludes additional terms below 3^36. | Exactly 20 through 3^44 in Lean and through 3^52 numerically. Allowing 1 adds only 4 and 10 for all n > 3. |
+| [A067527](https://github.com/oeis/oeisdata/blob/44796b6a021f8a455bdb1e726f06fd8086ba366f/seq/A067/A067527.seq) | Max Alekseyev excludes additional terms below 3^36. | Exactly 20 through 3^45 in Lean and through 3^52 numerically. Allowing 1 adds only 4 and 10 for all n > 3. |
 | [A067528](https://github.com/oeis/oeisdata/blob/44796b6a021f8a455bdb1e726f06fd8086ba366f/seq/A067/A067528.seq) | T. D. Noe lists 102 terms with no others below 2 × 10^9. | **a(103) = 212973348315.** Exactly 103 through 4^19. The unrestricted identity with A100348 now has a formal proof. |
 | [A100348](https://github.com/oeis/oeisdata/blob/44796b6a021f8a455bdb1e726f06fd8086ba366f/seq/A100/A100348.seq) | Michel Marcus lists 100 terms. The entry excludes others below 10^9. The comment already identifies 5 and 17 as the extra terms in A067528. | **a(101) = 212973348315.** Exactly 101 through 4^19. Cite the original observation when describing the proof. |
 | [A067529](https://github.com/oeis/oeisdata/blob/44796b6a021f8a455bdb1e726f06fd8086ba366f/seq/A067/A067529.seq) | Michel Marcus lists 66 terms. T. D. Noe suggests 7726572 as the last term. | Exactly 66 through 5^20 in Lean and through 5^21 numerically. Allowing 1 adds only 6 for all n > 5. |
@@ -46,7 +46,7 @@ Through 2^118 and starting at 4, the equality inputs for A397307 are 4, 5, 7, 9,
 ## How to verify the lists
 
 * **Base 2** — [Proof.lean](Proof.lean) proves the two finite lists and the unrestricted relation. [Numerical extension](verification/base2/) covers the subsequent search.
-* **Base 3** — [TernarySmall.lean](TernarySmall.lean) checks all small terms. [Ternary44.lean](Ternary44.lean) joins the exclusion bands. The [numerical extension](verification/base3/) checks through 3^52 after the Python run through 3^45.
+* **Base 3** — [TernarySmall.lean](TernarySmall.lean) checks all small terms. [Ternary45.lean](Ternary45.lean) joins the exclusion bands. The [numerical extension](verification/base3/) checks through 3^52 after the Python run through 3^45.
 * **Base 4** — [Base4Terms.lean](Base4Terms.lean) holds the first 100 strict terms. [Base4Exact.lean](Base4Exact.lean) extends the list by one. Insert 5 and 17 for the relaxed list.
 * **Base 5** — [Base5Terms.lean](Base5Terms.lean) holds the 66 strict terms. [Base5.lean](Base5.lean) proves both classifications. Insert 6 for the relaxed list. [Two searches](verification/higher/) extend the check through 5^21.
 * [PowerRelations.lean](PowerRelations.lean) proves the unrestricted identities for bases 3, 4 and 5. [Saved searches](verification/powers/) record both conventions separately via status codes.

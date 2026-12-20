@@ -733,3 +733,7 @@ The additional [ternary proof](Ternary44.lean) extends the strict and
 relaxed classifications through 3^44. The interval immediately after
 3^43 uses the preceding exponent cap until exponent 43 is safe for
 the modular filters. Both lists remain unchanged.
+
+The [follow-up ternary proof](Ternary45.lean) extends both classifications
+through 3^45 inclusive. Its generator, replay and axiom evidence are
+recorded in [verification/lean-ternary-45.md](verification/lean-ternary-45.md).

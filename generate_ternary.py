@@ -8,7 +8,7 @@ from power_search import LIMIT, plan, branches, patterns, powers, small_primes
 BASE = 3
 END = 43
 GROUPS = [(6,31), (31,35), (35,37)] + [(k,k+1) for k in range(37,END)]
-EXTENSION_GROUPS = [(43,44)]
+EXTENSION_GROUPS = [(43,44), (44,45)]
 ROOT = Path(__file__).resolve().parent
 
 
@@ -22,7 +22,7 @@ def witness(n):
 
 def interval(k):
     lo = 1331 if k == 6 else BASE**k + LIMIT + 1
-    stop = BASE**(k+1) + (1 if k+1 == END else LIMIT+1)
+    stop = BASE**(k+1) + (1 if k+1 in (END, 45) else LIMIT+1)
     return lo, stop
 
 
@@ -78,6 +78,10 @@ def interval_data(k, lo, stop):
 def band(k):
     lo, stop = interval(k)
     wheel, tiles, hits, width = data(k)
+    if k == 44:
+        # Leave the sparsest nontrivial split last so a single decision can
+        # cover its children within the render function's volume limit.
+        wheel.sort(key=lambda row: row[0] == 53)
     return render(3, k, lo, stop, wheel, tiles, width, hits=hits)
 
 

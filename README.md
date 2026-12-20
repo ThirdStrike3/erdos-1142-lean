@@ -10,7 +10,7 @@ For n > b consider each difference n − b^k with k positive and b^k < n. **Stri
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [A039669](https://oeis.org/A039669) | Base 2 strict | 2^118 | 2^135 | 7 | 105 | [classification118](Proof.lean) |
 | [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^118 | 2^135 | 10 | 105 | [classification118](Proof.lean) |
-| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^44 | 3^52 | 20 | 1,330 | [A067527To44](Ternary44.lean) |
+| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^45 | 3^52 | 20 | 1,330 | [A067527To45](Ternary45.lean) |
 | [A100348](https://oeis.org/A100348) | Base 4 strict | 4^19 | 4^19 | 101 | 212,973,348,315 | [strict_iff](Base4Exact.lean) |
 | [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^19 | 4^19 | 103 | 212,973,348,315 | [relaxed_iff](Base4Exact.lean) |
 | [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 | 5^21 | 66 | 7,726,572 | [A067529](Base5.lean) |
