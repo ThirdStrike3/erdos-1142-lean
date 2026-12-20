@@ -1,0 +1,43 @@
+Build completed successfully (602 jobs).
+'Sieve.Band118Pilot.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Band118Pilot.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Band118Pilot
+exit=0 seconds=20.626 max_rss_kib=1312732
+Sample118wide build
+exit=143 seconds=84.850 max_rss_kib=6840940
+Sample118medium build
+exit=0 seconds=10.383 max_rss_kib=1229756
+Sample118medium replay
+replaying Sample118medium
+exit=0 seconds=12.239 max_rss_kib=923344
+Sample118narrow build
+exit=0 seconds=10.324 max_rss_kib=1209568
+Sample118narrow replay
+replaying Sample118narrow
+exit=0 seconds=10.256 max_rss_kib=902072
+Sample119wide build
+exit=137 seconds=50.534 max_rss_kib=5000624
+Sample119medium build
+exit=0 seconds=10.986 max_rss_kib=1247592
+Sample119medium replay
+replaying Sample119medium
+exit=0 seconds=14.127 max_rss_kib=937168
+Sample119narrow build
+exit=0 seconds=5.476 max_rss_kib=1210128
+Sample119narrow replay
+replaying Sample119narrow
+exit=0 seconds=9.900 max_rss_kib=902336
+Sample118control build
+exit=0 seconds=7.296 max_rss_kib=1195956
+Sample118control replay
+replaying Sample118control
+exit=0 seconds=4.527 max_rss_kib=901648
+Sample119control build
+exit=0 seconds=4.829 max_rss_kib=1196100
+Sample119control replay
+replaying Sample119control
+exit=0 seconds=4.433 max_rss_kib=901640
+Sample118wide2 build
+exit=137 seconds=78.040 max_rss_kib=8787440
+Sample119wide2 build
+exit=137 seconds=68.685 max_rss_kib=8786992

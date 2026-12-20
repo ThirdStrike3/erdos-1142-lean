@@ -669,3 +669,67 @@ CertificateFrom112 led both build and replay wall time (965 and
 401.91 seconds). Base5To17 had the largest replay RSS (6,977 MiB)
 and olean (6,514,752 bytes). Base5To20 had the largest Lean source
 (365,376 bytes). See verification/audit/modules.csv and replay.log.
+
+## 2026-12-20 — Base 4 term and minimum universal sets
+
+The C++ and Python [higher-base searches](verification/higher/) each found
+212973348315 and no other addition above 4^18 through 4^19. Direct trial
+division confirmed the 18 prime differences. The prior OEIS b-files for
+A100348 and A067528 matched all 100 and 102 preceding entries on December 20.
+The new term disproves both suggestions that 5833497 was the largest value.
+It does not settle finiteness.
+
+[Base4Witness.lean](Base4Witness.lean) proves membership with Lucas
+certificates. [Base4To19.lean](Base4To19.lean) isolates the one possible
+addition in two intervals. For the first 467 integers above 4^18 the
+sieve uses only powers through exponent 17. It can safely use exponent
+18 from 4^18 + 468 onward. [Base4Exact.lean](Base4Exact.lean) combines
+the results with the existing formal classification. Generate the
+extension with python3 generate_fourth.py and add --check to compare
+in memory. The 804485-byte source is kept for direct Lean replay.
+
+[EvenCounts.lean](EvenCounts.lean) proves the connection between A109925
+on even inputs and Fermat primes. The proof of the common value 2
+for consecutive inputs uses 15 proper divisors from A093179 and direct
+prime counts around the five smaller Fermat numbers. Through 2^1048576
+the only starting indices are 6 and 257. Independent tests reconstruct
+counts by addition and check the divisors with modular exponentiation.
+
+The numerical exclusion for both base 2 conventions reaches 2^135.
+[Two traversals](verification/base2/) use distinct wheels. For base 3
+[two configurations](verification/base3/extension52.md) reach 3^52
+and share the packed-word scanner. The two higher-base searches found
+no additional base 5 term through 5^21. These three search endpoints
+are computational. See [the register](RESULTS.md) for formal endpoints.
+
+The [band 112 comparison](verification/audit/profile-112.md) keeps the
+same Lean statement with a revised CRT split. Compilation and replay
+took 390.2 and 298.9 seconds versus 641.3 and 418.4 seconds in one
+baseline run on the same host. Peak compile RSS decreased from 2533
+to 1912 MiB. The source grew by 255 bytes and the object by 34856 bytes.
+The original audit directory's 150-module replay describes the earlier
+proof-2p118-audited release.
+
+[Version 6](research/modular-covers/) proves minimum_universal_iff over
+arbitrary sets of primes using the six-witness argument. The earlier
+[recovered source](https://github.com/ThirdStrike3/erdos-1142-lean/tree/ac91c6fdf415103e75ee060864388741bb2e101b)
+uses finite sets and sorted triples. Its historical replay belongs to
+that separate snapshot. The reconstructed theorem is included in the
+new companion's own 55-module replay.
+
+The [pilot](verification/lean-binary-120/) verifies another 2^30
+multiplier positions above 2^118 through the inclusive integer
+332307537211366059363921663935768310. It is separate from the main
+classification. A full extension to 2^120 remains open.
+
+For [genuine four-prime covers](research/four-covers/) the two exact
+checks give minimum transversal size six, attained by {3,5,7,13,17,19}
+and {3,5,7,17,19,41}. A separating-exponent argument checks genuineness
+of 42 witnesses. Removing any one row admits an additional transversal
+of size at most six. The result is computer-assisted and separate from
+the formal three-prime theorem.
+
+The additional [ternary proof](Ternary44.lean) extends the strict and
+relaxed classifications through 3^44. The interval immediately after
+3^43 uses the preceding exponent cap until exponent 43 is safe for
+the modular filters. Both lists remain unchanged.

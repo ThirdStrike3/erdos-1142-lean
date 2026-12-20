@@ -2,16 +2,18 @@
 
 [Findings to check against OEIS](RESULTS.md) · [Research log](RESEARCH_LOG.md) · [GitHub releases](https://github.com/ThirdStrike3/erdos-1142-lean/releases) · [Zenodo versions](https://doi.org/10.5281/zenodo.25106975)
 
+**212,973,348,315 is the next term of both base 4 sequences.** It is A100348(101) and A067528(103). [Lean checks all 18 prime differences](Base4Witness.lean) and [excludes every other addition through 4^19](Base4To19.lean). The previous last listed term was 5,833,497.
+
 For n > b consider each difference n − b^k with k positive and b^k < n. **Strict** requires a prime. **Relaxed** also permits 1. Each endpoint is inclusive. None of these finite searches settles finiteness.
 
 | OEIS | Definition | Lean through | Search through | Terms | Last found | Proof |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [A039669](https://oeis.org/A039669) | Base 2 strict | 2^118 | 2^132 | 7 | 105 | [classification118](Proof.lean) |
-| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^118 | 2^132 | 10 | 105 | [classification118](Proof.lean) |
-| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^43 | 3^50 | 20 | 1,330 | [A067527](Ternary.lean) |
-| [A100348](https://oeis.org/A100348) | Base 4 strict | 4^18 | 4^18 | 100 | 5,833,497 | [A100348](Base4.lean) |
-| [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^18 | 4^18 | 102 | 5,833,497 | [A067528](Base4.lean) |
-| [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 | 5^20 | 66 | 7,726,572 | [A067529](Base5.lean) |
+| [A039669](https://oeis.org/A039669) | Base 2 strict | 2^118 | 2^135 | 7 | 105 | [classification118](Proof.lean) |
+| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^118 | 2^135 | 10 | 105 | [classification118](Proof.lean) |
+| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^44 | 3^52 | 20 | 1,330 | [A067527To44](Ternary44.lean) |
+| [A100348](https://oeis.org/A100348) | Base 4 strict | 4^19 | 4^19 | 101 | 212,973,348,315 | [strict_iff](Base4Exact.lean) |
+| [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^19 | 4^19 | 103 | 212,973,348,315 | [relaxed_iff](Base4Exact.lean) |
+| [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 | 5^21 | 66 | 7,726,572 | [A067529](Base5.lean) |
 
 Two counting sequences have **unbounded** equality tests for n ≥ 4. Write L = floor(log2(n−2)).
 
@@ -20,7 +22,9 @@ Two counting sequences have **unbounded** equality tests for n ≥ 4. Write L = 
 | [A397307](https://oeis.org/A397307) | Positive | Exactly at A067526 members in this range | [full_count](RepresentationCounts.lean) |
 | [A109925](https://oeis.org/A109925) | Nonnegative | Same inputs with 4 replaced by 6 | [full_count_zero](RepresentationCounts.lean) |
 
-Both counts are strictly below L for 105 < n ≤ 2^118 in Lean. Together with the base 2 search the identities extend this conclusion numerically through 2^132. The [results register](RESULTS.md) explains the exceptional cases and lists the evidence for each sequence.
+Both counts are strictly below L for 105 < n ≤ 2^118 in Lean. Together with the base 2 search the identities extend this conclusion numerically through 2^135. The [results register](RESULTS.md) explains the exceptional cases and lists the evidence for each sequence.
+
+For even inputs, A109925 equals 2 precisely at successors of [Fermat primes](https://oeis.org/A019434). Thus every equal pair counted by [A175956](https://oeis.org/A175956) has common value at most 2. Through $2^{1048576}$, the only starting indices with common value 2 are **6 and 257**. [EvenCounts.lean](EvenCounts.lean) proves these statements using parity and 15 checked proper divisors.
 
 ## Lists and unrestricted relations
 
@@ -28,18 +32,24 @@ Both counts are strictly below L for 105 < n ≤ 2^118 in Lean. Together with th
 | --- | --- | --- |
 | 2 | 4, 7, 15, 21, 45, 75, 105 | [3, 5, 9](Proof.lean) |
 | 3 | 5, 6, 8, 14, 16, 20, 22, 26, 32, 40, 46, 50, 56, 70, 110, 140, 260, 470, 1190, 1330 | [4, 10](PowerRelations.lean) |
-| 4 | [100 terms](Base4Terms.lean) | [5, 17](PowerRelations.lean) |
+| 4 | [First 100](Base4Terms.lean) followed by [212,973,348,315](Base4Exact.lean) | [5, 17](PowerRelations.lean) |
 | 5 | [66 terms](Base5Terms.lean) | [6](PowerRelations.lean) |
 
 ## Modular-cover research note
 
-[Version 5 of the paper](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/modular-covers-paper-v5) studies fixed prime covers of the candidates `b^j + 1`. It classifies all two-prime covers and genuine three-prime covers. A triple is genuine when no pair covers the same base. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large.
+[Version 6 of the paper](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/modular-covers-paper-v6) studies fixed prime covers of the candidates `b^j + 1`. It classifies all two-prime covers and genuine three-prime covers. A triple is genuine when no pair covers the same base. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large.
 
-The only minimum sets meeting every genuine triple are {3,5,7} and {5,7,17}. The Lean theorem `genuine_triple_classification` checks the classification for bases admitting no two-prime cover. The lemma `six_witness_forcing` proves necessity given the six intersections. The [companion](research/modular-covers/) includes the manuscript, counterexamples to each witness deletion, and a [full replay of 54 modules](research/modular-covers/v5-companion-replay.log).
+The only minimum sets of primes meeting every genuine triple are {3,5,7} and {5,7,17}. The Lean theorem `genuine_triple_classification` checks the classification for bases admitting no two-prime cover. The [minimum_universal_iff theorem](research/modular-covers/CoverOptimalUniversal.lean) proves both directions over arbitrary sets of primes, using the six witness intersections for necessity. The [companion](research/modular-covers/) includes the manuscript, counterexamples to each witness deletion, and a [full replay of 55 modules](research/modular-covers/v6-companion-replay.log).
+
+[Preprint v6 on Zenodo](https://doi.org/10.5281/zenodo.25465227) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. It uses two exact programs and 42 witness covers. Its results are outside the v6 Lean proof.
 
 ## Reproduce the searches and certificates
 
-Follow the [base 2 extension instructions](verification/base2/) for the computation above 2^116. The [base 3 extension](verification/base3/) follows the Python checks through 3^45 and covers the rest through 3^50. Run `python3 generate_listed.py --check` to regenerate the base 4 and 5 Lean sources in memory and check every byte. The [packed checker](ListedCover.lean) verifies both inclusions for each table.
+The [base 2 pilot](verification/lean-binary-120/) checks a short contiguous interval immediately above 2^118. The full 2^120 formal target remains open.
+
+The [base 4 and 5 extension](verification/higher/) compares two independent searches and includes a standalone prime check. Run `python3 generate_fourth.py --check` for the final base 4 exclusion and follow the [Lucas certificate instructions](verification/higher/PROOF.md) for the new term. See the [final 577 ternary bands](verification/base3/extension52.md) for the search above 3^50.
+
+Follow the [base 2 extension instructions](verification/base2/) for the computation above 2^116. The [base 3 extension](verification/base3/) follows the Python checks through 3^45 and covers the rest through 3^52. Run `python3 generate_listed.py --check` to regenerate the base 4 and 5 Lean sources in memory and check every byte. The [packed checker](ListedCover.lean) verifies both inclusions for each table.
 
 Run the following separately from the Lean verification. Compare the first three outputs line by line with the [saved bands](verification/powers). Each hit is a pair containing the integer and a status, with 2 for strict membership and 1 for relaxed membership only. The last command independently enumerates the full ranges and checks the saved hit lists and endpoints.
 
@@ -50,7 +60,7 @@ python3 power_search.py 5 20
 python3 verification/check_powers.py
 ```
 
-To compare all nine generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check the earlier base 3 numerical extension through 3^45 and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
+To compare the generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check the earlier base 3 numerical extension through 3^45 and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
 
 ## Verify the proof on main
 
@@ -59,11 +69,11 @@ Install Git, [Lean via elan](https://lean-lang.org/install/) and Python 3.10 or 
 ```sh
 git clone --branch main https://github.com/ThirdStrike3/erdos-1142-lean.git
 cd erdos-1142-lean
-lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq
+lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq Mathlib.NumberTheory.LucasPrimality
 python3 verify.py --replay
 ```
 
-On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays the 150 local modules with Lean's kernel. It starts a fresh process for each module and reports wall time and Linux peak resident memory. By default it replays one module at a time. Set `ERDOS_REPLAY_JOBS=2` to replay two concurrently on a machine with sufficient memory. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification118` — `propext`, `Classical.choice` and `Quot.sound`.
+On Windows use `python` for `python3`. The cache command is optional. [verify.py](verify.py) runs the Python tests, builds the proof and replays all local proof modules with Lean's kernel. It starts a fresh process for each module and reports wall time and Linux peak resident memory. By default it replays one module at a time. Set `ERDOS_REPLAY_JOBS=2` to replay two concurrently on a machine with sufficient memory. For a build alone, run `lake build` without Python. The build prints the axioms used by `classification118` — `propext`, `Classical.choice` and `Quot.sound`.
 
 ## How the base 2 proof works
 
@@ -74,6 +84,8 @@ On Windows use `python` for `python3`. The cache command is optional. [verify.py
 5. **Combine the exclusions.** [Proof.lean](Proof.lean) joins these intervals to the checks for small integers and derives both lists at the inclusive endpoint.
 
 ### Why the certificates are smaller
+
+A [single-run comparison for band 112](verification/audit/profile-112.md) reduced compile time from 641.3 to 390.2 seconds and kernel replay from 418.4 to 298.9 seconds. Source size increased by 255 bytes.
 
 The [early certificate audit](verification/audit/) measures compilation and kernel replay separately. For the seven bands below $2^{44}$, the generator now shares the multiplier bound across filters and uses the same inverse check as the segmented certificates. Median user CPU across three runs of `Certificate` fell from 9.89 to 3.45 seconds for compilation and from 5.06 to 1.23 for replay. These are module timings. The published endpoints are unchanged.
 
@@ -95,7 +107,7 @@ Python proposes witnesses. Lean checks them using `decide +kernel`. The [researc
 
 [Audited release through 2^118](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/proof-2p118-audited) · [Full verification log](verification/audit/replay.log) · [150-module profile](verification/audit/modules.csv)
 
-All 28 tests passed, the pinned build succeeded and the kernel replayed all 150 local modules. The inverse-mask and bound changes apply to the early binary certificates. The numerical search still reaches 2^132.
+For that earlier release, all 28 tests passed, the pinned build succeeded and the kernel replayed all 150 local modules. The inverse-mask and bound changes apply to the early binary certificates. Its numerical search reached 2^132.
 
 The [software series](https://doi.org/10.5281/zenodo.25106975) and [preprint series](https://doi.org/10.5281/zenodo.25151255) have separate Zenodo records. For the precise source and verification evidence, use the matching release tag. The [base 3 milestone](https://doi.org/10.5281/zenodo.25135451) contains the earlier proof through 3^43.
 

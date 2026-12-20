@@ -7,7 +7,7 @@ import sys
 from time import monotonic
 
 from generate_listed import modules
-from generate_ternary import GROUPS
+from generate_ternary import EXTENSION_GROUPS, GROUPS
 from generate_progression import BANDS, certificate_modules
 
 
@@ -52,7 +52,9 @@ def main():
             "TargetReductions", "ProgressionFast", "ProgressionControls",
             *(module for bit in BANDS for module in certificate_modules(bit)),
             "Proof", "RepresentationCounts", "PowerCover", "TernarySmall",
-            *(f"TernaryTo{end}" for _, end in GROUPS), "Ternary", "ListedCover", *modules(),
+            *(f"TernaryTo{end}" for _, end in GROUPS), "Ternary",
+            *(f"TernaryTo{end}" for _, end in EXTENSION_GROUPS), "Ternary44",
+            "ListedCover", *modules(),
             "EvenCounts", "Base4To19", "Base4Witness", "Base4Exact",
         ]
         workers = int(os.environ.get("ERDOS_REPLAY_JOBS", "1"))
