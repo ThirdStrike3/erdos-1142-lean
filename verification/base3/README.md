@@ -33,6 +33,8 @@ search binary.
 This extends a numerical search. The Lean-checked classification at the
 pinned revision ends at $3^{43}$.
 
+Numerical coverage beyond the initial endpoint is documented in [the $3^{52}$ extension](extension52.md).
+
 ## Method
 
 - Assign each inclusive band $[L,H]$ an exponent cap $k$. For each

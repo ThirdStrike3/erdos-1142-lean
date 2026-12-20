@@ -25,7 +25,7 @@ U power(int k) { U x = 1; while (k-- > 0) x *= 3; return x; }
 U parse(const std::string& s) {
     U n = 0;
     for (char c : s) {
-        if (c < '0' || c > '9' || n > (power(50) - (c - '0')) / 10)
+        if (c < '0' || c > '9' || n > (power(52) - (c - '0')) / 10)
             throw std::runtime_error("invalid endpoint");
         n = n * 10 + (c - '0');
     }
@@ -227,10 +227,21 @@ Outcome search(U lo, U hi, int k, int threads, bool check,
                         W size = std::min<W>(live.size(), words - w);
                         for (size_t g = 0; g < dense; ++g)
                             size = std::min<W>(size, groups[g].p - phase[g]);
-                        std::fill_n(live.begin(), size, ~W(0));
+                        if (dense == 4) {
+                            const W* a = groups[0].words.data() + phase[0];
+                            const W* b = groups[1].words.data() + phase[1];
+                            const W* c = groups[2].words.data() + phase[2];
+                            const W* d = groups[3].words.data() + phase[3];
+                            for (W j = 0; j < size; ++j)
+                                live[j] = a[j] & b[j] & c[j] & d[j];
+                        } else {
+                            std::fill_n(live.begin(), size, ~W(0));
+                            for (size_t g = 0; g < dense; ++g) {
+                                const W* mask = groups[g].words.data() + phase[g];
+                                for (W j = 0; j < size; ++j) live[j] &= mask[j];
+                            }
+                        }
                         for (size_t g = 0; g < dense; ++g) {
-                            const W* mask = groups[g].words.data() + phase[g];
-                            for (W j = 0; j < size; ++j) live[j] &= mask[j];
                             phase[g] += size;
                             if (phase[g] == groups[g].p) phase[g] = 0;
                         }
@@ -268,7 +279,7 @@ int main(int argc, char** argv) {
         U lo = parse(argv[1]), hi = parse(argv[2]);
         int threads = argc >= 4 ? std::stoi(argv[3]) : 1;
         bool check = argc == 5 && std::string(argv[4]) == "check";
-        if (lo <= 3 || hi < lo || hi > power(50) || threads < 1 || threads > 64 ||
+        if (lo <= 3 || hi < lo || hi > power(52) || threads < 1 || threads > 64 ||
             (argc == 5 && !check))
             throw std::runtime_error("invalid bounds, threads, or mode");
         const auto ps = primes(100000);

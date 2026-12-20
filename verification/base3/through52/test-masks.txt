@@ -1,0 +1,3 @@
+Checked 583680 mask bits against exact division at k=45.
+Checked 583680 mask bits against exact division at k=50.
+Checked 583680 mask bits against exact division at k=51.

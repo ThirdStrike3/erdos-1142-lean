@@ -6,7 +6,10 @@ from functools import cache
 from math import isqrt
 from pathlib import Path
 
-from run import LOWER_EXPONENT, MAX_EXPONENT, intervals
+from run import DEFAULT_EXPONENT, LOWER_EXPONENT, MAX_EXPONENT, intervals
+
+if not __debug__:
+    raise RuntimeError("coverage audit requires assertions enabled")
 
 
 def fields(line):
@@ -47,13 +50,16 @@ def wheel_counts(modulus, residues, lo, hi):
     return after_a + through_b - (len(residues) if a <= b else 0), positions
 
 
-def audit(path, exponent, margin):
-    cursor = 3**LOWER_EXPONENT + 1
+def audit(path, exponent, margin, lower_exponent=LOWER_EXPONENT, completed_through=None):
+    lower = 3**lower_exponent + 1
+    cursor = lower
+    endpoint = 3**exponent if completed_through is None else completed_through
     bands = positions = witnessed = 0
     seconds = Decimal(0)
     elapsed = Decimal(0)
     band = None
-    chunks = iter(intervals(exponent))
+    chunks = iter(interval for interval in intervals(exponent, lower_exponent)
+                  if interval[1] <= endpoint)
     chunk = next(chunks)
     for line in path.read_text().splitlines():
         kind = line.split()[0]
@@ -91,8 +97,8 @@ def audit(path, exponent, margin):
                 chunk = next(chunks, None)
         else:
             raise ValueError(f"Unexpected line: {line}")
-    assert chunk is None and band is None and cursor == 3**exponent + 1
-    return dict(lo=3**LOWER_EXPONENT + 1, hi=cursor - 1, bands=bands,
+    assert chunk is None and band is None and cursor == endpoint + 1
+    return dict(lo=lower, hi=cursor - 1, bands=bands,
                 positions=positions, witnessed=witnessed, seconds=str(seconds))
 
 
@@ -101,7 +107,18 @@ if __name__ == "__main__":
     parser.add_argument("primary", type=Path)
     parser.add_argument("check", type=Path)
     parser.add_argument("--exponent", type=int, choices=range(46, MAX_EXPONENT + 1),
-                        default=MAX_EXPONENT)
+                        default=DEFAULT_EXPONENT)
+    parser.add_argument("--from-exponent", type=int, default=LOWER_EXPONENT)
+    parser.add_argument("--completed-through", type=int,
+                        help="require this exact endpoint, at a completed chunk boundary")
     args = parser.parse_args()
-    print("primary", audit(args.primary, args.exponent, 467))
-    print("check  ", audit(args.check, args.exponent, 523))
+    if not LOWER_EXPONENT <= args.from_exponent < args.exponent:
+        parser.error("require 45 <= from-exponent < exponent")
+    if args.completed_through is not None and not any(
+        hi == args.completed_through for _, hi in intervals(args.exponent, args.from_exponent)
+    ):
+        parser.error("completed endpoint must be a chunk boundary")
+    print("primary", audit(args.primary, args.exponent, 467, args.from_exponent,
+                           args.completed_through))
+    print("check  ", audit(args.check, args.exponent, 523, args.from_exponent,
+                           args.completed_through))

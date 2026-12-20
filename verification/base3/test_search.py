@@ -49,13 +49,13 @@ if __name__ == "__main__":
         print(f"Trial division agrees on [{lo}, {hi}], including {len(expected)} survivors.")
     # Use the pinned revision's separately implemented Python verifier with a
     # small exact endpoint. Its reference interval ends at the nominated power.
-    for k in range(45, 51):
+    for k in range(45, 53):
         lo, hi = 3**k - 65536, 3**k
         expected = sorted(n for n, _ in independent(3, k, lower=lo))
         for mode in ([], ["check"]):
             assert run(args.executable, lo, hi, mode) == expected, (k, mode)
         print(f"Independent Python verifier agrees on [{lo}, {hi}].")
-        if k < 50:
+        if k < 52:
             lo, hi = 3**k + 1, 3**k + 65536
             expected = sorted(n for n, _ in search_band(3, k-1, lo, hi)["hits"])
             for mode in ([], ["check"]):
