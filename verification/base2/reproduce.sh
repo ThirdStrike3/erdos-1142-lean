@@ -6,10 +6,10 @@ if (( $# != 0 && $# != 2 )); then
     exit 2
 fi
 first=${1:-116}
-last=${2:-131}
-if [[ ! $first =~ ^(11[6-9]|12[0-9]|13[01])$ || ! $last =~ ^(11[6-9]|12[0-9]|13[01])$ ]] ||
+last=${2:-134}
+if [[ ! $first =~ ^(11[6-9]|12[0-9]|13[0-4])$ || ! $last =~ ^(11[6-9]|12[0-9]|13[0-4])$ ]] ||
    (( first > last )); then
-    echo "Require 116 <= FIRST_BIT <= LAST_BIT <= 131." >&2
+    echo "Require 116 <= FIRST_BIT <= LAST_BIT <= 134." >&2
     exit 2
 fi
 

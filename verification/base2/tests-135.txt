@@ -1,0 +1,13 @@
+test_131_threshold_in_gap (__main__.SearchTest.test_131_threshold_in_gap) ... ok
+test_control_survivor_and_divisor (__main__.SearchTest.test_control_survivor_and_divisor) ... ok
+test_critical_product_and_rounding (__main__.SearchTest.test_critical_product_and_rounding) ... ok
+test_edges (__main__.SearchTest.test_edges) ... ok
+test_full_endpoints_beyond_128_bits (__main__.SearchTest.test_full_endpoints_beyond_128_bits) ... ok
+test_high_exponent_witnesses (__main__.SearchTest.test_high_exponent_witnesses) ... ok
+test_independent_overflow_guard (__main__.SearchTest.test_independent_overflow_guard) ... ok
+test_long_progressions_with_residual (__main__.SearchTest.test_long_progressions_with_residual) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 298.664s
+
+OK
