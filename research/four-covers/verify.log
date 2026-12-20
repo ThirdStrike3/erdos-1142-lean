@@ -1,0 +1,6 @@
+Avoiding [3, 5, 7, 13, 17, 19] signatures 148 triples passing J 11 passing K 0
+[(11, 23, 29), (11, 23, 41), (11, 23, 47), (11, 23, 53), (11, 23, 71), (11, 29, 41), (11, 37, 67), (11, 41, 73), (11, 41, 89), (11, 41, 109), (11, 41, 191)]
+Avoiding [3, 5, 7, 17, 19, 41] signatures 145 triples passing J 5 passing K 0
+[(11, 23, 29), (11, 23, 47), (11, 23, 53), (11, 23, 71), (11, 37, 67)]
+42 genuine covers at 40 bases on 14 primes
+Minimum size 6. All minimum sets: [[3, 5, 7, 13, 17, 19], [3, 5, 7, 17, 19, 41]]
