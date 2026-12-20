@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{13 December 2026 \quad\textbullet\quad Version 4}
+\date{14 December 2026 \quad\textbullet\quad Version 4 verification update}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,7 @@ all fixed sets of at most two primes that can rule out every candidate with
 $j\ge2$ by proper divisors. The only possible pairs are $\{3,5\}$ and
 $\{5,7\}$, and we give their exact base classes and boundary cases. We also
 give infinite families with minimum cover size three and establish a sharp
-largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. Lean 4 verifies the classification of all genuine three-prime covers, including the criterion for an unbounded family without 5.
+largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. Lean 4 checks that the only minimum universal sets are $\{3,5,7\}$ and $\{5,7,17\}$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. Lean 4 verifies the classification of all genuine three-prime covers, including the criterion for an unbounded family without 5.
 \end{abstract}
 
 \section{Definitions and results}
@@ -476,9 +476,17 @@ integer Sylvester determinant, exact trial division and modular
 exponentiation. It checks the nonzero resultants, all prime
 divisors, all signatures and their pairwise unions. It also
 checks the six covers and the $27$ choices. It requires only
-the Python standard library. Theorem~\ref{thm:optimal} is an
-exact computer-assisted result. Its finite check has yet to be
-formalized in Lean.
+the Python standard library. The standalone check is independent of the Lean proof.
+
+\paragraph{Lean verification.}
+The theorem \texttt{optimal\_universal\_iff} gives the same classification
+for finite sets of cardinality three. The checked genuine-cover
+classification establishes sufficiency for $\{5,7,17\}$ directly:
+each cover contains $5$ or $7$, or belongs to the branch whose two
+prime triples both contain $17$. The six fixed covers above give
+necessity. Lean derives three distinct members from the disjoint
+covers and checks all $27$ possible choices. The companion theorem
+\texttt{universal\_card\_lower} proves the lower bound on cardinality.
 
 \newpage
 \section{Complete classification in the branch avoiding 5 and 7}
@@ -798,10 +806,11 @@ For the branch avoiding both $5$ and $7$, the two equivalences in
 Section~9 verify all 12 rows and the condition for a cover from
 that table to be genuine. The companion includes independent
 standalone checks for the finite results. The unboundedness
-constructions and the universal-set optimality computation also
-appear in the paper with their own verification scope.
+constructions appear in the paper with their own verification scope.
+The optimal universal-set theorem is checked in
+\texttt{CoverOptimalUniversal.lean}.
 
-The recorded kernel replay covers all 53 companion modules
+The recorded kernel replay covers all 54 companion modules
 with Lean 4.30.0 and pinned Mathlib. The classification uses
 only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The archive includes the sources, deterministic certificate

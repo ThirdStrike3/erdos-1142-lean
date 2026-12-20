@@ -6,20 +6,15 @@ fixed prime covers. It does not change any finite Erdős #1142 bound.
 
 ## Lean and numerical evidence
 
-The supplied replay logs record the checks by stage. In the latest
-stage, CoverShared45, CoverThreeAnchors and CoverAnchorMinimal compiled
-and replayed successfully. The theorem triple_meets_357 establishes
-that every three-prime cover meets {3,5,7}. The last module checks
-the covers at 57 and 89 and their two-prime exclusions. Together
-with the previous verified cover at 266, these disjoint sets prove
-that three primes are necessary in a universal set.
-
-The classification of both optimal universal sets and the complete
-classification of triples avoiding both 5 and 7 use exact standalone
-computations. These latter two classifications have yet to be
-formalized in Lean. Their certificates use the Python standard
-library and cover the unbounded primes by deriving finite candidate
-lists from nonzero resultants.
+The supplied replay logs record the checks by stage. Lean checks the full genuine three-prime classification and the
+classification of minimum universal sets. The three disjoint covers
+at bases 266, 57 and 89 imply that every universal set contains at
+least three elements. The theorem `optimal_universal_iff` says that
+the only universal sets of cardinality three are `{3,5,7}` and
+`{5,7,17}`. The second set works by the checked genuine-cover
+classification. The six fixed examples and a 27-choice kernel check
+prove that the list is complete. The standalone Python check remains
+an independent verification of the finite argument.
 
 ## Reproduce
 
@@ -149,10 +144,12 @@ the remaining CRT cases, including eight rejections at exponent 4125.
 The branch avoiding both 5 and 7 certifies both prime triples and all
 12 residue classes, with a separate genuineness criterion.
 
-Run `bash verify.sh /path/to/erdos-1142-lean` for all 53 modules.
+Run `bash verify.sh /path/to/erdos-1142-lean` for all 54 modules.
 The archived run replays 52 modules in `v4-companion-replay.log`
 and the final classification in `v4-classification-replay.log`.
 The latter also records the independent residual and table checks.
+The later `optimal-universal-replay.log` covers all 54 modules,
+including the optimal universal-set classification.
 Use `generate_residual_roots.py rows` for the root data and
 `generate_residual_roots.py j k` for each exponent-33 certificate.
 Pass `without57` to `generate_seven_anchor_roots.py` and
