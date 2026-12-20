@@ -91,13 +91,13 @@ class SearchTest(unittest.TestCase):
         for bit, upper in [(116, False), (120, True), (127, True)]:
             first, stop, _ = plan.interval(bit)
             self.compares(bit, (stop - first - 65) if upper else 0, 65, 2000, [])
-        for bit in (128, 129, 130, 131):
+        for bit in range(128, 135):
             first, stop, _ = plan.interval(bit)
             self.compares(bit, 0, 65, 2000, [])
             self.compares(bit, stop - first - 65, 65, 2000, [])
 
     def test_full_endpoints_beyond_128_bits(self):
-        for bit in (127, 128, 129, 130, 131):
+        for bit in range(127, 135):
             with self.subTest(bit=bit):
                 output = subprocess.check_output(
                     [self.primary, str(bit), "7", "0", "0", "1", "2000"], text=True)
@@ -109,33 +109,40 @@ class SearchTest(unittest.TestCase):
                 self.assertEqual(int(header["stop"]), stop)
                 self.assertEqual(stop, 2**(bit + 1) // m + 1)
 
-    def test_exponent_128_witness(self):
-        first, _, m = plan.interval(128)
-        p = 131
-        residue = pow(2, 128, p) * pow(m, -1, p) % p
-        i = first + (residue - first) % p
-        n = m * i
-        self.assertGreater(n, 2**128 + p)
-        self.assertEqual((n - 2**128) % p, 0)
-        self.assertEqual(plan.rows(127, first, m, p)[p][residue], 1)
-        self.assertEqual(plan.rows(128, first, m, p)[p][residue], 0)
+    def test_high_exponent_witnesses(self):
+        controls = []
+        for bit, p in ((128, 131), (134, 139)):
+            first, _, m = plan.interval(bit)
+            residue = pow(2, bit, p) * pow(m, -1, p) % p
+            i = first + (residue - first) % p
+            n = m * i
+            self.assertGreater(n, 2**bit + p)
+            self.assertEqual((n - 2**bit) % p, 0)
+            self.assertEqual(plan.rows(bit - 1, first, m, p)[p][residue], 1)
+            self.assertEqual(plan.rows(bit, first, m, p)[p][residue], 0)
+            controls.append(f"    if (!has_witness({bit}, {p}, {residue})) return 2;")
 
         # Inspect the C++ row so another modulus cannot hide an omitted exponent.
         helper = Path(self.temp.name) / "witness"
-        source = f"""
+        source = """
 #define main search_cli_main
 #include "search.cpp"
 #undef main
-int main() {{
-    try {{
+
+bool has_witness(unsigned bit, unsigned p, unsigned residue) {
+    Search s(bit, 200, 0, false);
+    for (const auto& row : s.rows)
+        if (row.p == p) return row.witness[residue] == bit;
+    return false;
+}
+
+int main() {
+    try {
         checked_multiplier(Big(1) << 64);
         return 3;
-    }} catch (const std::overflow_error&) {{}}
-    Search s(128, 200, 0, false);
-    for (const auto& row : s.rows)
-        if (row.p == {p}) return row.witness[{residue}] != 128;
-    return 2;
-}}
+    } catch (const std::overflow_error&) {}
+""" + "\n".join(controls) + """
+}
 """
         subprocess.run([os.environ.get("CXX", "g++"), "-std=c++20", "-O2",
                         "-I", str(HERE), "-x", "c++", "-", "-o", str(helper),
@@ -157,9 +164,10 @@ int main() {{
             threshold = 2**(q - 1) + q
             self.assertNotEqual(plan.forced(threshold - 1) % q, 0)
             self.assertEqual(plan.forced(threshold) % q, 0)
-        for bit in range(116, 130):
+        for bit in range(116, 135):
             first, stop, m = plan.interval(bit)
-            self.assertEqual(m, M)
+            self.assertEqual(m, M if bit < 130 else M * 131)
+            self.assertLess(stop, 2**64)
             self.assertLessEqual(m * (first - 1), 2**bit)
             self.assertLess(2**bit, m * first)
             self.assertLessEqual(m * (stop - 1), 2**(bit + 1))

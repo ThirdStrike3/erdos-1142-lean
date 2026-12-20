@@ -50,6 +50,10 @@ def lookup(pairs):
 def band(b, k, terms):
     lo = b**k + LIMIT + 1 if k else b+1
     stop = b**(k+1) + (1 if k+1 == ENDS[b] else LIMIT+1)
+    return render_interval(b, k, terms, lo, stop)
+
+
+def render_interval(b, k, terms, lo, stop):
     wheel, rows, d = plan(b, k, stop-lo, 1 << 23) if k else ([], [], 1)
     wheel.sort(key=lambda r: len(r[1]))
     width = (stop-1-lo)//d + 1

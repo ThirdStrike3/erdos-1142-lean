@@ -10,7 +10,7 @@ BASE = 558873012475635
 CRITICAL = (83, 101, 107)
 BANDS = range(77, 118)
 PREFIX_MODULE_DEPTHS = {114: 2, 115: 2, 116: 2, 117: 2}
-EXTRA_SPLITS = {108: 7, 109: 7, 110: 17, 111: 17, 112: 41, 113: 149, 114: 7, 115: 7, 116: 7, 117: 7}
+EXTRA_SPLITS = {108: 7, 109: 7, 110: 17, 111: 17, 112: 149, 113: 149, 114: 7, 115: 7, 116: 7, 117: 7}
 EXTRA_SPLIT_POSITIONS = {108: 2, 110: 2, 115: 3}
 # Per-band prefixes independently checked by the bounded sieve.
 TERMINAL_COUNTS = {

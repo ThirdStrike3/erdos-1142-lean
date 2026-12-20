@@ -91,6 +91,19 @@ class ProgressionTests(unittest.TestCase):
                 self.assertIsNone(next(check(first, stop, m, exponent, split_moduli,
                                              terminal_moduli), None))
 
+    def test_band112_removed_filter(self):
+        _, _, m, exponent, first, stop = band_parameters(112)
+        rows, splits, _ = band_plan(112, m, exponent, stop-first)
+        wheel = tuple(p for p, _, _ in splits)
+        tiles = tuple(p for p, _, _ in rows[len(splits):])
+        i = 16633641034281
+        self.assertTrue(first <= i < stop)
+        self.assertIn(409, tiles)
+        self.assertEqual((m*i - 2**97) % 409, 0)
+        without = tuple(p for p in tiles if p != 409)
+        self.assertEqual(list(survivors_bits(i, i+1, m, exponent, wheel, without)), [i])
+        self.assertEqual(list(survivors_bits(i, i+1, m, exponent, wheel, tiles)), [])
+
     def test_expanded_filters_reject_known_residual(self):
         bit = 117
         _, _, m, exponent, first, stop = band_parameters(bit)

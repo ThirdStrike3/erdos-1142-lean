@@ -1,0 +1,4 @@
+Audit rejected gap at lower endpoint.
+Audit rejected wrong CRT count.
+Audit rejected unresolved candidate.
+Audit rejected truncated final band.

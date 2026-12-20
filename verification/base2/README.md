@@ -1,11 +1,11 @@
-# Base 2 numerical exclusion through 2^132
+# Base 2 numerical exclusion through 2^135
 
-The search extends the base 2 exclusion from the pinned Lean repository revision
-`8a7623cc885b5b9fda119e464d085ae659e7ac49`. The numerical interval is
-**[83076749736557242056487941267521537, 5444517870735015415413993718908291383296]**.
-It starts at $2^{116}+1$ and includes $2^{132}$. Combined with the preceding
-Lean result through $2^{116}$, the computations give the following lists
-through $2^{132}$ for $n>2$.
+The numerical interval is
+**[83076749736557242056487941267521537, 43556142965880123323311949751266331066368]**.
+It starts at $2^{116}+1$ and includes $2^{135}$. The three newest bands start
+at $2^{132}+1 = 5444517870735015415413993718908291383297$. Combined with
+the Lean result through $2^{118}$ at revision `6ba60705dfdcfd8d26104f2dbaf8424711fb016c`, the computations give the
+following lists through $2^{135}$ for $n>2$.
 
 | Convention | Terms |
 |---|---|
@@ -15,8 +15,8 @@ through $2^{132}$ for $n>2$.
 Both use positive exponents with 2^k < n. The search above 2^116 excludes the
 relaxed convention directly, so it also excludes the strict one. The A039669
 entry credits Max Alekseyev with an earlier exclusion below 2^120. The
-extension here is a reproducible numerical result. The existing Lean
-classification bound in the pinned revision is 2^116. Values above 2^132 remain
+extension here is a reproducible numerical result. The Lean
+classification bound in that revision is 2^118. Values above 2^135 remain
 outside this computation.
 
 ## Exact exclusions and coverage
@@ -61,6 +61,9 @@ the leaf and word count bounds before enumeration.
 | 129 | 1357603842177848621 | 2715207684355697241 |
 | 130 | 20726776216455705 | 41453552432911409 |
 | 131 | 41453552432911409 | 82907104865822817 |
+| 132 | 82907104865822817 | 165814209731645634 |
+| 133 | 165814209731645634 | 331628419463291267 |
+| 134 | 331628419463291267 | 663256838926582533 |
 
 `search.cpp` combines the surviving residues using successive CRT lifts with
 wheel (2, 131, 139, 149, 163, 173). Both wheels add 179 from band 121 onward.
@@ -82,11 +85,11 @@ From the repository root run `bash verification/base2/reproduce.sh` with a
 C++20 compiler on a platform with 64-bit unsigned long, GMP development headers
 and libraries (such as `libgmp-dev` on Debian), and Python 3.8 or later.
 The script stops on a pipeline failure or unresolved candidate and runs both
-complete enumerations. Use `bash verification/base2/reproduce.sh 121 127` to
-reproduce the seven bands of the previous extension or specify any pair of inclusive band
-indices from 116 to 131. Use `bash verification/base2/reproduce.sh 128 128`
-to reproduce the historical band ending at 2^129. Use
-`bash verification/base2/reproduce.sh 129 130` for the two latest bands. The script uses temporary binaries and `CXX` selects
+complete enumerations. To run just the three newest bands, use
+`BASE2_NATIVE=1 bash verification/base2/reproduce.sh 132 134` on a host with
+AVX-512. The same command without `BASE2_NATIVE=1` uses the scalar primary
+loop. The optional arguments accept any pair of inclusive band indices from
+116 to 134. The script uses temporary binaries and `CXX` selects
 the compiler. Compare the counters and endpoints to the saved logs. Timings
 can vary. Run `python3 verification/base2/audit_logs.py` to validate the saved
 logs against the exact endpoints and expected leaf counts.
@@ -253,3 +256,49 @@ run visited 729,907,200 leaves in 137.18 s. Both exited successfully
 with zero unresolved candidates. The [primary log](primary-132.txt),
 [independent log](independent-132.txt) and [tests](tests-132.txt) record
 the run. The saved-log audit checks all sixteen bands.
+
+### Extension from 2^132 to 2^135
+
+Both traversals retain the forced product 65670100042046390089485 and
+their seven-modulus wheels. The three half-open multiplier intervals
+adjoin, beginning at the preceding stop of 82907104865822817. The final
+exclusive stop, 663256838926582533, is below 2^60. GMP and Python handle
+the full integer endpoints. The existing runtime checks enforce that the
+CRT strides, sums, rounding and count products fit the machine integers
+used during enumeration.
+
+`python3 verification/base2/cost.py 132 134` gives primary packed-word
+upper bounds of 12,191,425,645, 17,550,950,400 and 24,578,467,875 for the
+seven-modulus wheel. The equivalent independent bounds are 17,118,970,505,
+24,825,692,160 and 35,066,752,875. Primary million-leaf pilots in the
+first and last bands took 0.63 and 0.91 seconds. A thin independent slice
+of band 134 took 40.25 seconds for 289,807,875 leaves, each at a width of
+at most one word. The prior full traversal provided a packed-word rate
+estimate for the wider independent runs.
+
+The [updated tests](tests-135.txt) cover scalar slices at both ends of every
+new band, exact GMP and Python endpoint agreement, the unchanged overflow
+rejection controls, and the cap-467 residual. They also check that exponent
+134 changes the filter at residue 44 modulo 139 in both implementations.
+The first multiplier in that residue class gives the exact witness
+
+```text
+21778071482940067567168508153677466991660 − 2^134 = 139 × 42485701678259311521284.
+```
+
+Both traversals completed every band with zero unresolved candidates. The
+primary used GCC with `-O3 -march=native` and the independent C++ consumer
+used GCC with `-O3`. The traversals ran concurrently and the timings include
+contention with the test suite. The final log audit accepted all 19 bands
+and all eight tests passed.
+
+| b | Primary leaves | Primary seconds | Independent leaves | Independent seconds |
+|---:|---:|---:|---:|---:|
+| 132 | 348,326,447 | 218.41 | 552,224,855 | 371.64 |
+| 133 | 254,361,600 | 226.92 | 406,978,560 | 313.04 |
+| 134 | 179,404,875 | 202.79 | 289,807,875 | 391.53 |
+
+The complete logs are [primary 133](primary-133.txt),
+[primary 134](primary-134.txt), [primary 135](primary-135.txt),
+[independent 133](independent-133.txt), [independent 134](independent-134.txt),
+and [independent 135](independent-135.txt).

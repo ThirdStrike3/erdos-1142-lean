@@ -6,11 +6,11 @@
 #include <cassert>
 #include <random>
 
-int main() {
-    const U lo = power(45) + 524;
-    const W step = 27033343920160130ULL;
+void test_masks(int exponent, W step) {
+    const U max_power = power(exponent);
+    const U lo = max_power + 524;
     const auto ps = primes(523);
-    auto filters = rows(lo, 45, 523, ps);
+    auto filters = rows(lo, exponent, 523, ps);
     std::erase_if(filters, [step](const Row& row) { return step % row.p == 0; });
     std::mt19937_64 random(1142);
     int tested = 0;
@@ -31,7 +31,7 @@ int main() {
                 bool allowed = true;
                 for (int j = i; j < end; ++j) {
                     unsigned p = filters[j].p;
-                    for (U x = 3; x <= power(45); x *= 3)
+                    for (U x = 3; x <= max_power; x *= 3)
                         if (n > x + p && (n-x) % p == 0) allowed = false;
                 }
                 assert(bool((word >> bit) & 1) == allowed);
@@ -40,5 +40,12 @@ int main() {
         }
         i = end;
     }
-    std::cout << "Checked " << tested << " mask bits against exact division.\n";
+    std::cout << "Checked " << tested << " mask bits against exact division at k="
+              << exponent << ".\n";
+}
+
+int main() {
+    test_masks(45, 27033343920160130ULL);
+    test_masks(50, 32895996818508110ULL);
+    test_masks(51, 32895996818508110ULL);
 }

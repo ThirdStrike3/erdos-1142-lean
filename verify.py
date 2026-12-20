@@ -53,6 +53,7 @@ def main():
             *(module for bit in BANDS for module in certificate_modules(bit)),
             "Proof", "RepresentationCounts", "PowerCover", "TernarySmall",
             *(f"TernaryTo{end}" for _, end in GROUPS), "Ternary", "ListedCover", *modules(),
+            "EvenCounts", "Base4To19", "Base4Witness", "Base4Exact",
         ]
         workers = int(os.environ.get("ERDOS_REPLAY_JOBS", "1"))
         if workers == 1:
