@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{14 December 2026 \quad\textbullet\quad Version 5}
+\date{20 December 2026 \quad\textbullet\quad Version 6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,7 +20,7 @@ all fixed sets of at most two primes that can rule out every candidate with
 $j\ge2$ by proper divisors. The only possible pairs are $\{3,5\}$ and
 $\{5,7\}$, and we give their exact base classes and boundary cases. We also
 give infinite families with minimum cover size three and establish a sharp
-largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. We also prove that $\{3,5,7\}$ meets every three-prime cover and has minimum possible cardinality. An exact finite certificate classifies the two optimal universal sets and all three-prime covers that avoid both $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. Lean 4 verifies the classification of all genuine three-prime covers, including the criterion for an unbounded family without 5.
+largest-prime bound of $13$ for these families. Among covers avoiding both $5$ and $7$, the optimal largest prime is $23$. Lean 4 verifies that the only minimum sets meeting every genuine three-prime cover are $\{3,5,7\}$ and $\{5,7,17\}$. Both meet every three-prime cover. We also classify all triples avoiding $5$ and $7$. A Chinese remainder construction shows that the optimal largest prime is unbounded in general. Lean 4 verifies the classification of all genuine three-prime covers, including the criterion for an unbounded family without 5.
 \end{abstract}
 
 \section{Definitions and results}
@@ -421,18 +421,17 @@ disjoint covers needs at least three primes.
 \newpage
 \section{Classification of the optimal universal sets}
 
-Here a universal set meets every genuine three-prime cover over
+A universal set of primes meets every genuine three-prime cover over
 all bases $b\ge2$. Genuineness excludes any two-prime cover at the
-same base, even one using other primes. Minimum refers to cardinality,
-not inclusion or the largest prime.
+same base, even one using other primes. Minimum means least cardinality.
 
 \begin{theorem}\label{thm:optimal}
-The only sets of three primes meeting every genuine three-prime
-cover are $\{3,5,7\}$ and $\{5,7,17\}$.
+A set is minimum universal if and only if it is $\{3,5,7\}$ or
+$\{5,7,17\}$. Both meet every three-prime cover, genuine or otherwise.
 \end{theorem}
 
 \begin{proof}
-Theorem~\ref{thm:anchors} establishes the first set. To test the
+Theorem~\ref{thm:anchors} gives the lower bound and the first set. For the
 second, suppose a three-prime cover avoids $5,7,17$. By
 Theorem~\ref{thm:anchors} it contains $3$. Modulo $3$, none of the
 three possible residues of the base can supply a witness at an odd
@@ -486,18 +485,15 @@ the other five are
 These are counterexamples to the reduced tests only.
 \end{proof}
 
-\paragraph{Reproducing the finite proof.}
-The companion script \texttt{check\_optimal\_sets.py} uses the
-integer Sylvester determinant, exact trial division and modular
-exponentiation. It checks the nonzero resultants, all prime
-divisors, all signatures and their pairwise unions. It also
-checks the six covers and the $27$ choices. It requires only
-the Python standard library. The Lean lemma
-\texttt{six\_witness\_forcing} verifies the implication from six
-intersections for a sorted triple. Its hypotheses do not establish
-genuineness or sufficiency. Independently, the Lean table in the
-next section gives sufficiency directly since every row avoiding $5,7$
-contains both $3$ and $17$.
+\paragraph{Verification.}
+The script \texttt{check\_optimal\_sets.py} checks the resultants,
+signatures, six examples and all $27$ choices. In Lean,
+\texttt{minimum\_universal\_iff} compares arbitrary sets by extended
+cardinality. It checks all six genuine covers and applies
+\texttt{six\_witness\_forcing} after deriving size three.
+For sufficiency Lean uses the independent reduction described at
+the end of Section~9. Every row avoiding $5,7$ contains $3,17$.
+This reduction does not assume the present theorem.
 
 \newpage
 \section{Complete classification in the branch avoiding 5 and 7}
@@ -516,8 +512,8 @@ P & \text{Modulus} & \text{Base residues}\\\hline
 \end{theorem}
 
 \begin{proof}
-The two universal sets from Theorem~\ref{thm:optimal} force a
-cover in this branch to contain both $3$ and $17$. Write the
+By the last assertion of Theorem~\ref{thm:optimal}, every cover
+in this branch contains both $3$ and $17$. Write the
 third prime as $q$. For every base residue modulo $17$, at
 least two of the exponents $3,5,7,9$ lack a witness modulo $17$.
 The first two missing exponents are as follows.
@@ -581,7 +577,7 @@ multiplicative group modulo $q$ is cyclic. Then
 $a^2-a+1\equiv0\pmod q$. By the Chinese remainder theorem choose
 $b\ge q$ with
 \[
- b\equiv a\pmod q,qquad b\equiv2\pmod{55},\qquad
+ b\equiv a\pmod q,\qquad b\equiv2\pmod{55},\qquad
  b\equiv0\pmod p\quad
  (p<q\text{ prime},\ p\notin\{5,11\}).
 \]
@@ -816,12 +812,10 @@ checks that exponent without expanding the powers.
 For the branch avoiding both $5$ and $7$, the two equivalences in
 Section~9 verify all 12 rows and the condition for a cover from
 that table to be genuine. The companion includes independent
-standalone checks for the finite results. The unboundedness
-constructions and the universal-set optimality computation also
-appear in the paper with their own verification scope.
+standalone checks for the finite results. The universal-set classification uses the same table for the branch avoiding both primes.
 
-Version 5 replays all 54 companion modules, including the
-six-intersection lemma,
+Version 6 replays all 55 companion modules, including the
+minimum universal set classification,
 with Lean 4.30.0 and pinned Mathlib. The classification uses
 only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The archive includes the sources, deterministic certificate

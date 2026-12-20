@@ -4,6 +4,44 @@ The manuscript is in modular-covers.tex. Compile twice with pdflatex
 to resolve cross-references. The code proves and checks results about
 fixed prime covers. It does not change any finite Erdős #1142 bound.
 
+## Version 6
+
+`CoverOptimalUniversal.lean` proves the full equivalence
+
+```lean
+theorem minimum_universal_iff (S : Set ℕ) :
+    MinimumUniversal S ↔ S = {3,5,7} ∨ S = {5,7,17}
+```
+
+`Universal S` requires that every member is prime and that the set
+meets each genuine cover by three distinct primes, in any order, at
+every base at least two. `MinimumUniversal S` compares its extended
+cardinality with that of every universal set. The theorem assumes
+neither finiteness nor a size bound.
+
+* `triple_meets_both` sorts the cover and applies
+  `covers_without57_iff` only if it avoids 5 and 7. Every certified
+  row then contains 3 and 17. This proves both sets universal even
+  if the cover is allowed to be non-genuine.
+* `Universal.three_le` chooses distinct elements from the disjoint
+  covers at 266, 57 and 89. Comparison with {3,5,7} gives the other
+  inequality for any minimum set.
+* The covers at 66, 1304 and 127 follow from the seven, without-57
+  and five tables respectively. The pair classification excludes
+  every prime pair at each of the six bases. Only then does
+  `six_witness_forcing` identify the sorted elements of a minimum set.
+  The reverse implication combines universality with the lower bound.
+
+Section 8 of the manuscript uses resultants for sufficiency and
+Section 9 uses that result. Lean proves the Section 9 table by a
+separate reduction before using it in Section 8. No universal-set
+classification is assumed in that reduction.
+
+The examples reject {5,7,41} at base 266 and show that {3,5,7,17}
+is universal but fails minimality. Run `bash verify.sh /path/to/erdos-1142-lean`
+for the full 55-module check. See `v6-companion-replay.log` for the
+independent checks, axiom reports and kernel replay.
+
 ## Version 5
 
 [Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255)
@@ -38,8 +76,8 @@ strict proper divisor. Primality and distinctness are separate hypotheses.
 `CoverWitnessForcing.lean` proves the finite necessity step for
 an increasing triple. The six intersection hypotheses force 3 or
 17, then 7, then 5. The printed axioms and isolated kernel replay
-are in `forcing-replay.log`. The forcing lemma assumes six intersections.
-It does not formalize the full minimum-universal-set equivalence.
+are in `forcing-replay.log`. Version 6 supplies the six intersections
+and both directions of the minimum-cardinality theorem.
 The Python check also removes each row in turn
 and enumerates additional triples within the union of all six rows.
 The paper gives one counterexample per deletion.
@@ -52,6 +90,7 @@ if they are absent from the cache.
 
 ```sh
 lake build Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.ModEq Mathlib.Data.Int.Basic \
+  Mathlib.Data.Set.Card Mathlib.Data.Finset.Sort \
   Mathlib.Tactic.Ring Mathlib.Tactic.NormNum.Prime Mathlib.RingTheory.Polynomial.Resultant.Basic
 ```
 
@@ -178,7 +217,6 @@ the remaining CRT cases, including eight rejections at exponent 4125.
 The branch avoiding both 5 and 7 certifies both prime triples and all
 12 residue classes, with a separate genuineness criterion.
 
-Run `bash verify.sh /path/to/erdos-1142-lean` for the 53 version 4 modules plus the forcing lemma.
 The archived run replays 52 modules in `v4-companion-replay.log`
 and the final classification in `v4-classification-replay.log`.
 The latter also records the independent residual and table checks.

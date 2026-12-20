@@ -36,7 +36,7 @@ lake env bash -ec '
         CoverSevenSplit CoverSevenAnchor3_33 CoverSevenAnchor4_33 CoverSevenVariable CoverSevenBounds CoverSevenAnchorRoots CoverSevenReject CoverSevenMixed
         CoverSevenResidualTools CoverSevenResidualRows CoverSevenResidual3_1 CoverSevenResidual3_2
         CoverSevenResidual4_1 CoverSevenResidual4_2 CoverSevenResidual4_3 CoverSevenResidualCheck CoverSevenComplete
-        CoverSevenAnchor3_7 CoverSevenAnchor5_9 CoverWithout57Roots CoverWithout57Rows CoverWithout57Complete CoverGenuineClassification CoverWitnessForcing)
+        CoverSevenAnchor3_7 CoverSevenAnchor5_9 CoverWithout57Roots CoverWithout57Rows CoverWithout57Complete CoverGenuineClassification CoverWitnessForcing CoverOptimalUniversal)
     for module in "${modules[@]}"; do
         lean --root="$src" -o "$build/$module.olean" "$src/$module.lean"
     done
