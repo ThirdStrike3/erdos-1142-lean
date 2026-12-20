@@ -45,6 +45,7 @@ class Ternary(unittest.TestCase):
         cases = (
             (44, "Gap43", 3**43+1, 3**43+468),
             (44, "Band43", 3**43+468, 3**44+468),
+            (45, "Band44", 3**44+468, 3**45+1),
         )
         cursor = 3**43+1
         for module, namespace, lo, stop in cases:
@@ -55,7 +56,7 @@ class Ternary(unittest.TestCase):
                 section = text.split(f"namespace {namespace}\n")[1].split(f"end {namespace}\n")[0]
                 self.assertIn(f"theorem empty : EmptyBand 3 {lo} {stop} :=", section)
                 self.check_hits(text, namespace, lo, stop)
-        self.assertEqual(cursor, 3**44+468)
+        self.assertEqual(cursor, 3**45+1)
 
     def test_first_band(self):
         # Independent scalar scan of every position passing the selected rows.

@@ -1,0 +1,4 @@
+info: Ternary44.lean:29:0: 'PowerCover.A067527To44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ternary44.lean:30:0: 'PowerCover.relaxed3To44' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ternary45.lean:19:0: 'PowerCover.A067527To45' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ternary45.lean:20:0: 'PowerCover.relaxed3To45' depends on axioms: [propext, Classical.choice, Quot.sound]

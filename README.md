@@ -8,7 +8,7 @@ For n > b consider each difference n − b^k with k positive and b^k < n. **Stri
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [A039669](https://oeis.org/A039669) | Base 2 strict | 2^118 | 2^132 | 7 | 105 | [classification118](Proof.lean) |
 | [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^118 | 2^132 | 10 | 105 | [classification118](Proof.lean) |
-| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^44 | 3^50 | 20 | 1,330 | [A067527To44](Ternary44.lean) |
+| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^45 | 3^50 | 20 | 1,330 | [A067527To45](Ternary45.lean) |
 | [A100348](https://oeis.org/A100348) | Base 4 strict | 4^18 | 4^18 | 100 | 5,833,497 | [A100348](Base4.lean) |
 | [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^18 | 4^18 | 102 | 5,833,497 | [A067528](Base4.lean) |
 | [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 | 5^20 | 66 | 7,726,572 | [A067529](Base5.lean) |
@@ -50,7 +50,7 @@ python3 power_search.py 5 20
 python3 verification/check_powers.py
 ```
 
-To compare the ten generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check the earlier base 3 numerical extension through 3^45 and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
+The [base 3 Lean extension](verification/lean-ternary-45.md) documents the gap and both new bands. To compare the eleven generated base-3 certificates byte for byte, run `python3 generate_ternary.py --check`. Omit `--check` to regenerate. To check the earlier base 3 numerical extension through 3^45 and its overlap with the previous run, use `python3 verification/check_ternary_extension.py`.
 
 ## Verify the proof on main
 
