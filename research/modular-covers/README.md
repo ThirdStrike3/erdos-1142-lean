@@ -4,6 +4,37 @@ The manuscript is in modular-covers.tex. Compile twice with pdflatex
 to resolve cross-references. The code proves and checks results about
 fixed prime covers. It does not change any finite Erdős #1142 bound.
 
+## Version 7
+
+[Corrected paper](small-modular-covers-proof.pdf) · [Correction to v6](ERRATUM.md) · [Lean proofs](CoverOptimalFamilies.lean)
+
+The bound 23 concerns **three-prime covers** avoiding 5 and 7.
+The four-prime cover at base 12725 explains the restriction.
+
+For every prime q > 11 congruent to 1 modulo 6, `prescribed_optimal_prime`
+constructs arbitrarily large bases with optimal triple {5, 11, q}.
+The theorem `unbounded_optimal_prime` gives arbitrarily large such q.
+The second theorem `unbounded_without_five` constructs arbitrarily
+large q and, for each, arbitrarily large bases with optimal triple
+{7, 13, q}. In both families, every cover using only primes at most
+q contains the entire displayed triple. Hence the optimal triple
+is unique up to ordering. This assertion concerns the constructed
+bases. It makes no claim about triples using a larger prime.
+
+The new module includes both CRT lifts, the order-six root, the
+large cubic prime divisor and the common lemma `forced_three`.
+See [the incremental replay](v7-families-replay.log) for the new
+module and its local dependencies. The v6 log remains the record
+of the previous 55-module replay. The updated `verify.sh` checks all
+56 modules. For a partial cache also run
+
+```sh
+lake exe cache get Mathlib.NumberTheory.PrimesCongruentOne Mathlib.FieldTheory.Finite.Basic Mathlib.Data.Nat.ChineseRemainder
+```
+
+Run `python3 review_checks.py` in this directory for the independent
+arithmetic checks and the four-prime example. No packages are required.
+
 ## Version 6
 
 `CoverOptimalUniversal.lean` proves the full equivalence
@@ -39,7 +70,7 @@ classification is assumed in that reduction.
 
 The examples reject {5,7,41} at base 266 and show that {3,5,7,17}
 is universal but fails minimality. Run `bash verify.sh /path/to/erdos-1142-lean`
-for the full 55-module check. See `v6-companion-replay.log` for the
+for the current full check. See `v6-companion-replay.log` for the
 independent checks, axiom reports and kernel replay.
 
 ## Version 5

@@ -37,11 +37,11 @@ For even inputs, A109925 equals 2 precisely at successors of [Fermat primes](htt
 
 ## Modular-cover research note
 
-[Version 6 of the paper](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/modular-covers-paper-v6) studies fixed prime covers of the candidates `b^j + 1`. It classifies all two-prime covers and genuine three-prime covers. A triple is genuine when no pair covers the same base. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large.
+[Version 7 of the paper](research/modular-covers/small-modular-covers-proof.pdf) studies fixed prime covers of the candidates `b^j + 1`. It classifies all two-prime covers and genuine three-prime covers. A triple is genuine when no pair covers the same base. There are two variable-prime branches, seven additional types containing 7, and two types avoiding both 5 and 7. Both variable-prime branches give bases whose optimal largest prime is arbitrarily large. [Lean verifies existence and uniqueness on the constructed bases](research/modular-covers/CoverOptimalFamilies.lean). The [v6 abstract correction](research/modular-covers/ERRATUM.md) concerns the bound 23 for three-prime covers avoiding 5 and 7.
 
 The only minimum sets of primes meeting every genuine triple are {3,5,7} and {5,7,17}. The Lean theorem `genuine_triple_classification` checks the classification for bases admitting no two-prime cover. The [minimum_universal_iff theorem](research/modular-covers/CoverOptimalUniversal.lean) proves both directions over arbitrary sets of primes, using the six witness intersections for necessity. The [companion](research/modular-covers/) includes the manuscript, counterexamples to each witness deletion, and a [full replay of 55 modules](research/modular-covers/v6-companion-replay.log).
 
-[Preprint v6 on Zenodo](https://doi.org/10.5281/zenodo.25465227) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. It uses two exact programs and 42 witness covers. Its results are outside the v6 Lean proof.
+[Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. It uses two exact programs and 42 witness covers. Its results are outside the v6 Lean proof.
 
 ## Reproduce the searches and certificates
 

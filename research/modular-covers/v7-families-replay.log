@@ -1,0 +1,19 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+'ModularCovers.prescribed_optimal_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.unbounded_optimal_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.unbounded_without_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerRelations
+replaying ModularCovers
+replaying CoverTables
+replaying CoverBezout
+replaying CoverClassification
+replaying CoverFamilies
+replaying CoverUnbounded
+replaying CoverJoint6_18
+replaying CoverJointWitness
+replaying CoverFiveProgression
+replaying CoverFiveAuxiliary
+replaying CoverFiveBranch
+replaying CoverFiveGenuine
+replaying CoverSevenVariable
+replaying CoverOptimalFamilies

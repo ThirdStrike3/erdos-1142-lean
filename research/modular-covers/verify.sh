@@ -14,6 +14,7 @@ python3 -c 'import json
 packages = json.load(open("lake-manifest.json"))["packages"]
 assert next(p["rev"] for p in packages if p["name"] == "mathlib") == "c5ea00351c28e24afc9f0f84379aa41082b1188f"'
 python3 "$src/check_covers.py"
+(cd "$src" && python3 review_checks.py)
 python3 "$src/check_independent.py"
 python3 "$src/check_optimal_sets.py"
 python3 "$src/check_avoiding_57.py"
@@ -36,7 +37,7 @@ lake env bash -ec '
         CoverSevenSplit CoverSevenAnchor3_33 CoverSevenAnchor4_33 CoverSevenVariable CoverSevenBounds CoverSevenAnchorRoots CoverSevenReject CoverSevenMixed
         CoverSevenResidualTools CoverSevenResidualRows CoverSevenResidual3_1 CoverSevenResidual3_2
         CoverSevenResidual4_1 CoverSevenResidual4_2 CoverSevenResidual4_3 CoverSevenResidualCheck CoverSevenComplete
-        CoverSevenAnchor3_7 CoverSevenAnchor5_9 CoverWithout57Roots CoverWithout57Rows CoverWithout57Complete CoverGenuineClassification CoverWitnessForcing CoverOptimalUniversal)
+        CoverSevenAnchor3_7 CoverSevenAnchor5_9 CoverWithout57Roots CoverWithout57Rows CoverWithout57Complete CoverGenuineClassification CoverWitnessForcing CoverOptimalUniversal CoverOptimalFamilies)
     for module in "${modules[@]}"; do
         lean --root="$src" -o "$build/$module.olean" "$src/$module.lean"
     done
