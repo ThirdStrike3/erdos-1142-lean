@@ -30,3 +30,32 @@ Run `python3 compare.py` for just the archived comparisons. GCC with
 
 These are finite computations. The formal classification at the parent
 commit reaches 4^19.
+
+## Partial Lean extension
+
+NextFour.excluded proves that neither convention admits an integer in
+(4^19, 4^19 + 2^32], ending at 279172874240. It applies Listed.certify
+with powers through 18 for the first 467 positions and through 19 from
+offset 468. Thus every sieve divisor is strictly smaller than the
+difference. The relaxed exclusion follows from A067528_iff.
+The rest of the search through 4^22 is numerical only.
+
+With the pinned Lean 4.30.0 and Mathlib, from the repository root run
+
+```bash
+set -euo pipefail
+d=verification/higher/next4
+python3 -B "$d/generate.py" | cmp - "$d/NextFour.lean"
+lake build ListedCover
+export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+export LEAN_PATH="$(python3 -c 'import os; print(os.pathsep.join(map(os.path.abspath, os.environ["LEAN_PATH"].split(os.pathsep))))')"
+tmp=$(mktemp -d)
+cp "$d/NextFour.lean" "$tmp/"
+cd "$tmp"
+export LEAN_PATH=".:$LEAN_PATH"
+lean -o NextFour.olean NextFour.lean
+leanchecker -v NextFour
+```
+
+Use the repository toolchain on PATH in the temporary directory.
+The generated empty lookup has one unused-argument warning.
