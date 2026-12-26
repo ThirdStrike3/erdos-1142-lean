@@ -9,7 +9,7 @@ from generate import PILOT_WHEEL, setup, terminal_rows, tile_terms
 from generate_progression import band_parameters, lean_list, lean_row, row, table_check
 
 BLOCKS = 16
-BLOCK_LOG = 30
+BLOCK_LOG = 34
 FILTERS = 96
 
 
@@ -18,7 +18,7 @@ def source(blocks, block_size=1 << BLOCK_LOG):
     stop = first + blocks * block_size
     if not first < stop <= full_stop:
         raise ValueError("the requested blocks must lie within band 118")
-    endpoint = m * (stop - 1)
+    endpoint = m * stop - 1
     stride = prod(PILOT_WHEEL)
     width = (block_size + stride - 1) // stride
     splits = [row(m, k, p) for p in PILOT_WHEEL]

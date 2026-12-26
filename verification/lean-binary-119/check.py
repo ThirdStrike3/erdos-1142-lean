@@ -18,7 +18,7 @@ def main():
     assert m * (first - 1) <= lower < m * first
     stop = first + BLOCKS * block_size
     assert stop <= full_stop
-    endpoint = m * (stop - 1)
+    endpoint = m * stop - 1
     assert f"n ≤ {endpoint}" in text
 
     # Direct CRT sum, independent of the generator's successive lifting.
