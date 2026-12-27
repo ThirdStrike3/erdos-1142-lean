@@ -347,11 +347,251 @@ private theorem part15 : Covered 501298473603407557935 663150199101163 663167378
     (by decide +kernel) (by decide +kernel) ?_
   decide +kernel
 
-theorem covered : Covered 501298473603407557935 662892501063403 663167378970347 :=
-  (join (join (join (join part0 part1) (join part2 part3)) (join (join part4 part5) (join part6 part7))) (join (join (join part8 part9) (join part10 part11)) (join (join part12 part13) (join part14 part15))))
+private theorem part16 : Covered 501298473603407557935 663167378970347 663184558839531 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part17 : Covered 501298473603407557935 663184558839531 663201738708715 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part18 : Covered 501298473603407557935 663201738708715 663218918577899 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part19 : Covered 501298473603407557935 663218918577899 663236098447083 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part20 : Covered 501298473603407557935 663236098447083 663253278316267 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part21 : Covered 501298473603407557935 663253278316267 663270458185451 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part22 : Covered 501298473603407557935 663270458185451 663287638054635 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part23 : Covered 501298473603407557935 663287638054635 663304817923819 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part24 : Covered 501298473603407557935 663304817923819 663321997793003 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part25 : Covered 501298473603407557935 663321997793003 663339177662187 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part26 : Covered 501298473603407557935 663339177662187 663356357531371 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part27 : Covered 501298473603407557935 663356357531371 663373537400555 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part28 : Covered 501298473603407557935 663373537400555 663390717269739 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part29 : Covered 501298473603407557935 663390717269739 663407897138923 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part30 : Covered 501298473603407557935 663407897138923 663425077008107 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part31 : Covered 501298473603407557935 663425077008107 663442256877291 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part32 : Covered 501298473603407557935 663442256877291 663459436746475 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part33 : Covered 501298473603407557935 663459436746475 663476616615659 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part34 : Covered 501298473603407557935 663476616615659 663493796484843 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part35 : Covered 501298473603407557935 663493796484843 663510976354027 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part36 : Covered 501298473603407557935 663510976354027 663528156223211 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part37 : Covered 501298473603407557935 663528156223211 663545336092395 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part38 : Covered 501298473603407557935 663545336092395 663562515961579 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part39 : Covered 501298473603407557935 663562515961579 663579695830763 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part40 : Covered 501298473603407557935 663579695830763 663596875699947 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part41 : Covered 501298473603407557935 663596875699947 663614055569131 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part42 : Covered 501298473603407557935 663614055569131 663631235438315 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part43 : Covered 501298473603407557935 663631235438315 663648415307499 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part44 : Covered 501298473603407557935 663648415307499 663665595176683 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part45 : Covered 501298473603407557935 663665595176683 663682775045867 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part46 : Covered 501298473603407557935 663682775045867 663699954915051 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part47 : Covered 501298473603407557935 663699954915051 663717134784235 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part48 : Covered 501298473603407557935 663717134784235 663734314653419 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part49 : Covered 501298473603407557935 663734314653419 663751494522603 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part50 : Covered 501298473603407557935 663751494522603 663768674391787 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part51 : Covered 501298473603407557935 663768674391787 663785854260971 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part52 : Covered 501298473603407557935 663785854260971 663803034130155 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part53 : Covered 501298473603407557935 663803034130155 663820213999339 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part54 : Covered 501298473603407557935 663820213999339 663837393868523 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part55 : Covered 501298473603407557935 663837393868523 663854573737707 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part56 : Covered 501298473603407557935 663854573737707 663871753606891 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part57 : Covered 501298473603407557935 663871753606891 663888933476075 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part58 : Covered 501298473603407557935 663888933476075 663906113345259 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part59 : Covered 501298473603407557935 663906113345259 663923293214443 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part60 : Covered 501298473603407557935 663923293214443 663940473083627 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part61 : Covered 501298473603407557935 663940473083627 663957652952811 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part62 : Covered 501298473603407557935 663957652952811 663974832821995 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+private theorem part63 : Covered 501298473603407557935 663974832821995 663992012691179 := by
+  refine progressionShort filtersOK splitsOK tilesOK (by decide)
+    (by decide +kernel) (by decide +kernel) ?_
+  decide +kernel
+
+theorem covered : Covered 501298473603407557935 662892501063403 663992012691179 :=
+  (join (join (join (join (join (join part0 part1) (join part2 part3)) (join (join part4 part5) (join part6 part7))) (join (join (join part8 part9) (join part10 part11)) (join (join part12 part13) (join part14 part15)))) (join (join (join (join part16 part17) (join part18 part19)) (join (join part20 part21) (join part22 part23))) (join (join (join part24 part25) (join part26 part27)) (join (join part28 part29) (join part30 part31))))) (join (join (join (join (join part32 part33) (join part34 part35)) (join (join part36 part37) (join part38 part39))) (join (join (join part40 part41) (join part42 part43)) (join (join part44 part45) (join part46 part47)))) (join (join (join (join part48 part49) (join part50 part51)) (join (join part52 part53) (join part54 part55))) (join (join (join part56 part57) (join part58 part59)) (join (join part60 part61) (join part62 part63))))))
 
 theorem exclusion {n : Nat} (h : Clear n) (lo : 332306998946228968225951765070086144 < n)
-    (hi : n ≤ 332444794821407472026782758049553444) : False := by
+    (hi : n ≤ 332858182446942452135996847705955364) : False := by
   obtain ⟨i, rfl⟩ := dvd501298473603407557935 h (by omega)
   exact covered i (by omega) (by omega) h
 

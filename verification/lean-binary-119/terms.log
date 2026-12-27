@@ -1,0 +1,11 @@
+'Sieve.Band118Extension.exclusionRelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Band118Extension.exclusionStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m14.759s
+user	0m6.173s
+sys	0m3.531s
+replaying Band118Terms
+
+real	0m17.904s
+user	0m5.155s
+sys	0m6.611s

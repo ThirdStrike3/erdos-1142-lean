@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lean-binary-120"))
 from generate import PILOT_WHEEL, setup, terminal_rows, tile_terms
 from generate_progression import band_parameters, lean_list, lean_row, row, table_check
 
-BLOCKS = 16
+BLOCKS = 64
 BLOCK_LOG = 34
 FILTERS = 96
 
