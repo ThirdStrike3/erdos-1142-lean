@@ -70,3 +70,35 @@ specific to this method. This outcome leaves tau(5) = 10 undecided.
 ```sh
 python3 -B research/five-covers/upper.py --size 10
 ```
+
+## Explicit bounds and the triangular test
+
+The follow-up check gives **6 ≤ tau(5) ≤ 11**. The upper bound holds
+even if the five-prime covers are allowed to be non-genuine.
+
+The upper certificate uses exponents 3, 4, 5, 6 and 7 in addition
+to exponent 2. A cover missing 3 and 7 has four primes available
+for those five exponents, so at least one prime serves two. The
+certificate includes 3, 7 and every prime with a common root for
+one of the eligible pairs of polynomials at those five exponents.
+Checking ten pairs of exponents gives this universal set:
+
+    3 5 7 11 13 17 19 23 41 59 67
+
+The checker minimizes this particular pigeonhole bound over
+five-element subsets of K. Its size 11 and the failed size-ten
+signature experiment leave the triangular prediction tau(5) = 10
+open.
+
+The 37 checked covers in `strengthened.txt` leave exactly one
+size-six transversal, {3,7,11,13,17,19}. This is a necessary
+condition for a universal set of size six, conditional on such
+a set existing. It gives a single target for the next genuine
+cover search. To regenerate these added rows, save the bounded
+scan above as `pool.txt` and run the selector.
+
+```sh
+python3 -B research/five-covers/pair_bound.py
+python3 -B research/five-covers/lower.py research/five-covers/strengthened.txt
+python3 -B research/five-covers/select_witnesses.py research/five-covers/witnesses.txt pool.txt
+```
