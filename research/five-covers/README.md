@@ -108,3 +108,13 @@ upper certificate by integer polynomial elimination and direct modular
 scans. It also independently enumerates five- and six-element subsets of
 the witness support. The signature search accepts `--extra` exponents
 and rejects them if any required resultant is zero.
+
+A second size-ten test deletes 67 from the explicit eleven-prime
+certificate and augments K with 23 and 25. The relaxation still
+admits signatures from 29, 37, 53 and 67. This is a reproducible
+obstruction to the strengthened check, without establishing an
+actual five-prime cover.
+
+```sh
+python3 -B research/five-covers/upper.py 3 5 7 11 13 17 19 23 41 59 --extra 23 25
+```

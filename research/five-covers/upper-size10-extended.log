@@ -1,0 +1,3 @@
+Primes with multiple hits: 1410 signatures: 4310
+Avoided: [3, 5, 7, 11, 13, 17, 19, 23, 41, 59]
+Missed known primes (None certifies universality): (37, 29, 53, 67)
