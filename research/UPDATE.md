@@ -16,10 +16,11 @@ the minimum size of six. The lower bound uses 42 genuine covers at 40
 bases. The upper proof works for every four-prime cover. In particular,
 avoiding 3,5,7,17,19 forces **both** 13 and 41.
 
-For five primes the [independent arithmetic checks](five-covers/README.md)
-prove 6 ≤ τ(5) ≤ 11. The 37 witnesses leave {3,7,11,13,17,19} as the
-only possible size-six universal set. They do not prove it universal.
-The prediction τ(5) = 10 remains open.
+For five primes the [computational proof](five-covers/README.md)
+establishes **τ(5) = 10**. The 95 genuine covers rule out size nine.
+The set {3,5,7,11,13,17,19,23,41,59} meets every cover of size at most
+five. The final 16 residue assignments fail at exponent 126. Uniqueness
+and a Lean proof remain open here. This result postdates the v3 archive.
 
 ## Interval extensions
 

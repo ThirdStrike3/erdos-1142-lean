@@ -41,7 +41,7 @@ For even inputs, A109925 equals 2 precisely at successors of [Fermat primes](htt
 
 The only minimum sets of primes meeting every genuine triple are {3,5,7} and {5,7,17}. The Lean theorem `genuine_triple_classification` checks the classification for bases admitting no two-prime cover. The [minimum_universal_iff theorem](research/modular-covers/CoverOptimalUniversal.lean) proves both directions over arbitrary sets of primes, using the six witness intersections for necessity. The [companion](research/modular-covers/) includes the manuscript, counterexamples to each witness deletion, and a [full replay of 55 modules](research/modular-covers/v6-companion-replay.log).
 
-[Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. The [Lean classification](research/four-covers/FourOptimal.lean) uses 42 genuine witness covers and the upper-bound proof. The [uniform bound](research/modular-covers/CoverFiniteUniversal.lean) works at every cover size. For five primes the [computational bounds](research/five-covers/) are 6 and 11.
+[Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. The [Lean classification](research/four-covers/FourOptimal.lean) uses 42 genuine witness covers and the upper-bound proof. The [uniform bound](research/modular-covers/CoverFiniteUniversal.lean) works at every cover size. For five primes the [computational proof](research/five-covers/) establishes **τ(5) = 10**.
 
 ## Reproduce the searches and certificates
 
