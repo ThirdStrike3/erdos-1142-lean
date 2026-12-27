@@ -102,3 +102,9 @@ python3 -B research/five-covers/pair_bound.py
 python3 -B research/five-covers/lower.py research/five-covers/strengthened.txt
 python3 -B research/five-covers/select_witnesses.py research/five-covers/witnesses.txt pool.txt
 ```
+
+`python3 -B research/five-covers/independent.py` rechecks the explicit
+upper certificate by integer polynomial elimination and direct modular
+scans. It also independently enumerates five- and six-element subsets of
+the witness support. The signature search accepts `--extra` exponents
+and rejects them if any required resultant is zero.

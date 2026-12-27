@@ -69,8 +69,12 @@ if __name__ == "__main__":
     for base, primes, indices in witness_rows(args.witnesses):
         verify_row(base, primes, indices)
         edges.add(frozenset(primes))
-    minimum, answers = minimum_hitting_sets(sorted(edges, key=sorted), args.limit)
+    result = minimum_hitting_sets(sorted(edges, key=sorted), args.limit)
     print(len(edges), "verified genuine five-prime covers")
+    if result is None:
+        print("No transversal of size at most", args.limit)
+        raise SystemExit(0)
+    minimum, answers = result
     print("Minimum transversal size for these witnesses:", minimum)
     print("Number of minimum transversals:", len(answers))
     print("Lexicographically first transversal:", min(map(sorted, answers)))

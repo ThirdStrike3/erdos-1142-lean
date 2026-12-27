@@ -7,9 +7,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "four-covers"))
-from verify import K, polynomial, prime_divisors, resultant, signature
-
-FULL = (1 << len(K)) - 1
+from verify import K, polynomial, prime_divisors, resultant
 
 
 def remainder(f, g, p):
@@ -42,13 +40,18 @@ def common_roots(f, g, p):
     return roots
 
 
-def records():
-    for j in K:
+def records(indices=K):
+    def signature(p, b):
+        powers = [pow(b, i, p) for i in range(1, max(indices) + 1)]
+        return sum(1 << i for i, j in enumerate(indices)
+                   if (powers[j - 1] + 1) % p in powers[:j - 1])
+
+    for j in indices:
         for k in range(1, j):
             factors = prime_divisors(resultant(polynomial(2, 1), polynomial(j, k)))
             assert factors <= {2, 3, 7}
     roots = defaultdict(set)
-    for j, h in combinations(K, 2):
+    for j, h in combinations(indices, 2):
         for k, t in product(range(1, j), range(1, h)):
             f, g = polynomial(j, k), polynomial(h, t)
             for p in prime_divisors(resultant(f, g)) - {2, 3, 7}:
@@ -57,10 +60,10 @@ def records():
             for p, bases in sorted(roots.items()) if bases}
 
 
-def possible_cover(avoid, rows):
+def possible_cover(avoid, rows, indices=K):
     """A relaxed witness cover of K by at most four distinct primes."""
     choices = [(p, mask) for p, masks in rows.items() if p not in avoid for mask in masks]
-    by_bit = [[(p, mask) for p, mask in choices if mask & (1 << i)] for i in range(len(K))]
+    by_bit = [[(p, mask) for p, mask in choices if mask & (1 << i)] for i in range(len(indices))]
 
     @cache
     def visit(remaining, used, slots):
@@ -68,7 +71,7 @@ def possible_cover(avoid, rows):
             return ()
         if not slots:
             return None
-        bit = min((i for i in range(len(K)) if remaining & (1 << i)),
+        bit = min((i for i in range(len(indices)) if remaining & (1 << i)),
                   key=lambda i: len(by_bit[i]))
         rest = visit(remaining & ~(1 << bit), used, slots - 1)
         if rest is not None:
@@ -80,14 +83,17 @@ def possible_cover(avoid, rows):
                     return (p, *rest)
         return None
 
-    return visit(FULL, frozenset(), 4)
+    try:
+        return visit((1 << len(indices)) - 1, frozenset(), 4)
+    finally:
+        visit.cache_clear()
 
 
-def find_upper(rows, size):
+def find_upper(rows, size, indices=K):
     """Branch on primes of one relaxed cover missed by the current set."""
     @cache
     def visit(selected):
-        missed = possible_cover(selected, rows)
+        missed = possible_cover(selected, rows, indices)
         if missed is None:
             return selected
         if len(selected) == size:
@@ -107,15 +113,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prime", type=int, nargs="*")
     parser.add_argument("--size", type=int, default=10)
+    parser.add_argument("--extra", type=int, nargs="+", default=[])
     args = parser.parse_args()
-    rows = records()
+    indices = tuple(sorted(set(K) | set(args.extra)))
+    rows = records(indices)
     print("Primes with multiple hits:", len(rows), "signatures:", sum(map(len, rows.values())), flush=True)
     if not args.prime:
-        result = find_upper(rows, args.size)
+        result = find_upper(rows, args.size, indices)
         print("Upper certificate:", sorted(result) if result is not None else None)
     else:
         avoid = frozenset(args.prime)
         if not {3, 7} <= avoid:
             parser.error("the exponent-two reduction requires 3 and 7")
         print("Avoided:", sorted(avoid))
-        print("Missed known primes (None certifies universality):", possible_cover(avoid, rows))
+        print("Missed known primes (None certifies universality):", possible_cover(avoid, rows, indices))
