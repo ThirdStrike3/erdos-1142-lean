@@ -6,7 +6,7 @@ b^j + 1 - b^k at every j ≥ 2, with 1 ≤ k < j. A genuine five-prime
 cover is a five-element cover at a base admitting no cover of size
 at most four, even with primes outside the five-element set.
 
-The computational result is **tau(5) = 10**. The unique minimum universal
+The formalized result is **tau(5) = 10**. The unique minimum universal
 set is **{3, 5, 7, 11, 13, 17, 19, 23, 41, 59}**. This set even meets
 all covers of size at most five. The lower bound uses genuine covers.
 The [paper](../modular-covers/small-modular-covers-proof.pdf) gives
@@ -24,19 +24,82 @@ turn from all edges. None of the ten reduced families admits a transversal
 of size at most ten. Hence any such transversal contains the entire set,
 even when the ambient prime universe is unrestricted.
 
-`FiveUnique.lean` proves the finite implication for a Boolean predicate
-on natural numbers. It uses a six-bit sum for 31 support primes and
-`bv_decide` with native evaluation. The Python checker compares the Lean
-support, target and edges against the arithmetic data. The arithmetic
-and upper bound are outside the Lean proof.
+## Lean proof
 
-## Reproduce the classification
+[FiveOptimal.lean](FiveOptimal.lean) proves
+`ModularCovers.Five.minimum_universal_iff` for arbitrary sets of natural
+numbers. Universality requires primality of every member and a hit on
+every genuine five-prime cover. The comparison uses `Set.encard`, so
+there is no bound on the universe of possible primes.
+
+From the repository root with the pinned Lean toolchain and Mathlib
+dependencies available, run
+
+```sh
+lake env python3 -B research/replay.py FiveOptimal
+```
+
+The script builds the dependencies in order in a temporary directory
+and runs `leanchecker`. The final theorem prints its axioms. The proof
+uses Lean's native evaluator for the large finite checks, including
+`bv_decide` for the Boolean circuit. Replaying the proof terms does
+not independently recompute native evaluation axioms. The Python
+calculations below offer a separate check.
+
+### Why the Lean upper bound uses fewer exponent pairs
+
+[FiveTables.lean](FiveTables.lean) checks integer polynomial identities
+with the four-prime project's Bézout verifier. For each allowed pair of
+witness exponents it checks that a polynomial combination is constant
+and divides the sixteenth power of the product of the listed primes.
+The list itself is checked for primality. The exponent-two prime is
+excluded from all 19 tests by the smaller list {2,3,7} and parity.
+
+For the other primes, only pairs among the first **12** tests are
+needed. A prime serving two of those indices must occur in a pool of
+344 primes. [FiveResidues.lean](FiveResidues.lean) allows any prime
+serving at most one early test to serve *all seven* later tests.
+For each non-excluded pool prime it checks every base residue. The
+resulting 146 patterns are upper bounds on the tests that a prime
+can serve. Each set bit represents an exponent, including bit 126.
+
+[FiveUpper.lean](FiveUpper.lean) takes the first unmet test, branches
+on every pattern containing it and removes the tests in that pattern.
+Even allowing pattern reuse, four slots never suffice. The theorem
+`five_meets` permits lists of length at most five with repetitions.
+
+The first two lines of [five-tables.txt](five-tables.txt) give the
+pool and bit masks. The remaining lines give one table per exponent
+pair. Semicolons separate identities and a colon separates the two
+coefficient lists in ascending degree order. To regenerate the file
+with the Python standard library, run
+`python3 -B research/five-covers/generate_five.py`. The generator is
+outside the trusted proof. Changing the input requires recompiling the
+Lean modules.
+
+### Witness arithmetic and uniqueness
+
+[FiveRows.lean](FiveRows.lean) reads the three witness files, checks
+their prime lists against the circuit inputs and proves `all_genuine`.
+For a progression r + tn a leaf uses one fixed positive k below r.
+The order d divides t and the modular equality at r holds, so the
+entire progression is served. A split partitions n into residue
+classes. The checker requires every branch to succeed. All listed
+primes are below the base, ensuring strict properness. Pairwise
+coprimality at the five designated indices forces five different
+divisors in every cover, even without assuming their primality.
+
+[FiveUnique.lean](FiveUnique.lean) proves that every selection hitting
+these rows with at most ten support primes contains the ten required
+primes. The last step in FiveOptimal compares the support count with
+the cardinality of the entire proposed transversal.
+
+## Independent Python checks
 
 From the repository root with Python 3.10 or later and assertions enabled,
 
 ```sh
 python3 -B research/five-covers/unique.py
-lean -j1 research/five-covers/FiveUnique.lean
 # Optional check of the original 95-row lower bound
 python3 -B research/five-covers/check_ten.py
 python3 -B research/five-covers/universal_ten.py

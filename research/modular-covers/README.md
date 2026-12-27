@@ -9,8 +9,9 @@ fixed prime covers. It does not change any finite Erdős #1142 bound.
 [Manuscript](small-modular-covers-proof.pdf) · [Five-prime certificates](../five-covers/)
 
 Section 12 proves that the minimum universal set for genuine five-prime
-covers is unique and has size ten. The finite transversal step uses Lean
-with native evaluation. The arithmetic and upper-bound checks use Python.
+covers is unique and has size ten. The [Lean proof](../five-covers/FiveOptimal.lean)
+uses native evaluation for finite arithmetic and the transversal circuit.
+Separate Python checks are included.
 The earlier three-prime formalization is unchanged.
 
 ## Version 7

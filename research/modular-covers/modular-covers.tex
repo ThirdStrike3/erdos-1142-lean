@@ -28,8 +28,8 @@ and both meet every three-prime cover. The proof combines common-root
 restrictions with finite checks of power residues. The classification
 of genuine triples, the minimum-set theorem and both unboundedness
 results are formalized in Lean~4. For genuine five-prime covers,
-a computer-assisted proof gives a unique minimum universal set
-of cardinality ten.
+a Lean formalization using native evaluation establishes a unique
+minimum universal set of cardinality ten.
 \end{abstract}
 
 \section{The problem and main results}
@@ -941,11 +941,32 @@ Every transversal of size at most ten therefore contains $U$.
 
 The \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/main/research/five-covers}{five-prime companion}
 contains \texttt{universal\_ten.py} and \texttt{unique.py} for the two
-computations. In \texttt{FiveUnique.lean}, the theorem
-\texttt{forced} checks the finite transversal implication with
-\texttt{bv\_decide} using native evaluation. The row arithmetic and
-the upper bound are checked in Python. The Lean audit of the
-three-prime results below concerns separate theorems.
+computations. We also formalized Theorem~\ref{thm:fiveprimes} in
+Lean~4. The theorem \texttt{five\_meets} covers lists of at most five
+primes, even with repetitions. The theorem
+\texttt{minimum\_universal\_iff} in \texttt{FiveOptimal.lean}
+characterizes the minimizer among arbitrary sets of primes.
+
+The formal proof uses a stronger relaxation for the upper bound.
+It checks integer polynomial B\'ezout identities for pairs from the
+first twelve indices of $K$. The constants restrict primes serving
+two such indices to a pool of 344 primes. For a prime serving at
+most one of the twelve, we allow all seven remaining tests.
+Checking residues for the eligible pool primes gives 146 patterns
+that contain every possible set of hits. Branching on the first
+uncovered test shows that four patterns never suffice, even allowing
+repetitions. Separate identities exclude the reserved prime from
+all nineteen tests.
+
+For the lower bound, Lean checks all 145 rows. It partitions the
+exponents into arithmetic progressions, proving each progression
+covered by a fixed witness using periodicity. It verifies strict
+properness and the five coprime products in each row. A Boolean
+circuit forces all ten primes in any transversal selecting at most
+ten primes from the support. These finite checks use
+\texttt{native\_decide} and \texttt{bv\_decide}. The axiom report
+therefore includes native evaluation, unlike the earlier
+three-prime proofs.
 
 \section{Verification scope}
 

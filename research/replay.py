@@ -3,10 +3,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 root = Path(__file__).resolve().parent.parent
-dirs = [root / s for s in ("research/modular-covers", "research/four-covers",
+dirs = [root / s for s in ("research/modular-covers", "research/four-covers", "research/five-covers",
                             "verification/odd-extensions", "verification/higher/next4", "verification/lean-binary-119", ".")]
 
 
@@ -39,4 +40,4 @@ def check(targets, build):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as td:
-        check(["CoverFiniteUniversal", "FourOptimal", "NextFour", "Band118Terms", "NextOdd"], Path(td))
+        check(sys.argv[1:] or ["CoverFiniteUniversal", "FourOptimal", "NextFour", "Band118Terms", "NextOdd"], Path(td))
