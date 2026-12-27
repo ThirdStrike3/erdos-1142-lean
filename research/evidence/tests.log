@@ -1,0 +1,30 @@
+research/four-covers verify.py
+Avoiding [3, 5, 7, 13, 17, 19] signatures 148 triples passing J 11 passing K 0
+[(11, 23, 29), (11, 23, 41), (11, 23, 47), (11, 23, 53), (11, 23, 71), (11, 29, 41), (11, 37, 67), (11, 41, 73), (11, 41, 89), (11, 41, 109), (11, 41, 191)]
+Avoiding [3, 5, 7, 17, 19, 41] signatures 145 triples passing J 5 passing K 0
+[(11, 23, 29), (11, 23, 47), (11, 23, 53), (11, 23, 71), (11, 37, 67)]
+42 genuine covers at 40 bases on 14 primes
+Minimum size 6. All minimum sets: [[3, 5, 7, 13, 17, 19], [3, 5, 7, 17, 19, 41]]
+research/four-covers independent.py
+(3, 5, 7, 13, 17, 19) reachable unions [1, 105, 2299, 6382]
+(3, 5, 7, 17, 19, 41) reachable unions [1, 102, 2164, 6114]
+42 rows checked, each deletion admits an extra transversal of size <= 6
+research/five-covers lower.py strengthened.txt
+37 verified genuine five-prime covers
+Minimum transversal size for these witnesses: 6
+Number of minimum transversals: 1
+Lexicographically first transversal: [3, 7, 11, 13, 17, 19]
+research/five-covers pair_bound.py
+Exponents: 3 4 5 6 7
+Universal hitting set: 3 5 7 11 13 17 19 23 41 59 67
+Upper bound: 11
+research/five-covers independent.py
+Independent elimination and direct residue check: [3, 5, 7, 11, 13, 17, 19, 23, 41, 59, 67]
+Direct subset enumeration: 5 []
+Direct subset enumeration: 6 [(3, 7, 11, 13, 17, 19)]
+verification/higher/next4 compare.py
+Through 4^22: 101 strict, 103 relaxed, no additions above 4^19.
+verification/lean-binary-119 check.py
+64 contiguous blocks, 273 CRT lanes per block
+Excluded interval [332306998946228968225951765070086145, 332858182446942452135996847705955364] inclusive
+PASS independent checks

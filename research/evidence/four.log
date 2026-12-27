@@ -1,0 +1,52 @@
+Building PowerRelations
+Building ModularCovers
+Building FourCertificate
+Building FourRows
+'ModularCovers.Four.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FourLower
+'ModularCovers.Four.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Four.six_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FourBezout
+Building FourTables
+Building FourMasks
+Building FourMenuData
+Building FourFast
+Building FourBlock0
+Building FourBlock1
+Building FourBlock2
+Building FourBlock3
+Building FourAll
+Building FourMenu
+Building FourReduction
+Building FourUpper
+'ModularCovers.Four.forced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Four.four_meets_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FourOptimal
+research/four-covers/FourOptimal.lean:29:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+research/four-covers/FourOptimal.lean:31:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ModularCovers.Four.minimum_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay 19 modules
+replaying FourOptimal
+replaying FourUpper
+replaying FourReduction
+replaying FourMenu
+replaying FourAll
+replaying FourBlock3
+replaying FourBlock2
+replaying FourBlock1
+replaying FourBlock0
+replaying FourFast
+replaying FourMenuData
+replaying FourMasks
+replaying FourTables
+replaying FourBezout
+replaying FourLower
+replaying FourRows
+replaying FourCertificate
+replaying ModularCovers
+replaying PowerRelations
+PASS FourOptimal

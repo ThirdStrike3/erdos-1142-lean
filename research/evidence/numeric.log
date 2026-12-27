@@ -1,0 +1,67 @@
+Building Sieve
+Building Certificate
+Building Segment
+Building Progression
+'Sieve.wideForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building PowerRelations
+Building PowerCover
+'PowerCover.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ListedCover
+'Listed.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Listed.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building NextFour
+verification/higher/next4/NextFour.lean:101:19: warning: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'NextFour.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Certificate52
+'Sieve.exclude52' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Certificate53
+Building Certificate59
+Building Certificate61
+Building Extension64
+'Sieve.dvd53' depends on axioms: [propext, Quot.sound]
+'Sieve.dvd59' depends on axioms: [propext, Quot.sound]
+'Sieve.dvd61' depends on axioms: [propext, Quot.sound]
+'Sieve.bridge52' depends on axioms: [propext, Quot.sound]
+'Sieve.exclude64' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Certificate77
+'Sieve.dvd67' depends on axioms: [propext, Quot.sound]
+'Sieve.exclude77Band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CriticalPrimes
+'Sieve.dvd83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.dvd46386460035477705' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.dvd101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.dvd4685032463583248205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.dvd107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.dvd501298473603407557935' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ProgressionFast
+'Sieve.shortBlock_eq' depends on axioms: [propext, Quot.sound]
+'Sieve.progressionShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Band118Extension
+'Sieve.Band118Extension.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Band118Extension.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Band118Terms
+'Sieve.Band118Extension.exclusionRelaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sieve.Band118Extension.exclusionStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay 18 modules
+replaying Band118Terms
+replaying Band118Extension
+replaying ProgressionFast
+replaying CriticalPrimes
+replaying Certificate77
+replaying Extension64
+replaying Certificate61
+replaying Certificate59
+replaying Certificate53
+replaying Certificate52
+replaying NextFour
+replaying ListedCover
+replaying PowerCover
+replaying PowerRelations
+replaying Progression
+replaying Segment
+replaying Certificate
+replaying Sieve
+PASS NextFour Band118Terms

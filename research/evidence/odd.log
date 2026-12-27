@@ -1,0 +1,20 @@
+Building Sieve
+Building Certificate
+Building Segment
+Building Progression
+Building PowerRelations
+Building PowerCover
+Building ListedCover
+Building NextOdd
+'NextOdd.excluded3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NextOdd.excluded5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay 8 modules
+replaying NextOdd
+replaying ListedCover
+replaying PowerCover
+replaying PowerRelations
+replaying Progression
+replaying Segment
+replaying Certificate
+replaying Sieve
+PASS NextOdd

@@ -1,5 +1,7 @@
 # Results and OEIS reporting status
 
+See the [27 December update](research/UPDATE.md) for later verified endpoints. The tables below record the earlier comparison with OEIS.
+
 This register covers four bases and related counting sequences. A strict term has every eligible difference prime. A relaxed term may also have a difference of 1. In both cases we take n > b and positive k with b^k < n. All project endpoints below are inclusive. A last observed term need not be the final term.
 
 ## Findings to check against OEIS before reporting

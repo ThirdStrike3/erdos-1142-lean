@@ -1,19 +1,19 @@
 # Prime differences from powers in bases 2, 3, 4 and 5
 
-[Findings to check against OEIS](RESULTS.md) · [Research log](RESEARCH_LOG.md) · [GitHub releases](https://github.com/ThirdStrike3/erdos-1142-lean/releases) · [Zenodo versions](https://doi.org/10.5281/zenodo.25106975)
+[Verified update, 27 December 2026](research/UPDATE.md) · [Findings to check against OEIS](RESULTS.md) · [Research log](RESEARCH_LOG.md) · [GitHub releases](https://github.com/ThirdStrike3/erdos-1142-lean/releases) · [Zenodo versions](https://doi.org/10.5281/zenodo.25106975)
 
 **212,973,348,315 is the next term of both base 4 sequences.** It is A100348(101) and A067528(103). [Lean checks all 18 prime differences](Base4Witness.lean) and [excludes every other addition through 4^19](Base4To19.lean). The previous last listed term was 5,833,497.
 
 For n > b consider each difference n − b^k with k positive and b^k < n. **Strict** requires a prime. **Relaxed** also permits 1. Each endpoint is inclusive. None of these finite searches settles finiteness.
 
-| OEIS | Definition | Lean through | Search through | Terms | Last found | Proof |
+| OEIS | Definition | Lean through | Search through | Terms | Last found | Earlier classification (extensions linked above) |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [A039669](https://oeis.org/A039669) | Base 2 strict | 2^118 | 2^135 | 7 | 105 | [classification118](Proof.lean) |
-| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 2^118 | 2^135 | 10 | 105 | [classification118](Proof.lean) |
-| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^45 | 3^52 | 20 | 1,330 | [A067527To45](Ternary45.lean) |
-| [A100348](https://oeis.org/A100348) | Base 4 strict | 4^19 | 4^19 | 101 | 212,973,348,315 | [strict_iff](Base4Exact.lean) |
-| [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^19 | 4^19 | 103 | 212,973,348,315 | [relaxed_iff](Base4Exact.lean) |
-| [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 | 5^21 | 66 | 7,726,572 | [A067529](Base5.lean) |
+| [A039669](https://oeis.org/A039669) | Base 2 strict | 332858182446942452135996847705955364 | 2^135 | 7 | 105 | [classification118](Proof.lean) |
+| [A067526](https://oeis.org/A067526) | Base 2 relaxed | 332858182446942452135996847705955364 | 2^135 | 10 | 105 | [classification118](Proof.lean) |
+| [A067527](https://oeis.org/A067527) | Base 3 strict | 3^45 + 2^61 | 3^52 | 20 | 1,330 | [A067527To45](Ternary45.lean) |
+| [A100348](https://oeis.org/A100348) | Base 4 strict | 4^19 + 2^32 | 4^22 | 101 | 212,973,348,315 | [strict_iff](Base4Exact.lean) |
+| [A067528](https://oeis.org/A067528) | Base 4 relaxed | 4^19 + 2^32 | 4^22 | 103 | 212,973,348,315 | [relaxed_iff](Base4Exact.lean) |
+| [A067529](https://oeis.org/A067529) | Base 5 strict | 5^20 + 2^40 | 5^21 | 66 | 7,726,572 | [A067529](Base5.lean) |
 
 Two counting sequences have **unbounded** equality tests for n ≥ 4. Write L = floor(log2(n−2)).
 
@@ -41,7 +41,7 @@ For even inputs, A109925 equals 2 precisely at successors of [Fermat primes](htt
 
 The only minimum sets of primes meeting every genuine triple are {3,5,7} and {5,7,17}. The Lean theorem `genuine_triple_classification` checks the classification for bases admitting no two-prime cover. The [minimum_universal_iff theorem](research/modular-covers/CoverOptimalUniversal.lean) proves both directions over arbitrary sets of primes, using the six witness intersections for necessity. The [companion](research/modular-covers/) includes the manuscript, counterexamples to each witness deletion, and a [full replay of 55 modules](research/modular-covers/v6-companion-replay.log).
 
-[Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. It uses two exact programs and 42 witness covers. Its results are outside the v6 Lean proof.
+[Preprint series on Zenodo](https://doi.org/10.5281/zenodo.25151255) includes the manuscript and companion. The separate [four-prime investigation](research/four-covers/) finds minimum size six with two solutions. The [Lean classification](research/four-covers/FourOptimal.lean) uses 42 genuine witness covers and the upper-bound proof. The [uniform bound](research/modular-covers/CoverFiniteUniversal.lean) works at every cover size. For five primes the [computational bounds](research/five-covers/) are 6 and 11.
 
 ## Reproduce the searches and certificates
 

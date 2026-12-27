@@ -1,0 +1,59 @@
+Building PowerRelations
+'PowerRelations.A067528_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ModularCovers
+Building CoverBezout
+Building CoverClassification
+'ModularCovers.pair_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverTables
+research/modular-covers/CoverTables.lean:55:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research/modular-covers/CoverTables.lean:63:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research/modular-covers/CoverTables.lean:71:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Building CoverFamilies
+'ModularCovers.strict_or_first_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.triple_below13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.exists_genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverUnbounded
+'ModularCovers.covers_5_11_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_cover_below_q' depends on axioms: [propext, Quot.sound]
+'ModularCovers.no_pair_for_unbounded_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverJoint6_18
+'ModularCovers.mem_jointCandidates6_18_of_shared_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.jointCandidates6_18_count' does not depend on any axioms
+Building CoverJointWitness
+'ModularCovers.jointCandidates6_18_nodup' does not depend on any axioms
+'ModularCovers.candidate_of_cover_with_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.candidate_of_two_properWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.candidate_of_cover_with_two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverJointResultant
+'ModularCovers.dvd_resultant_of_common_value_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.dvd_witness_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.dvd_resultant_of_two_properWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverFiniteUniversal
+'ModularCovers.FiniteUniversal.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.FiniteUniversal.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.finite_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay 11 modules
+replaying CoverFiniteUniversal
+replaying CoverJointResultant
+replaying CoverJointWitness
+replaying CoverJoint6_18
+replaying CoverUnbounded
+replaying CoverFamilies
+replaying CoverTables
+replaying CoverClassification
+replaying CoverBezout
+replaying ModularCovers
+replaying PowerRelations
+PASS CoverFiniteUniversal

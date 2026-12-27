@@ -7,13 +7,12 @@ at most three primes covers the same base, even using other primes.
 A universal set of primes intersects every genuine four-element cover
 over all bases. Minimum refers to cardinality.
 
-**Computer-assisted result.** The minimum is six. The complete list is
+**Lean-verified result.** The minimum is six. The complete list is
 
 - {3, 5, 7, 13, 17, 19}
 - {3, 5, 7, 17, 19, 41}
 
-In fact both sets meet every four-element cover. This is an integer
-computation with a mathematical reduction, without a Lean formalization.
+In fact both sets meet every four-element cover. See [the combined theorem](FourOptimal.lean), [lower bound](FourLower.lean) and [upper bound](FourUpper.lean). Run the [sequential checks](../UPDATE.md) for replay.
 No claim of priority is intended.
 
 ## Why the upper bound is finite
