@@ -6,22 +6,43 @@ b^j + 1 - b^k at every j ≥ 2, with 1 ≤ k < j. A genuine five-prime
 cover is a five-element cover at a base admitting no cover of size
 at most four, even with primes outside the five-element set.
 
-The computational result is **tau(5) = 10**. One minimum universal
+The computational result is **tau(5) = 10**. The unique minimum universal
 set is **{3, 5, 7, 11, 13, 17, 19, 23, 41, 59}**. This set even meets
 all covers of size at most five. The lower bound uses genuine covers.
-Uniqueness remains open here. The five-prime result uses exact Python
-integer arithmetic and has not been formalized in Lean.
+The [paper](../modular-covers/small-modular-covers-proof.pdf) gives
+the proof in Section 12.
 
-## Reproduce the equality
+## Uniqueness
+
+The 95 rows proving the lower bound admit 3,078 transversals of size
+ten. Adding the first 49 rows in `uniqueness.txt` leaves two possibilities.
+The last row, at base 45797007195229290, meets the proposed set only at
+59 and rules out replacing 59 by 29.
+
+The checker verifies all 145 rows and deletes each proposed prime in
+turn from all edges. None of the ten reduced families admits a transversal
+of size at most ten. Hence any such transversal contains the entire set,
+even when the ambient prime universe is unrestricted.
+
+`FiveUnique.lean` proves the finite implication for a Boolean predicate
+on natural numbers. It uses a six-bit sum for 31 support primes and
+`bv_decide` with native evaluation. The Python checker compares the Lean
+support, target and edges against the arithmetic data. The arithmetic
+and upper bound are outside the Lean proof.
+
+## Reproduce the classification
 
 From the repository root with Python 3.10 or later and assertions enabled,
 
 ```sh
+python3 -B research/five-covers/unique.py
+lean -j1 research/five-covers/FiveUnique.lean
+# Optional check of the original 95-row lower bound
 python3 -B research/five-covers/check_ten.py
 python3 -B research/five-covers/universal_ten.py
 ```
 
-The lower checker verifies 37 rows in `strengthened.txt` and 58 more in
+The earlier lower checker verifies 37 rows in `strengthened.txt` and 58 more in
 `additional.txt`. It tests every pair of differences across different
 separating exponents and tracks the powers seen before each exponent.
 It branches on including or excluding a prime, pruning by the sum of

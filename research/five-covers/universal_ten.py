@@ -20,7 +20,7 @@ def check_reserved_prime():
         for k in range(1, j):
             a = powers[j][0] + 1 - powers[k][0]
             b = powers[j][1] - powers[k][1]
-            assert prime_divisors(a*a + a*b + b*b) <= TARGET | {2}
+            assert prime_divisors(a*a + a*b + b*b) <= {2, 3, 7}
 
 
 def candidates():

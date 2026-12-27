@@ -19,8 +19,11 @@ avoiding 3,5,7,17,19 forces **both** 13 and 41.
 For five primes the [computational proof](five-covers/README.md)
 establishes **τ(5) = 10**. The 95 genuine covers rule out size nine.
 The set {3,5,7,11,13,17,19,23,41,59} meets every cover of size at most
-five. The final 16 residue assignments fail at exponent 126. Uniqueness
-and a Lean proof remain open here. This result postdates the v3 archive.
+five. The final 16 residue assignments fail at exponent 126. A further 50 rows give
+[uniqueness](five-covers/unique.py). The [Lean proof](five-covers/FiveUnique.lean)
+checks the finite transversal step using native evaluation. The row arithmetic
+and the universal upper bound use Python. [Manuscript v8](modular-covers/small-modular-covers-proof.pdf)
+includes the result, which postdates the v3 code archive.
 
 ## Interval extensions
 

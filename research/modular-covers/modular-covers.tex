@@ -9,7 +9,7 @@
 \newcommand{\D}{D_{j,k}}
 \title{Small modular covers for prime\\ differences from powers}
 \author{Adam Whiteley}
-\date{21 December 2026 \quad --\quad Version 7}
+\date{27 December 2026 \quad --\quad Version 8}
 \hypersetup{pdftitle={Small modular covers for prime differences from powers},
  pdfauthor={Adam Whiteley},pdfkeywords={prime differences, modular covers, transversals, Lean}}
 \begin{document}
@@ -27,7 +27,9 @@ every such genuine triple. They are $\{3,5,7\}$ and $\{5,7,17\}$,
 and both meet every three-prime cover. The proof combines common-root
 restrictions with finite checks of power residues. The classification
 of genuine triples, the minimum-set theorem and both unboundedness
-results are formalized in Lean~4.
+results are formalized in Lean~4. For genuine five-prime covers,
+a computer-assisted proof gives a unique minimum universal set
+of cardinality ten.
 \end{abstract}
 
 \section{The problem and main results}
@@ -838,6 +840,112 @@ $q$. Omitting any of them would give a two-prime cover.
 Adding multiples of the product of all primes up to $q$ preserves
 the congruences and gives infinitely many such bases.
 \end{proof}
+
+\section{A unique minimum universal set for five primes}\label{sec:fiveprimes}
+
+Call a five-element cover \emph{genuine} if its base admits no cover
+of size at most four. A set of primes is universal for this family
+if it meets every genuine five-element cover, across all bases.
+Write $\tau(5)$ for the least cardinality of such a set.
+
+\begin{theorem}\label{thm:fiveprimes}
+We have $\tau(5)=10$. The unique minimum set is
+\[
+ U=\{3,5,7,11,13,17,19,23,41,59\}.
+\]
+In fact $U$ meets every cover of size at most five.
+\end{theorem}
+
+\begin{proof}
+We give a computer-assisted proof. Write $F_{j,k}(X)=X^j+1-X^k$.
+For the upper bound we allow any prime divisor, including the
+difference itself. Suppose a cover avoids $U$. The differences are
+odd, so we may discard 2. Reserve a prime $q$ serving $j=2$. Thus
+$b^2-b+1\equiv0\pmod q$. Consider the lists
+\[
+ K=(3,4,5,6,7,9,11,12,13,15,17,18,19,21),\qquad
+ L=(23,24,25,33,126).
+\]
+For each $j$ in either list and $1\le k<j$, reduce $F_{j,k}$ modulo
+$X^2-X+1$ to $a+cX$. If $q$ serves this pair, it divides
+$a^2+ac+c^2$, by multiplying $a+cb$ by $a+c(1-b)$ modulo $q$.
+The coefficients of successive powers are obtained from
+$(a,c)\mapsto(-c,a+c)$ starting at $(1,0)$. The resulting norms
+are nonzero and have prime factors only in $\{2,3,7\}$.
+Thus the remaining four slots must serve both lists.
+
+For distinct $j,h$ in $K$ and all allowed $k,t$, factor
+$\lvert\operatorname{Res}(F_{j,k},F_{h,t})\rvert$. All these
+resultants are nonzero. For each prime factor $p$ outside
+$U\cup\{2\}$, enumerate the common roots $x$ modulo $p$.
+Every prime serving two indices of $K$ occurs with its actual
+base residue among these pairs $(p,x)$. Record the set
+\[
+ A(p,x)=\{j\in K\cup L: x^j+1\equiv x^k\pmod p
+                 \text{ for some }1\le k<j\}.
+\]
+We use a single residue for each prime throughout.
+
+To see that all four slots must occur in this enumeration, start
+with $\mathcal D_0=\{\varnothing\}$ and empty families
+$\mathcal D_1,\mathcal D_2,\mathcal D_3$. For each prime $p$ update
+$i=3,2,1$ in descending order, adjoining to $\mathcal D_i$ all
+$B\cup(A(p,x)\cap K)$ with $B\in\mathcal D_{i-1}$ and $x$ a recorded
+root for $p$. The maximum cardinalities in these four families
+are $0,7,11,12$. Adding at most $4-i$ single indices in each case
+still gives fewer than 14. Hence four distinct enumerated primes
+are necessary.
+
+Branch on an uncovered index of $K$, trying every recorded pair
+serving it whose prime has not yet been used. After identifying
+permutations there are 240 assignments covering $K$. The counts
+by first missed index of $L$ are
+\[
+\begin{array}{c|rrrrr}
+ j &23&24&25&33&126\\ \hline
+ \text{assignments}&16&112&48&48&16
+\end{array}
+\]
+This exhausts all assignments and proves universality.
+
+For minimality and uniqueness, the companion supplies 145 rows.
+Each consists of a base $b$, five primes $E$, and five indices.
+Every row satisfies $\max E<b^2-b+1$, ensuring properness.
+For $p\in E$ let $d_p$ be the order of $b$ modulo $p$.
+All these orders exist. With $M=\max d_p$ and $D$ their least
+common multiple, test $2\le j\le M+D$. For $j>M$ the earlier
+powers contain the full subgroup for each prime, so the test
+is periodic with period $D$ thereafter. All rows pass.
+
+At each row the five integers
+$\prod_{1\le k<j}F_{j,k}(b)$, one for each designated $j$, are
+pairwise coprime. Thus no prime, even outside $E$, serves two of
+those indices. This proves genuineness. For example, the row
+\[
+ b=45797007195229290,\quad E=\{43,59,101,103,157\},\quad
+ j\in\{2,3,4,5,6\}
+\]
+rules out replacing 59 by 29 in $U$.
+
+Finally, for each $p\in U$ delete $p$ from every row and test
+whether ten or fewer primes hit all the remaining edges. Restrict
+to their union, since outside primes contribute no hits. Branch
+on including or excluding a prime of maximum frequency. Inclusion
+removes its incident edges and costs one slot. Exclusion removes
+the prime from consideration. A branch fails if an edge becomes
+empty, if a packing of disjoint edges exceeds the remaining budget,
+or if the sum of the largest remaining frequencies within that
+budget is smaller than the number of edges. All ten searches fail.
+Every transversal of size at most ten therefore contains $U$.
+\end{proof}
+
+The \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/main/research/five-covers}{five-prime companion}
+contains \texttt{universal\_ten.py} and \texttt{unique.py} for the two
+computations. In \texttt{FiveUnique.lean}, the theorem
+\texttt{forced} checks the finite transversal implication with
+\texttt{bv\_decide} using native evaluation. The row arithmetic and
+the upper bound are checked in Python. The Lean audit of the
+three-prime results below concerns separate theorems.
 
 \section{Verification scope}
 

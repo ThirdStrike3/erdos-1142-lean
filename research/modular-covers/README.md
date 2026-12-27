@@ -4,9 +4,18 @@ The manuscript is in modular-covers.tex. Compile twice with pdflatex
 to resolve cross-references. The code proves and checks results about
 fixed prime covers. It does not change any finite Erdős #1142 bound.
 
+## Version 8
+
+[Manuscript](small-modular-covers-proof.pdf) · [Five-prime certificates](../five-covers/)
+
+Section 12 proves that the minimum universal set for genuine five-prime
+covers is unique and has size ten. The finite transversal step uses Lean
+with native evaluation. The arithmetic and upper-bound checks use Python.
+The earlier three-prime formalization is unchanged.
+
 ## Version 7
 
-[Corrected paper](small-modular-covers-proof.pdf) · [Correction to v6](ERRATUM.md) · [Lean proofs](CoverOptimalFamilies.lean)
+[Archived v7](https://zenodo.org/records/25494788) · [Correction to v6](ERRATUM.md) · [Lean proofs](CoverOptimalFamilies.lean)
 
 The bound 23 concerns **three-prime covers** avoiding 5 and 7.
 The four-prime cover at base 12725 explains the restriction.
