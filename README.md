@@ -1,6 +1,6 @@
 # Prime differences from powers in bases 2, 3, 4 and 5
 
-[Exact six-prime minimum and counterexample to the triangular conjecture](research/six-covers/README.md) · τ(6) = 22 (computer-assisted, 28 December 2026)
+[All 17 minimum six-prime universal sets and counterexample to the triangular conjecture](research/six-covers/classification.md) · τ(6) = 22 (computer-assisted, 28 December 2026)
 
 [Verified update, 27 December 2026](research/UPDATE.md) · [Findings to check against OEIS](RESULTS.md) · [Research log](RESEARCH_LOG.md) · [GitHub releases](https://github.com/ThirdStrike3/erdos-1142-lean/releases) · [Zenodo versions](https://doi.org/10.5281/zenodo.25106975)
 

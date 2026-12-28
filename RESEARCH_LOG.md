@@ -777,3 +777,19 @@ branching on short transversals and combining two pairs of residue
 masks for hard cases. The local exploratory search in six-work uses
 pool.txt and extra.txt. These can include rows beyond the proof.
 Only the repository certificates define the verified result.
+
+## 2026-12-28 — All 17 minimum universal sets for six primes
+
+[Classification and commands](research/six-covers/classification.md).
+The 1,809 necessary edges have exactly 17 transversals of size 22
+and none smaller. The combined upper certificate proves every one
+works. Their intersection consists of all odd primes through 59.
+Both standard-library checks passed in the checkout. The upper check
+uses 115 exponent pairs and needs a late failure at 20,475. The
+lower check visits 1,607,737 nodes. The first 291 witnesses and the
+shorter proof of the exact value remain independently replayable.
+
+The six-prime priority and triangular question are resolved at
+computer-assisted proof level. Next investigate kernel verification
+and update the manuscript. No six-prime Lean result is implied here.
+No new Zenodo version was published during this work.
