@@ -737,3 +737,26 @@ the modular filters. Both lists remain unchanged.
 The [follow-up ternary proof](Ternary45.lean) extends both classifications
 through 3^45 inclusive. Its generator, replay and axiom evidence are
 recorded in [verification/lean-ternary-45.md](verification/lean-ternary-45.md).
+
+## 2026-12-28 — Six-prime counterexample to the triangular conjecture
+
+[Proof and replay](research/six-covers/README.md). The computer-assisted
+bounds are **16 ≤ τ(6) ≤ 23**. The lower bound exceeds binom(6,2).
+Two standard-library Python checks use 291 five-element edges. One
+replaces the exponent-2 prime by a general CRT argument, the other
+expands to 4,656 explicit genuine covers. The searches exclude all
+transversals of size 15. The upper bound uses seven exponents and
+nonzero pair resultants. No Lean claim for six primes.
+
+Next investigate the gap and uniqueness. In residue sieves reserving
+the exponent-2 prime outside 3 and 7, remember it can also serve j = 4
+modulo 6 starting at 10, as well as j = 2 modulo 6. An exploratory
+20-prime candidate used the wrong restriction and was discarded.
+The original 291 rows suffice for replay. Local exploratory files
+are outside the repository.
+
+The published [code v3](https://zenodo.org/records/25700416) and
+[paper v8](https://zenodo.org/records/25700474) predate this result.
+Both Zenodo SHA-256 manifests and file MD5 metadata checked successfully.
+The five-prime Lean proof uses native evaluation. This audit reran
+Python arithmetic checks for three through five, not Lean.

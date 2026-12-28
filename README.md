@@ -1,5 +1,7 @@
 # Prime differences from powers in bases 2, 3, 4 and 5
 
+[Six-prime bounds and counterexample to the triangular conjecture](research/six-covers/README.md) · 16 ≤ τ(6) ≤ 23 (computer-assisted, 28 December 2026)
+
 [Verified update, 27 December 2026](research/UPDATE.md) · [Findings to check against OEIS](RESULTS.md) · [Research log](RESEARCH_LOG.md) · [GitHub releases](https://github.com/ThirdStrike3/erdos-1142-lean/releases) · [Zenodo versions](https://doi.org/10.5281/zenodo.25106975)
 
 **212,973,348,315 is the next term of both base 4 sequences.** It is A100348(101) and A067528(103). [Lean checks all 18 prime differences](Base4Witness.lean) and [excludes every other addition through 4^19](Base4To19.lean). The previous last listed term was 5,833,497.
