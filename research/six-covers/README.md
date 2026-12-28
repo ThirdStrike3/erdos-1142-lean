@@ -1,126 +1,113 @@
-# Six-prime covers and a counterexample to the triangular conjecture
+# Exact minimum for six-prime covers
 
-**16 ≤ τ(6) ≤ 23.** In particular τ(6) exceeds binom(6,2) = 15.
-These are computer-assisted bounds. The exact value and the optimal sets
-remain open. No Lean verification is claimed for this directory.
+**τ(6) = 22.** One minimum universal set is
 
-For an integer b ≥ 2, a prime serves j ≥ 2 when it properly divides
-D(j,k) = b^j + 1 − b^k for some 1 ≤ k < j. A cover serves every j.
-A genuine six-prime cover has six distinct members and its base admits
-no smaller cover, even using other primes. A universal set must meet
-every such cover across all bases.
+    3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 73 79 101 113
+
+This disproves the proposed formula τ(m) = binom(m,2), which predicts
+15 at m = 6. The result is computer-assisted. The checks below are
+standard-library Python, with no Lean claim. Uniqueness is a separate
+question. The [initial certificate](initial.md) proves 16 ≤ τ(6) ≤ 23
+and gives a shorter independent route to the counterexample.
+
+We require a prime to divide b^j + 1 − b^k properly for some
+1 ≤ k < j at each j ≥ 2. A genuine six-prime cover admits no smaller
+cover at that base b ≥ 2, even with primes outside the six.
+Universality means meeting all genuine covers over all bases.
 
 ## Reproduce from the repository root
 
-Use standard Python 3.10+ with assertions enabled.
+Use Python 3.10+ with assertions enabled.
 
 ~~~sh
-python -B research/six-covers/upper_six.py
-python -B research/six-covers/lower_six.py research/six-covers/witnesses.txt 15
-python -B research/six-covers/independent.py 15
+python -B research/six-covers/upper22.py
+python -B research/six-covers/strengthened.py
 ~~~
 
-The lower checks use the same input data and different proofs of the
-reduction to five-element edges. Neither requires the discovery search,
-a SAT solver, a network connection or any third-party library.
+## Upper bound for all covers of size at most six
 
-## Upper bound
+Suppose a cover avoids the displayed set. Reserve a prime dividing
+b²−b+1 for exponent 2. Modulo this prime the powers cycle with order six.
+For j from 3 to 180 discard the classes 2 and 4 modulo 6, except keep
+4 itself. For every remaining j and every k the checker reduces the
+trinomial modulo X²−X+1. The norm of the remainder is nonzero and
+has no prime factors outside 2, 3, 7. Thus the reserved prime cannot
+help on these tests. The prime 2 never divides any difference.
 
-Assign one witnessing prime to each j in {2,3,4,5,6,7,9}. Some prime
-serves two of them if there are at most six primes. For each pair and
-each choice of the two inner exponents, the checker evaluates the
-Sylvester determinant of the two trinomials by exact integer elimination.
-It verifies nonvanishing, factors by trial division and scans common
-roots modulo the prime factors. A common root makes the determinant
-zero modulo that prime. The union is precisely
+For s slots left, choose s+1 distinct outstanding tests. Two must use
+the same prime. For every such pair j,h and every k,t in range, verify
+that the integer Sylvester determinant is nonzero and factor it by
+trial division. Any simultaneous witness prime divides this resultant.
+For each permitted prime factor compute the polynomial gcd over the
+prime field and find all its roots by solving a linear equation or
+by exhaustive enumeration. For each root record the set of tests it
+serves, allowing divisibility alone. This relaxation includes every
+proper-divisor witness. Merge identical sets only for the same prime.
 
-    3 5 7 11 13 17 19 23 29 31 37 41 47 53 59 61 67 71 73 79 103 167 197
+Branch over these options, discarding primes already used. Subtract
+all tests served and reduce s by one. The chosen indices are checked
+at every step. The preference list avoids expensive pairs, and the
+fallback skips 30 when 6 is present because of a zero resultant.
+Every visited pair is checked independently of this heuristic.
 
-This argument allows arbitrary bases and needs no minimality hypothesis.
+All 232,508 leaves at zero slots still have a missing exponent. Counts
+at 5, 4, 3, 2, 1 slots are 1, 5, 65, 1,263, 21,792 respectively.
+There are 77 distinct exponent pairs. No bound on the primes in an
+unknown cover is imposed.
 
-## Genuine witnesses
+## Lower bound for genuine covers
 
-Each of the 291 lines in witnesses.txt gives b, six primes and six
-separating exponents. The checkers verify primality and that every
-prime is below b²−b+1, a lower bound for all the differences. They
-test all j from 2 through the largest prime by modular arithmetic.
+The [initial proof](initial.md) explains the primitive-root tail test,
+the six pairwise coprime products and the replacement lemma. We use
+that lemma here. In particular the exponent-2 prime can be removed
+from a row when it exceeds 7. Any proposed finite universal set missing
+the remaining primes can be avoided by choosing a new anchor outside it.
 
-For the tail, two primes p and q have b as a primitive root and
-different 2-adic valuations of p−1 and q−1. For j above the largest
-prime all nonzero residues modulo p have appeared among earlier powers.
-Failure at p requires b^j = −1 modulo p, or j = (p−1)/2 modulo p−1.
-This forces v₂(j) = v₂(p−1)−1. Failure at both primes is impossible.
-The second checker directly tests incompatibility of the two congruences.
+The first 291 numerical rows are in witnesses.txt. The next 1,079 are
+in extended.txt. Each gives the base, six primes and six separating
+exponents. Of these 1,370 rows, 233 retain the prime 3 at exponent 2
+and 23 retain 7. The other 1,114 give five-element edges.
 
-For each separating j form P_j(b), the product of D(j,k) over all k.
-The six products are pairwise coprime, so any cover requires at least
-six different primes. This rules out all smaller covers, irrespective
-of which primes were used to find the row.
+### Eight further CRT rows
 
-## Why a universal set of size at most 15 must hit each five-element edge
+Each line of residues.txt gives five pairs (prime, residue). Use the
+six separating indices 2, 3, 6, 18, 54, 162. The checker crt.py proves
+that trinomials from distinct indices are coprime over the rationals.
+It checks polynomial gcds modulo 2 and, when necessary, one of the
+primes 1009, 1013, 1019. A common monic factor over the rationals
+would give a common monic integer factor and survive every reduction.
 
-Delete the prime serving j = 2 from each row. There is exactly one
-such prime by separation. In all rows it exceeds 7. The other five
-primes form the edge. Here are two ways to justify this deletion.
+Fix any proposed finite transversal missing the five primes. Take a
+prime q outside the transversal, the five primes, all primes through 7
+and all cross-resultant factors, with a root of X²−X+1. Such a q is
+obtained by taking a prime divisor of N²−N+1 with N a large multiple
+of all excluded primes. Impose that root modulo q, impose the five
+given residues, and impose zero at every other cross-resultant prime.
+CRT permits arbitrarily large positive bases.
 
-### Finite proof
+The new anchor serves precisely 2,8,14,... and 10,16,22,... by the
+six-power cycle. In particular it serves just 2 among the separating
+indices. Each given residue serves exactly one separating index and
+their union with the anchor covers the initial segment through the
+larger of 162 and the five primes. Two primitive roots at primes with
+different 2-adic valuations of p−1 cover the entire remaining tail.
+A large lift ensures properness. A prime shared by two separating
+products would divide a cross-resultant and cannot occur at any of
+the imposed residues. This proves genuineness and forces each of
+these five-element edges.
 
-For each edge the independent checker constructs 16 covers with
-different sixth primes q > 199. It preserves the five residues, adds
-a root of X²−X+1 modulo q, and sets unused small-prime residues to
-zero by CRT. It rechecks the full genuine-cover conditions above for
-each successful base, discarding failures. Thus 4,656 genuine covers
-suffice. A set of size at most 15 missing an edge would have to
-contain all 16 distinct replacements for that edge.
+### Excluding every set of size at most 21
 
-### General replacement lemma
+There are 1,378 distinct edges on 51 primes. Intersect any proposed
+transversal with this finite support. The checker maintains bit sets
+of uncovered rows grouped by their remaining number of available
+vertices. An empty residual edge is impossible to hit. A singleton
+forces its vertex. Next greedily pack disjoint residual edges, choosing
+short edges first. Each packed edge requires a different selection.
 
-For any row as above with b ≥ 4 and anchor p > 7 serving exponent 2,
-every finite universal set meets the edge. This argument also applies
-with other cover sizes if the number of separating indices equals
-the size and includes 2.
-
-First, trinomials belonging to different separating indices have
-nonzero resultant. Otherwise they share a monic positive-degree
-integer factor by Gauss's lemma. All its roots have modulus at most
-2 by the monic root bound, so its absolute value at b is at least
-(b−2) to its degree, contradicting coprimality.
-
-Choose N divisible by 6, all primes dividing these finitely many
-resultants, all original primes and every member of a proposed finite
-universal set. Take N ≥ 6 and any prime q dividing N²−N+1. It lies
-outside the excluded primes. Preserve the five other residues, impose
-N modulo q, and impose zero at all resultant primes outside the five.
-Take an arbitrarily large positive CRT lift. No prime can now divide
-two separating products. Indeed any such prime divides a resultant,
-and its preserved or zero residue rules this out.
-
-For any root x of X²−X+1 modulo a prime greater than 7, the powers
-repeat with period six. In the basis 1,X they cycle through
-1, X, X−1, −1, −X, 1−X. The norm of each possible difference
-X^j+1−X^k is either zero or has prime divisors only among 2,3,7
-(by substitution in a²+ab+b²). In the latter case the difference
-cannot vanish at x. Thus the entire divisibility pattern is identical
-for the old and new anchor, including the restriction k < j. The
-large lift ensures properness. This gives a genuine cover whose
-anchor avoids the proposed set.
-
-## Exact finite decision
-
-The 291 distinct edges have 43 vertices. Intersecting a proposed
-transversal with this support never loses an edge. The first checker
-branches on including or excluding a most frequent remaining vertex.
-It prunes when even the sum of the largest remaining degrees is too
-small, a residual edge is empty, or a greedy disjoint packing exceeds
-the remaining budget. It visits 297,465 nodes.
-
-The second branches on the first selected member of a residual edge
-and excludes earlier members in subsequent branches. Its disjoint
-packing bound uses only still-available vertices. It visits 2,747,512
-nodes. Neither tree admits a transversal of size at most 15.
-
-The rows were found by choosing residues independently, covering the
-first missing exponent, checking the primitive-root tail and lifting
-by CRT. Short transversals of the accumulated edges supplied avoidance
-sets for subsequent searches. The prime cutoff 199 concerns discovery
-only. There is no cutoff on the universal sets excluded by the proof.
+Otherwise branch on a most frequent available prime. Inclusion removes
+all incident rows and costs one unit. Exclusion moves each incident
+row down one size class. The search checks that it never reaches an
+empty family within budget. It visits 1,207,159 nodes. This proves the
+lower bound for arbitrary prime sets. No choice made in the discovery
+search is a hypothesis of the certificate.

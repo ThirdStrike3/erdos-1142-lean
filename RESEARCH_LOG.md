@@ -760,3 +760,20 @@ The published [code v3](https://zenodo.org/records/25700416) and
 Both Zenodo SHA-256 manifests and file MD5 metadata checked successfully.
 The five-prime Lean proof uses native evaluation. This audit reran
 Python arithmetic checks for three through five, not Lean.
+
+## 2026-12-28 — Exact six-prime minimum
+
+[Exact proof and replay](research/six-covers/README.md). **τ(6) = 22.**
+The upper proof uses 77 pairs of exponents with a choice of s+1
+remaining tests at each stage. Reserving the exponent-2 prime discards
+both classes 2 and 4 modulo 6 after exponent 4. The lower bound uses
+1,378 distinct edges on 51 primes including eight CRT rows with
+separating indices through 162. The Python verification is separate
+from the earlier Lean work. The next question is uniqueness. Preserve
+the initial 291 rows as a standalone counterexample.
+
+Discovery used CRT lifts with different primitive-root valuations,
+branching on short transversals and combining two pairs of residue
+masks for hard cases. The local exploratory search in six-work uses
+pool.txt and extra.txt. These can include rows beyond the proof.
+Only the repository certificates define the verified result.
