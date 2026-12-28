@@ -136,13 +136,17 @@ private def readRows (s : String) : List (Nat × List Nat × List Nat) :=
     | b :: data => some (b, data.take 5, data.drop 5)
     | [] => none
 
-private def rows :=
+private def parsedRows :=
   readRows (include_str "strengthened.txt") ++
   readRows (include_str "additional.txt") ++
   readRows (include_str "uniqueness.txt")
 
+open Lean Elab Tactic in
+private def rows : List (Nat × List Nat × List Nat) := by
+  run_tac closeMainGoal `rows (toExpr parsedRows)
+
 theorem all_genuine : ∀ ps ∈ edges, ∃ b, GenuineFive b ps := by
-  have same : rows.map (fun r => r.2.1) = edges := by native_decide
+  have same : rows.map (fun r => r.2.1) = edges := by decide +kernel
   have valid : rows.all (fun r => validRow r.1 r.2.1 r.2.2) = true := by native_decide
   intro ps h
   rw [← same] at h

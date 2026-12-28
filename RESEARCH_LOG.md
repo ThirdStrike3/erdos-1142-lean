@@ -793,3 +793,14 @@ The six-prime priority and triangular question are resolved at
 computer-assisted proof level. Next investigate kernel verification
 and update the manuscript. No six-prime Lean result is implied here.
 No new Zenodo version was published during this work.
+
+## 2026-12-28 — Five-prime kernel checks
+
+Three finite checks moved from native evaluation to kernel reduction.
+See the [trust accounting](research/five-covers/README.md). A direct
+kernel primality attempt used nearly 7 GB and was stopped. The new
+factorial gcd proof passed for all 344 entries. The sparse-pattern and
+row-projection checks also passed. The final axiom report has six
+native dependencies, down from nine. All ten compiled modules passed
+leanchecker on Windows with Lean 4.30.0 and one Lean worker.
+The six-prime classification remains a separate computer-assisted proof.

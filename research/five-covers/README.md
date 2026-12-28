@@ -46,6 +46,28 @@ uses Lean's native evaluator for the large finite checks, including
 not independently recompute native evaluation axioms. The Python
 calculations below offer a separate check.
 
+### Kernel checks added on 28 December
+
+Three former native checks now use the kernel. The elaborator quotes
+the candidate primes, patterns and witness rows as literal lists.
+The kernel checks the mathematical statements about those lists.
+The quoting step supplies data and does not assert any theorem about
+the parser. In particular the edge projection is checked against the
+separately stated 145 edges. The sparse-pattern existence test also
+uses kernel reduction.
+
+For the 344 candidate primes the checker verifies 2, 3 and 5 separately.
+For each other candidate p it checks p ≥ 2, p < (n+1)² and gcd(p,n!) = 1,
+with n chosen from 5, 25 and 500. A divisor from 2 through floor(sqrt p)
+would divide n! and contradict the gcd. The axiom report for
+primes_checked contains only propext, Classical.choice and Quot.sound.
+
+The final theorem's native dependencies fell from nine to six.
+These are the two Bézout table checks, the dense residue check, the
+four-slot pattern exclusion, the witness arithmetic and the Boolean
+uniqueness circuit. The ten modules passed leanchecker with the pinned
+Windows Lean 4.30.0. No kernel-only claim is made for the final theorem.
+
 ### Why the Lean upper bound uses fewer exponent pairs
 
 [FiveTables.lean](FiveTables.lean) checks integer polynomial identities

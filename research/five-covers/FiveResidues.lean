@@ -12,7 +12,7 @@ private theorem sparse (b p : Nat)
     (h : ∀ i ∈ early, ∀ j ∈ early, Hit b p i → Hit b p j → i = j) :
     ∃ m ∈ patterns, Fits b p m := by
   have rows : ∀ i ∈ early, ∃ m ∈ patterns, ∀ j ∈ tests,
-      j ∉ early ∨ j = i → m.testBit j = true := by native_decide
+      j ∉ early ∨ j = i → m.testBit j = true := by decide +kernel
   obtain ⟨i, hi, pick⟩ : ∃ i ∈ early, ∀ j ∈ early, Hit b p j → j = i := by
     by_cases a : ∃ i ∈ early, Hit b p i
     · obtain ⟨i,hi,hit⟩ := a
