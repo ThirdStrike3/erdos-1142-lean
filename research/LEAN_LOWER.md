@@ -3,7 +3,7 @@
 Run from the repository root with the pinned Lean 4.30.0 toolchain and Mathlib dependencies.
 
 ```
-lake env python research/replay.py SixNecessary EighteenLower
+lake env python research/replay.py SixNecessary EighteenOptimal
 ```
 
 For a faster search, set the environment variable `LEAN_FAST_SEARCH=1`. In PowerShell use `$env:LEAN_FAST_SEARCH='1'` before running the command. This optional path compiles [TransversalCore.lean](six-covers/TransversalCore.lean) via Lean and leanc into a temporary shared library for the two finite searches. It uses the same proof statements, algorithm and native evaluation trust assumption. The compiled path was tested on Windows.
@@ -30,9 +30,15 @@ These two results depend on five native evaluations. Two verify the numerical ro
 
 ## Minimum number of test exponents
 
-[EighteenLower.lean](uniform-tests/EighteenLower.lean) proves `ModularCovers.TestBound.eighteen_le`. Every fixed finite set of exponents sufficient for all bases and sets of at most three primes has size at least 18. The Boolean parameter chooses weak or proper divisibility. The proof allows any exponents, including redundant indices below 2. The matching upper bound and endpoint tradeoff are [computer-assisted](uniform-tests/README.md).
+[EighteenLower.lean](uniform-tests/EighteenLower.lean) proves `ModularCovers.TestBound.eighteen_le`. Every fixed finite set of exponents sufficient for all bases and sets of at most three primes has size at least 18. The Boolean parameter chooses weak or proper divisibility. The proof allows any exponents, including redundant indices below 2. The matching upper bound is also formalized. The [endpoint tradeoff](uniform-tests/README.md) remains Python-assisted.
 
 Each of 18 explicit bases with its own list of primes fails at a specified index. For any two examples, every exponent at least 2 succeeds for at least one of them. Each sufficient test must therefore contain a different failure for each example. The proof checks all 153 pairs by kernel reduction. Its only reported axioms are propext, Classical.choice and Quot.sound.
+
+[EighteenOptimal.lean](uniform-tests/EighteenOptimal.lean) proves `ModularCovers.TestBound.optimal` for both service conventions. The sufficient set is {2, 3, 4, 5, 6, 7, 9, 11, 13, 15, 18, 21, 30, 33, 78, 99, 13833, 1876875}. The combined theorem has two native evaluation dependencies, both on the sufficiency side.
+
+* [TripleJoint.lean](uniform-tests/TripleJoint.lean) verifies integer identities, the prime lists and all possible residue pairs for each of 14 joint tests. Run `python -B research/uniform-tests/generate_triple.py` to check the supplied data.
+* [TripleCases.lean](uniform-tests/TripleCases.lean) checks the finite cases. The probe for a large exponent can conservatively accept a hit when no period was verified. Only a proved miss can reject a case. For surviving cases the periodic argument must establish coverage at every exponent from 10 onward.
+* [TripleProof.lean](uniform-tests/TripleProof.lean) connects those checks to any three primes. A second prime must handle two of three anchor misses. If the first two primes leave any relevant gap, the remaining prime must handle two specified misses. All primes relied on after 9 have already divided a difference through 9. Strict growth then makes any later witness proper. Exponent 8 follows directly from the anchor.
 
 ## Shared periodic argument
 

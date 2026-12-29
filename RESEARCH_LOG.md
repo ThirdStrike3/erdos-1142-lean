@@ -846,3 +846,7 @@ Updated the review draft to separate the general theory from applications, intro
 ## 2026-12-29 - full lower bound and exhaustive list in Lean
 
 Clean 22-module build and leanchecker replay passed for SixNecessary, with LEAN_FAST_SEARCH=1. Six.twenty_two_le proves every universal set has at least 22 elements. Six.necessary proves any such set of size at most 22 equals a row of sets.txt. Five native checks are disclosed in research/LEAN_LOWER.md. Six.answer_spec checks 17 distinct prime sets of size 22 by kernel reduction. The eight extra rows use 14036 high-degree polynomial reductions checked within Lean. No shared library is committed. The Python upper bound for each of the 17 candidates remains to be formalized. The other priority is matching EighteenLower with the sufficient 18 tests.
+
+## 2026-12-29 - optimal 18-test theorem formalized
+
+Clean 15-module build and leanchecker replay passed for EighteenOptimal. The theorem ModularCovers.TestBound.optimal holds for either proper or weak service at every base and every set of at most three primes. The lower proof uses only standard axioms. The upper proof uses two native checks, verifying joint-root tables for 14 pairs and the finite branches. The 45401-byte certificate was regenerated and compared exactly. The minimum possible endpoints at budgets 18, 19 and 20 remain Python-assisted. Next address the universal upper bounds for the 17 six-prime candidates.

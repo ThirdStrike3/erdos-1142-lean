@@ -1,6 +1,6 @@
 # Prime differences from powers in bases 2, 3, 4 and 5
 
-[Lean lower bounds](research/LEAN_LOWER.md) for six-prime universal sets and three-prime test exponents. Lean proves the full lower bound 22 and exhaustiveness of the 17 candidates with five native checks. The 18-test lower bound is kernel-checked.
+[Lean lower bounds](research/LEAN_LOWER.md) for six-prime universal sets and three-prime test exponents. Lean proves the full lower bound 22 and exhaustiveness of the 17 candidates with five native checks. Lean proves 18 tests are necessary and sufficient. Its lower bound is kernel-checked and sufficiency uses two native checks.
 
 [Uniform tests, sharp triple cutoff 4125 and densities](research/uniform-tests/README.md) (review draft, 29 December 2026)
 
