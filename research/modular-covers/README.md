@@ -6,7 +6,7 @@ fixed prime covers. It does not change any finite Erdős #1142 bound.
 
 ## Version 8
 
-[Manuscript](small-modular-covers-proof.pdf) · [Five-prime certificates](../five-covers/)
+[Archived v8](https://doi.org/10.5281/zenodo.25700474) · [Manuscript](small-modular-covers-proof.pdf) · [Five-prime certificates](../five-covers/)
 
 Section 12 proves that the minimum universal set for genuine five-prime
 covers is unique and has size ten. The [Lean proof](../five-covers/FiveOptimal.lean)

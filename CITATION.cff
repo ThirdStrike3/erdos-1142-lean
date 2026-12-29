@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the versioned software DOI for the snapshot you used. For paper results, use the separate paper records in the README."
+title: "Prime differences from powers in bases 2, 3, 4 and 5"
+type: software
+authors:
+  - family-names: Whiteley
+    given-names: Adam
+repository-code: "https://github.com/ThirdStrike3/erdos-1142-lean"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25106975"
+    description: "All versions of the software archive"

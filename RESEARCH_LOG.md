@@ -870,3 +870,9 @@ Pinned the computational companion to 95dca52. The 15-page review PDF builds wit
 The abstract now states the sharp cutoff, minimum test count and size of the six-prime minimizers. It and Theorem 3 flag native evaluation. Section 1 restricts padding to sigma. The proof of Theorem 11 now supplies the two-prime classification used to compute d(C2). Checked the two pair patterns over all 105 residues through index 18 (prefix and full period), recovering exactly 22 residues.
 
 Reran upper_all.py for all 17 sets and inspected the failures set. The eight distinct late misses were 351, 477, 697, 897, 924, 2856, 6732, 20475. Section 6 lists them. Section 8 distinguishes Python leaf continuation from Lean's conservative credit above 599 and explains the recursive imports. No proof sources changed. The 15-page review draft still awaits the author's independent check.
+
+## 2026-12-29 - uniform tests v1 archived and GitHub releases aligned
+
+[Zenodo v1](https://doi.org/10.5281/zenodo.25770728) is a separate review preprint with [concept DOI](https://doi.org/10.5281/zenodo.25770727). It references paper v8 and software v3. The [GitHub prerelease](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/uniform-tests-v1) is pinned to 6b5c68aa4536be06306c07c08d251f6932e6714d. The PDF, ZIP and SHA256SUMS.txt matched the local files on both services. The draft awaits independent author review.
+
+Mirrored [paper v8](https://doi.org/10.5281/zenodo.25700474) at tag modular-covers-paper-v8 on 21761c4 and checked all three asset hashes. Kept [software v3](https://doi.org/10.5281/zenodo.25700416) as the latest stable GitHub release. Its notes now distinguish the historical five-prime bounds from the subsequent exact result. The root citation file identifies the software series. See the README for the separate paper DOIs.

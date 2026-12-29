@@ -1,8 +1,16 @@
 # Prime differences from powers in bases 2, 3, 4 and 5
 
-[Lean proofs and replay instructions](research/LEAN_LOWER.md) · Both six-prime minima equal 22 with exactly the same 17 minimizers. Each classification uses seven native checks. For triples, 18 tests are necessary and sufficient. The lower bound uses kernel reduction and sufficiency uses two native checks.
+## Papers and software
 
-[Uniform tests, sharp triple cutoff 4125 and densities](research/uniform-tests/README.md) (review draft, 29 December 2026)
+| Work | Download and cite | Verification |
+| --- | --- | --- |
+| Uniform finite tests for modular covers of prime differences · v1, review draft | [Zenodo v1](https://doi.org/10.5281/zenodo.25770728) · [PDF and source](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/uniform-tests-v1) | [Lean replay](research/LEAN_LOWER.md) · [Python checks](research/uniform-tests/README.md) |
+| Small modular covers for prime differences from powers · v8 | [Zenodo v8](https://doi.org/10.5281/zenodo.25700474) · [GitHub mirror](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/modular-covers-paper-v8) | [Three- to five-prime results](research/modular-covers/README.md) |
+| Prime differences in bases 2–5 · code v3 | [Zenodo v3](https://doi.org/10.5281/zenodo.25700416) · [GitHub release](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/prime-differences-v3) | [Scope of this snapshot](research/UPDATE.md) |
+
+The uniform tests paper is a separate follow-up. It gives the sharp consecutive cutoff 4125 for triples and proves that 18 freely chosen tests suffice and are necessary. Both six-prime minima equal 22 with the same 17 minimizers. Each Lean classification uses seven native checks. The 18-test lower bound uses kernel reduction and sufficiency uses two native checks.
+
+## Sequence results and research notes
 
 [Two more A067530 terms](verification/factorial/README.md) · 352028148883 and 850717265263, with Lean membership proofs and two searches through 16!.
 
