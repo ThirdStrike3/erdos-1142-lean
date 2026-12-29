@@ -1,5 +1,27 @@
 # Results and OEIS reporting status
 
+## Reporting review on 29 December 2026
+
+The 15 entries cited below were checked against the
+[OEIS data mirror](https://github.com/oeis/oeisdata/tree/60567c3605c2f31af858d85360bd6401a7f0112d/seq).
+Pending drafts are outside that comparison.
+
+* **A067530** has 35 listed terms. Two further terms are
+  **a(36) = 352028148883 and a(37) = 850717265263**.
+  [Membership proofs and both searches](verification/factorial/README.md)
+  give exactly 37 terms through 16! numerically. The Lean proofs
+  establish membership only. No OEIS submission has been made here.
+* A067526 now credits Adam Whiteley with the bound through 2^116.
+  The earlier draft note below is historical. The stronger formal and
+  numerical endpoints in the [research update](research/UPDATE.md)
+  remain beyond the entry. A039669 still records Alekseyev's 2^120.
+* The base-4 term 212973348315 remains absent from A067528 and
+  A100348. The base-3 and base-5 bounds and the counting identities
+  in the earlier table remain candidates for reporting.
+
+## Earlier register
+
+
 See the [27 December update](research/UPDATE.md) for later verified endpoints. The tables below record the earlier comparison with OEIS.
 
 This register covers four bases and related counting sequences. A strict term has every eligible difference prime. A relaxed term may also have a difference of 1. In both cases we take n > b and positive k with b^k < n. All project endpoints below are inclusive. A last observed term need not be the final term.
@@ -66,7 +88,7 @@ factorial residues. Near that endpoint there are eleven eligible factorials,
 from $2!$ to $12!$. Modulo 2, 3 and 5 the only allowed classes are 1, 1 and 3,
 respectively, so every candidate there is 13 modulo 30. Unlike positive powers
 modulo an odd prime, factorials eventually strike residue zero as well.
-Any larger search needs its own coverage and residual checks.
+The [factorial verification](verification/factorial/) now supplies those checks.
 
 [A397305](https://github.com/oeis/oeisdata/blob/44796b6a021f8a455bdb1e726f06fd8086ba366f/seq/A397/A397305.seq)
 is the all-composite counterpart of A039669. For $n>2$, membership is equivalent

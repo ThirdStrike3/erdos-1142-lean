@@ -804,3 +804,13 @@ row-projection checks also passed. The final axiom report has six
 native dependencies, down from nine. All ten compiled modules passed
 leanchecker on Windows with Lean 4.30.0 and one Lean worker.
 The six-prime classification remains a separate computer-assisted proof.
+
+## 2026-12-29 — Factorial prime differences
+
+[Two new A067530 terms relative to the mirror](verification/factorial/README.md).
+Python and C# independently enumerate 37 terms from 3 through 16!.
+The last two are 352028148883 and 850717265263. Both membership
+theorems passed compilation and leanchecker with the three standard
+axioms only. Index and exclusion claims are numerical. The 15 entries
+in RESULTS.md were checked against OEIS mirror 60567c3605c2f31af858d85360bd6401a7f0112d.
+No direct submission. The proposed b-file is included for review.
