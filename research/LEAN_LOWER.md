@@ -3,7 +3,7 @@
 Run from the repository root with the pinned Lean 4.30.0 toolchain and Mathlib dependencies.
 
 ```
-lake env python research/replay.py SixDirect EighteenLower
+lake env python research/replay.py SixDirect EighteenLower SixProjected
 ```
 
 The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
@@ -25,3 +25,9 @@ Each of 18 explicit bases with its own list of primes fails at a specified index
 ## Shared periodic argument
 
 [PeriodicSlots.lean](modular-covers/PeriodicSlots.lean) treats a slot as its own residue and modulus. Two slots may use different bases at the same modulus. A verified period gives the complete list of possible inner powers beyond a checked prefix. If every slot misses a later index, that index determines one bad residue per slot. These residues must agree pairwise modulo the gcd of their periods. The checker rules out every such branch. It needs only necessity of the compatibility conditions, so no construction of simultaneous CRT solutions is involved.
+
+## Anchor replacement and projection
+
+A separate clean 14-module replay passed for SixProjected. The general [pattern](modular-covers/AnchorPattern.lean), [lifting](six-covers/AnchorLift.lean) and [replacement](six-covers/SixReplacement.lean) lemmas use only standard axioms. Given a uniform bound on primes that can serve two separating indices, preserve the original base at every prime through that bound. Choose a new anchor above both that bound and the proposed finite universal set. No new common divisor can then spoil separation.
+
+[SixProjected.lean](six-covers/SixProjected.lean) proves every bounded universal set meets the 1,801 projected edges. It removes the anchor in 1,457 rows. Its two native checks are the original numerical rows and the projection data, including 4,914 integer identities for 87 pairs. Each pair uses the same verified pool of 313 primes through 20,593. Reproduce the certificate from the repository root with `python -B research/six-covers/generate_joint.py`. The eight extra CRT rows and the larger hitting-set search are separate from this theorem.

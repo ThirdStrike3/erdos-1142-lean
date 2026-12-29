@@ -832,3 +832,7 @@ Resolved the open question in the preceding entry. For up to three primes the mi
 ## 2026-12-29 - two distinct Lean lower bounds
 
 [Build guide and scope](research/LEAN_LOWER.md). The clean seven-module build and leanchecker replay passed for SixDirect and EighteenLower. Six.eighteen_le proves the six-prime universal-set lower bound 18 using the 1801 unmodified rows and two native evaluations. This refutes the triangular prediction in Lean. TestBound.eighteen_le proves the lower bound of 18 arbitrary test exponents for up to three primes, weak or proper, with only propext, Classical.choice and Quot.sound. The shared periodic checker prunes incompatible failures by gcd. Still to formalize are the strengthened six-prime edges, their full search, the universal upper bounds and the sufficient 18-test construction.
+
+## 2026-12-29 - anchor transfer and projected six-prime edges
+
+SixProjected passed a clean 14-module build and leanchecker replay. The unrestricted anchor pattern and conditional replacement lemmas use only standard axioms. Two native checks suffice for projected_hits on all 1801 numerical rows. The certificate generator reproduced joint.txt exactly. Next address the eight CRT-only rows with separating indices through 162, then the classification search and upper bounds. See research/LEAN_LOWER.md.

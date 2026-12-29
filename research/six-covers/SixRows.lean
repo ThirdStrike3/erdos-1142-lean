@@ -108,6 +108,14 @@ def edges := rows.map fun r => r.2.1
 theorem verified : rows.length = 1801 ∧
     rows.all (fun r => validRow r.1 r.2.1 r.2.2) = true := by native_decide
 
+theorem row_facts {r : Nat × List Nat × List Nat} (hr : r ∈ rows) :
+    GenuineSix r.1 r.2.1 ∧ r.2.2.length = 6 ∧ (∀ j ∈ r.2.2, 2 ≤ j) ∧
+      (r.2.2.map (productAt r.1)).Pairwise (fun x y => Nat.gcd x y = 1) := by
+  have v := List.all_eq_true.mp verified.2 r hr
+  refine ⟨certify v,?_⟩
+  simp only [validRow,Bool.and_eq_true,decide_eq_true_eq] at v
+  exact v.1.2.2.2.2
+
 theorem all_genuine : ∀ ps ∈ edges, ∃ b, GenuineSix b ps := by
   intro ps h
   obtain ⟨r,hr,rfl⟩ := List.mem_map.mp h
