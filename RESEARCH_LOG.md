@@ -836,3 +836,9 @@ Resolved the open question in the preceding entry. For up to three primes the mi
 ## 2026-12-29 - anchor transfer and projected six-prime edges
 
 SixProjected passed a clean 14-module build and leanchecker replay. The unrestricted anchor pattern and conditional replacement lemmas use only standard axioms. Two native checks suffice for projected_hits on all 1801 numerical rows. The certificate generator reproduced joint.txt exactly. Next address the eight CRT-only rows with separating indices through 162, then the classification search and upper bounds. See research/LEAN_LOWER.md.
+
+## 2026-12-29 - first-failure theorem and manuscript review
+
+Using the least missing index gives exactly the set of possible first failures, simultaneously for proper and weak service. The reverse inclusion uses CRT with fresh polynomial-root primes avoiding cross-resultants at the desired failure. tree.py reproduces all 26 indices for triples independently of the specialized branching (the two use shared resultant routines). States for one, two and three slots number 2, 14 and 1818. Replayed both classification commands on CPython 3.14.7. There are 11541 resultants with absolute maximum 2983787 and largest prime factor 1385429. The two runs took about 36 s for the lower and 26 s for the upper check. These times are illustrative.
+
+Updated the review draft to separate the general theory from applications, introduce the 105 problem, work a two-slot example and describe the current Lean scope. Verified the earlier archive contents and pinned the new computation to da802ca. The PDF was typeset and visually checked. The author still needs to review the proofs and disclosure before any submission.

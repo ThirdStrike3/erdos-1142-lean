@@ -2,11 +2,16 @@
 
 [Manuscript source](uniform-tests.tex) for author review. This is a separate follow-up to [version 8](https://zenodo.org/records/25700474). Compile with Tectonic or run pdfLaTeX twice. The general theorems are paper proofs. The [six-prime result](../six-covers/classification.md) and the sharp triple upper bound are computer-assisted.
 
+## Exact first failures
+
+Theorem 1 now computes all first failures for each size bound. Query the least missing exponent and discard inconsistent fixed residues. Each surviving query is realizable by avoiding the finitely many bad resultant primes when choosing the remaining slots. The maximum query is already sharp, since every constrained prime divides an earlier difference. For three slots the general implementation visits 1,818 states and recovers the same 26 first failures as the specialized argument. The largest prime fixed by the tree is 131479, whereas the sharp exponent bound is 4125.
+
 ## Reproduction
 
 Run sequentially from the repository root with Python 3.10 or newer and assertions enabled.
 
 ```
+python -B research/uniform-tests/tree.py
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
 python -B research/uniform-tests/minimum.py
@@ -33,7 +38,7 @@ For a given base and prime set of size at most three, test the following 16 expo
 | 19 | 4125, 22737, 27405 | 27405 |
 | 20 | 39, 1287, 1827, 4125 | 4125 |
 
-These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 4 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency and optimal endpoints are Python-assisted.
+These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency and optimal endpoints are Python-assisted.
 
 ## Review of the earlier paper
 
