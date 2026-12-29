@@ -1,5 +1,7 @@
 # Prime differences from powers in bases 2, 3, 4 and 5
 
+[Uniform tests, sharp triple cutoff 4125 and densities](research/uniform-tests/README.md) (review draft, 29 December 2026)
+
 [Two more A067530 terms](verification/factorial/README.md) · 352028148883 and 850717265263, with Lean membership proofs and two searches through 16!.
 
 [All 17 minimum six-prime universal sets and counterexample to the triangular conjecture](research/six-covers/classification.md) · τ(6) = 22 (computer-assisted, 28 December 2026)

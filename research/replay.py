@@ -8,7 +8,7 @@ import tempfile
 
 root = Path(__file__).resolve().parent.parent
 dirs = [root / s for s in ("research/modular-covers", "research/four-covers", "research/five-covers",
-                            "verification/factorial", "verification/odd-extensions", "verification/higher/next4", "verification/lean-binary-119", ".")]
+                            "research/uniform-tests", "verification/factorial", "verification/odd-extensions", "verification/higher/next4", "verification/lean-binary-119", ".")]
 
 
 def check(targets, build):

@@ -1,0 +1,749 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{F_{j,k}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\U}{\mathcal U}
+\newcommand{\git}{https://github.com/ThirdStrike3/erdos-1142-lean}
+\hypersetup{pdftitle={Uniform finite tests for modular covers of prime differences},pdfauthor={Adam Whiteley}}
+\title{Uniform finite tests for modular covers\\of prime differences}
+\author{Adam Whiteley}
+\date{29 December 2026 \quad Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a positive integer $m$. We give an algorithm computing $J(m)$
+such that, for every integer $b\ge2$ and every set of at most $m$ primes,
+the existence of a proper prime divisor from the set for some
+$b^j+1-b^k$, $1\le k<j$, at each $2\le j\le J(m)$ suffices for all
+$j\ge2$. A finite tree of depth at most $2m$ also computes a finite
+hypergraph characterizing the finite prime sets meeting every such cover.
+For three primes the sharp last test exponent is 4125.
+The bases admitting a cover of size at most $m$ have computable rational density. These densities tend to one, yet each is strictly below one.
+For six primes we prove by computation that the least size of a set
+meeting all covers at bases with minimum cover size six is 22.
+Exactly 17 sets attain this minimum. Each meets every cover of size
+at most six. The corresponding minima for three, four and five
+are 3, 6 and 10, so the triangular pattern fails.
+\end{abstract}
+
+\section{Two minimization problems}
+For $b\ge2$ integral, consider the integers $n>b$ for which
+$n-b^k$ is prime whenever $1\le k$ and $b^k<n$. The base-two question
+goes back to Erd\H{o}s~\cite{erdos}. If one also allows the difference 1,
+the only possible additions have the form $b^j+1$. The addition at
+$j=1$ always occurs. To exclude all others it suffices to exhibit a
+finite set of primes $P$ such that
+\[
+ \forall j\ge2\quad \exists p\in P\quad\exists k,\ 1\le k<j,\qquad
+ p\mid \F(b),\quad p<\F(b),\qquad \F(X)=X^j-X^k+1.
+\]
+We call $P$ a \emph{cover} at $b$. We say $p$ serves $j$ when the
+displayed conditions hold. A \emph{weak cover} drops the strict
+inequality. Our results do not decide finiteness of the original
+prime-difference sequences.
+
+A cover of cardinality $m$ is \emph{genuine} if its base admits no
+cover of smaller cardinality, even using different primes.
+Write $\tau(m)$ for the least cardinality of a prime set meeting all
+genuine $m$-element covers across all bases. Write $\sigma(m)$ for
+the corresponding minimum for all covers of size at most $m$.
+In particular $\tau(m)\le\sigma(m)$. These minima concern sets
+meeting covers. They need not be sizes of covers at a particular base.
+
+Finite prime covers also occur in the study of Sierpi\'nski
+numbers~\cite{ck}. Granville and Pappalardi~\cite{gp} consider
+divisibility of $a^m-b^n$ simultaneously for all exponent pairs.
+Here the inner exponent can change with the outer one, its admissible
+range grows, and a prime equal to the entire difference does not count.
+At a fixed base with fixed primes, periodicity gives a finite test.
+Its usual bound depends on their orders. We first remove this dependence.
+
+\begin{theorem}\label{th:uniform}
+There is a computable function $J$ such that testing $2\le j\le J(m)$
+decides the cover condition for every base and every set of at most
+$m$ primes. The same cutoff works for weak covers.
+\end{theorem}
+
+\begin{theorem}\label{th:graph}
+Given $m$, one can compute a finite family $\mathcal H_m$ of
+nonempty finite prime sets such that a finite prime set $S$ meets
+every cover of size at most $m$ if and only if it meets every
+member of $\mathcal H_m$. Consequently $\sigma(m)$ and all its
+minimizers are computable.
+\end{theorem}
+
+The finiteness of a sufficient prime set alone already follows by
+taking cross-resultants at $m+1$ suitably chosen exponents~\cite{finite}.
+Theorem~\ref{th:graph} characterizes \emph{all} finite hitting sets.
+The distinction between the two minima matters here. A change of
+base can introduce a smaller cover. We address this issue separately
+for the lower bounds.
+
+\begin{theorem}\label{th:six}
+We have $\tau(6)=\sigma(6)=22$. The two problems have exactly the same
+17 minimizers, given in Table~\ref{tab:answers}.
+\end{theorem}
+
+The proof of Theorem~\ref{th:six} is computer-assisted.
+The earlier three- and five-prime results appear in~\cite{small}
+and the four-prime result in~\cite{four}. Together they give
+$\tau(m)=\sigma(m)=3,6,10,22$ for $m=3,4,5,6$, respectively.
+The first three values suggest $\binom m2$. The fourth exceeds
+that prediction by seven.
+
+\section{A finite tree for arbitrary primes}
+
+A slot stands for a prime $p$ and a residue $x$ of the base modulo
+$p$. We allow repetition to represent smaller nonempty sets using
+$m$ slots. The empty set fails already at 2. There are three states
+for a slot.
+\begin{enumerate}
+\item A free slot carries no condition.
+\item A polynomial slot specifies a monic irreducible factor $g$ over
+$\Q$ of a particular $F_{h,t}$, and requires $g(x)=0\bmod p$.
+We record $h$ when creating this state.
+\item A fixed slot specifies both $p$ and $x$.
+\end{enumerate}
+By Gauss's lemma each $g$ belongs to $\Z[X]$ and has constant
+coefficient $\pm1$. A fixed slot \emph{guarantees} $j$ if some
+$\F(x)$ vanishes modulo $p$. A polynomial slot guarantees $j$ if
+$g\mid\F$ for some $k$ in range. A free slot guarantees nothing.
+In this section a guarantee refers to divisibility only.
+
+\begin{lemma}\label{lem:automatic}
+At any node one can decide whether the slots together guarantee
+all $j\ge2$, and otherwise exhibit a missing $j$.
+\end{lemma}
+\begin{proof}
+A fixed slot with $x=0$ guarantees nothing. Otherwise the successive
+powers have a computable period $d$ and for $j>d$ all possible
+inner residues have appeared. Membership is then periodic in $j$.
+
+Consider a polynomial slot created at $h$. If a complex root $z$
+has modulus one, then $z^h+1=z^t$ gives $|z^h+1|=1$. Thus $z^h$
+is a primitive cube root of unity and $z^{3h}=1$.
+Irreducibility implies $g\mid X^{3h}-1$. Conversely this divisibility
+implies every root has modulus one. Test it by polynomial division.
+In this case use period $3h$ in $\Q[X]/(g)$ and the same prefix
+argument as for a fixed slot. Moreover, whenever $g\mid\F$,
+$z^{3j}=1$ and $z^{3k}=-1$, so raising these identities to $k$ and
+$j$ respectively shows that $j$ is even.
+
+In the other case some root has modulus $r>1$, since the product of
+the absolute values of all roots is one. If $g\mid\F$, then
+\[
+  1=|z^j-z^k|\ge r^j-r^k\ge r^{j-1}(r-1).
+\]
+Only finitely many $j$ are possible. No numerical root estimate
+is needed. First check the eventual union of the periodic slots
+over one common period, taking period one for the empty family.
+If it covers the tail, check the finite prefix using all slots.
+Otherwise there are infinitely many periodic misses. Search those
+in increasing order until none of the remaining polynomial slots
+guarantees the index. The displayed inequality proves termination.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+Start with $m$ free slots. If Lemma~\ref{lem:automatic} finds no
+missing index, declare the node accepting. Otherwise take the missing
+$j$ and branch over the slot and the inner exponent $k$ witnessing it.
+A fixed slot cannot serve. For a free slot, branch over the monic
+irreducible factors of $\F$, installing one as its condition.
+For a polynomial slot, $g\nmid\F$, so
+$\operatorname{Res}(g,\F)$ is a nonzero integer. Branch over its
+prime divisors and their common roots in the prime field, making
+the slot fixed. If there are no children the branch rejects.
+
+Each branch step advances one slot, so depth is at most $2m$.
+All branching is finite and effective. For example, factoring the
+monic trinomials can even be done by enumerating monic integer
+factors with coefficient bounds from the root bound $|z|\le2$.
+Every tuple witnessing the queried index has a compatible child,
+by reduction of the factorization or by the resultant criterion.
+
+Take $J(m)$ to be at least 2 and at least every queried index and
+every fixed prime appearing anywhere in this finite tree.
+A tuple passing the prefix can be followed to an accepting node.
+For $j>J(m)$ a fixed prime is smaller than every difference since
+$\F(b)\ge 2^{j-1}+1$. For a polynomial slot created at $h$,
+\[
+ p\le |g(b)|\le F_{h,t}(b)\le b^h
+ < b^{j-1}(b-1)+1\le\F(b).
+\]
+Indeed $g(b)$ is a nonzero integer divisor of the positive
+$F_{h,t}(b)$ and $h<j$. Hence every later guarantee is proper.
+The prefix itself was checked with the desired convention.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:graph}]
+Discard accepting nodes that prescribe incompatible residues at
+the same fixed prime. For each remaining accepting node take the set
+of its fixed primes. This set is nonempty, since without fixed slots
+only finitely many odd indices could be guaranteed by
+Lemma~\ref{lem:automatic}. Every cover contains one of these sets.
+
+Conversely, suppose a finite $S$ misses such a set. For each
+polynomial slot choose a fresh prime outside $S$ and all previously
+chosen or fixed primes at which its polynomial has a root. Indeed,
+take a large multiple $N$ of all forbidden primes. Any prime divisor
+of $g(N)$ is suitable since $|g(N)|>1$ and $g(0)=\pm1$.
+Omit free slots. The Chinese remainder theorem (CRT) now gives
+arbitrarily large bases satisfying all prescriptions. All guarantees
+hold, and taking $b$ large enough that $b^2-b+1$ exceeds the largest
+chosen prime makes every witness proper. This produces a cover
+disjoint from $S$. Finally, a minimum transversal is contained in
+the finite union of the edges. Exhaustive finite search suffices,
+including the case of an empty family.
+\end{proof}
+
+\section{Preserving minimality at a base}
+
+Write $P_j(X)=\prod_{k=1}^{j-1}F_{j,k}(X)$.
+For a fixed base $b$, a prime weakly serves $j$ precisely when
+it divides $P_j(b)$. Call a weak cover \emph{minimum at $b$}
+if there is no smaller weak cover there.
+
+\begin{lemma}\label{lem:transfer}
+Let $b\ge4$ have a minimum weak cover $P$ of size $m$.
+There exists a finite set $B$ of primes with the following property.
+Suppose a set $P'$ of $m$ distinct primes is assigned residues with
+the same individual weak service patterns as the members of $P$,
+under a bijection. Then infinitely many bases in an arithmetic
+progression have $P'$ as a genuine cover. One may require each prime
+of $B\setminus P'$ and any further prescribed finite set of primes
+outside $P'$ to divide the new base.
+\end{lemma}
+
+\begin{proof}
+Take $I=\{2,\ldots,J(m-1)\}$ using Theorem~\ref{th:uniform}
+and put $J(0)=2$. For each nonempty $A\subseteq I$ for which
+$\gcd_{j\in A}P_j(b)=1$, the polynomials $P_j$, $j\in A$, have
+gcd one over $\Q$. Otherwise they share a positive-degree monic
+integer factor. For such a factor $g$, every root has absolute value at most 2, so
+$|g(b)|\ge(b-2)^{\deg g}>1$. This contradicts the gcd.
+
+Clear denominators in a polynomial B\'ezout identity for each
+such $A$ and put all prime divisors of the resulting nonzero
+constants in $B$. Impose the assigned residues at $P'$ and zero
+at all other required primes. Take a sufficiently large CRT lift
+$c$ to ensure properness for $P'$.
+
+If $m-1$ or fewer primes covered $c$, partition $I$ by assigning
+each index to one witnessing prime. A block served by a member of
+$P'$ is served weakly at $b$ by its corresponding member of $P$.
+Any other prime serving a nonempty block cannot belong to $B$,
+since it would divide $c$ and hence none of the differences.
+The B\'ezout identities imply that the products at $b$ for its
+block have gcd greater than one. Some prime therefore serves that
+whole block weakly at $b$. We obtain a weak cover of the prefix
+at $b$ by at most $m-1$ primes, contrary to the uniform test.
+All sufficiently large lifts work.
+\end{proof}
+
+When $m$ indices give pairwise coprime products at $b$, these
+indices alone suffice in this proof. Only two-element blocks need
+be tested, using ordinary cross-resultants. This is the version
+used in our numerical certificates.
+
+\begin{lemma}\label{lem:anchor}
+If $p>7$ and $x^2-x+1=0\bmod p$, the indices served weakly at
+$x$ are precisely $2,8,14,\ldots$ and $10,16,22,\ldots$.
+\end{lemma}
+\begin{proof}
+In the basis $1,X$ modulo $X^2-X+1$, the powers starting at
+exponent zero cycle through $1,X,X-1,-1,-X,1-X$.
+For each pair of phases the remainder $a+cX$ of $\F$ has norm
+$a^2+ac+c^2$. The possible norms are $0,1,3,4,7,9$ by substitution.
+Multiplication by $a+c(1-x)$ shows that a vanishing residue forces
+zero norm. The zero remainders occur for $(j,k)$ congruent to
+$(2,1)$ or $(4,5)$ modulo 6. The latter first allows $k<j$ at 10.
+\end{proof}
+
+\begin{corollary}\label{cor:lift}
+Suppose $P$ in Lemma~\ref{lem:transfer} contains a prime $p>7$
+serving 2 and put $C=P\setminus\{p\}$. Every finite set meeting
+all genuine $m$-prime covers meets $C$. For each prime
+$q>\max(C\cup\{7\})$ with $q\equiv1\bmod 6$, infinitely many
+bases have minimum cover size $m$ and least possible largest
+prime $q$ among covers of that size. At these bases $C\cup\{q\}$
+is the unique size-$m$ cover with largest prime at most $q$.
+\end{corollary}
+\begin{proof}
+An element of order six modulo $q$ is a root of $X^2-X+1$.
+Replace $p$ by $q$ using Lemmas~\ref{lem:anchor} and
+\ref{lem:transfer}. Make the base divisible by every prime up to
+$q$ outside the new set. Those primes serve nothing, proving
+uniqueness under the cutoff. To avoid any prescribed finite set
+one can take $q$ dividing $N^2-N+1$ with $N$ a multiple of six
+and every prime up to a sufficiently large bound. Such a $q$
+is above the bound and $N$ has order six modulo $q$.
+\end{proof}
+
+Here are explicit applications beyond the triple constructions
+of~\cite{small}. In each row $P=C\cup\{p\}$.
+\[
+\begin{array}{r|r|l|l}
+ b&p&C&\text{separating indices}\\ \hline
+498&13&5,11,23&2,6,7,18\\
+5541877005&151&11,13,19,29&2,3,4,5,6\\
+528947457588680130&73&19,23,29,31,59&2,3,4,5,6,17
+\end{array}
+\]
+The companion script \texttt{examples.py} checks pairwise
+coprimality of the indicated products and weak coverage through
+the largest multiplicative order plus one common period. The
+periods are $660,1260,401940$. This suffices since all earlier
+power residues are then eligible. Thus one may prescribe every
+prime congruent to one modulo six above $23,29,59$, respectively.
+These are sufficient thresholds.
+
+
+\section{Sharp tests for up to three primes}
+
+Let $J_{\min}(m)$ be the least possible last exponent of the
+test in Theorem~\ref{th:uniform}, with the convention that the
+test starts at 2.
+\begin{theorem}
+For either weak or proper divisibility,
+\[
+ J_{\min}(1)=3,\qquad J_{\min}(2)=6,\qquad J_{\min}(3)=4125.
+\]
+\end{theorem}
+\begin{proof}
+Reserve one prime serving 2, called the anchor. Its possible
+weak patterns are represented in the first column below by pairs
+$(p,b\bmod p)$. Indeed 2 serves nothing, inversion of a nonzero
+residue preserves service since $X^j F_{j,k}(1/X)=F_{j,j-k}(X)$,
+and Lemma~\ref{lem:anchor} treats every prime above 7. In the last
+row $(13,4)$ stands for the pattern only and does not preclude
+using 13 elsewhere.
+\[
+\begin{array}{ccrrr}
+\toprule
+\text{Anchor}&\text{Three misses}&\text{Records}&
+\text{Triple tests}&\text{Bound}\\
+\midrule
+(3,2)&3,5,7&7&38&33\\
+(7,3)&3,4,9&11&125&4125\\
+(13,4)&3,4,5&2&37&78\\
+\bottomrule
+\end{array}
+\]
+All anchors miss 3. With two primes the second prime must serve
+the first two displayed misses. In each row the sole possibility
+up to inversion is $(5,2)$ by the common-root test below.
+Together with either of the first two anchors this covers all
+indices weakly, as one checks through a full period of 12 starting
+at 7 and the preceding indices. With the third pattern it misses 6.
+
+For triples, two of the three displayed misses must share a
+witness. For each pair $u,v$ of misses and all $1\le s<u$,
+$1\le t<v$, compute the integer resultant of $F_{u,s},F_{v,t}$.
+Every common prime divides this resultant. For each prime divisor
+retain all common roots modulo that prime, identifying inverses.
+The records column counts distinct prime and residue pairs over
+the three choices combined, before excluding a repeated fixed anchor.
+
+Adjoin each possible record to the anchor. Find up to two indices
+missed by both. For rows with largest representative prime $M$,
+the weak pattern is periodic from $M$ with period
+$T=\operatorname{lcm}(p-1)$ over the rows, since all powers of a
+unit have appeared by then. Thus scan through $M+T-1$, stopping
+after two misses. A first miss in the periodic part can be paired
+with its translate by $T$. If there is only one miss, the last
+prime need only handle that index. With two misses, apply the
+same common-root test to them and try each remaining record with
+a distinct prime. All resultants used in both stages are checked
+to be nonzero. For each completed triple find its first miss or
+certify coverage by the same periodic test. The last column bounds
+every selected miss and every first failure in these tests.
+The counts and bounds are reproduced by \texttt{cutoff.py}.
+
+This proves the weak upper bounds. Every prime needed beyond
+the test already divides a difference within it, by its assignment
+to a selected index. Every later difference is strictly larger
+than every earlier one, since $b^{j+1}-b^j+1>b^j-b+1$.
+Hence a proper prefix also suffices for proper coverage.
+
+For sharpness the respective examples are
+\[
+ (5,\{3\}),\qquad (17,\{5,13\}),\qquad
+ (27730,\{7,23,251\}).
+\]
+Each passes properly up to the preceding exponent and fails even
+weakly at the claimed bound. The last obstruction was already
+used as a check in the companion code of~\cite{small}.
+Here 7 handles 2 and all $j\ge5$ except $j\equiv3\bmod6$.
+Among $3+6n$ with $n\ge0$, 23 handles all except possibly
+$n\equiv5\bmod11$. Below 4125 this leaves 4 and the 62 indices
+$33+66t$, $0\le t<62$, for 251. At 4125 all three powers are
+$-1$ modulo their respective primes. The file
+\texttt{SharpTriple.lean} verifies this example in the Lean kernel.
+\end{proof}
+
+\section{Natural densities of bases}
+
+Let $W_m$ and $C_m$ be the sets of bases admitting, respectively,
+a weak cover or a cover of size at most $m$. Denote natural
+density among positive integers by $d$.
+
+\begin{theorem}\label{th:density}
+For each $m$, $W_m$ is periodic on $b\ge4$ with a computable
+period. The density $d(C_m)=d(W_m)$ is rational and computable.
+It is strictly less than one for each $m$, and tends to one as
+$m$ tends to infinity. In fact, for any fixed finite set of primes
+$S$, almost every base admits a finite cover disjoint from $S$.
+\end{theorem}
+
+\begin{proof}
+Partition $\{2,\ldots,J(m)\}$ into at most $m$ nonempty blocks.
+By the uniform test it suffices to cover this prefix. A block $A$ admits a common witnessing prime for weak divisibility
+if and only if the values $P_j(b)$, $j\in A$, have gcd greater
+than one. If the polynomial gcd has positive degree this holds
+for all $b\ge4$ by the root bound in Lemma~\ref{lem:transfer}.
+Otherwise a nonzero integer B\'ezout constant confines the
+possible common primes to a computable finite list. Testing each
+residue modulo these primes gives a periodic condition. Take the
+union over the finitely many partitions. Repeated primes across
+blocks cause no problem since we need at most $m$ primes.
+This proves the assertion for $W_m$.
+
+For any monic nonconstant integer polynomial $f$ and fixed finite
+$S$, almost every integer $b$ has $f(b)$ divisible by a prime
+outside $S$. Indeed the primes splitting completely in the splitting
+field of $f$ have positive Dirichlet density by Chebotarev's
+theorem~\cite{cheb}, so their reciprocals have divergent sum.
+Each has a root of $f$ in its prime field, by reduction of an
+integral root. Omit $S$. Avoiding even one prescribed root at
+each of finitely many remaining primes has density
+$\prod_p(1-1/p)$ by CRT, and these products tend to zero.
+Moreover $f(b)$ is prime on a set of density zero, since for each
+fixed finite selection the selected divisors are proper for all
+sufficiently large $b$.
+
+Apply this observation to every $\F$ with $j\le J(m)$. Off a
+density-zero set, all differences on the prefix are composite.
+Every weak witness there is then proper. Theorem~\ref{th:uniform}
+gives $d(C_m)=d(W_m)$. The common density is less than one since
+all multiples of the product of the primes in the union of
+$\mathcal H_m$ admit no such cover. A prime dividing the base
+serves nothing. The empty product convention also covers the
+case of an empty family.
+
+To see the limiting assertion, choose primes outside $S$ in
+both classes $1,3\bmod4$. In each class the reciprocal sum
+diverges, for example by Chebotarev applied to $\Q(i)$.
+At a prime $p$ the proportion of residues that are primitive
+roots is $\varphi(p-1)/p\ge1/p$. Thus by CRT, given $\epsilon>0$,
+finite lists from the two classes suffice for a proportion at
+least $1-\epsilon$ of bases to have a primitive root in each
+list. Here it is the base itself that must be primitive modulo
+the two selected primes. Write $L$ for the largest listed prime.
+
+At $j>L$ failure at a primitive root requires
+$j\equiv(p-1)/2\bmod(p-1)$, which is even for one selected
+prime and odd for the other. Differences at these exponents
+exceed $L$. For each of the finitely many $2\le j\le L$,
+$F_{j,1}(b)$ has a proper prime divisor outside $S$ for almost
+all bases by the preceding observation. The union of those divisors
+and the selected pair has size at most $L+1$. Thus even with the
+avoidance condition the lower density at this size is at least
+$1-\epsilon$. This proves both assertions.
+\end{proof}
+
+\begin{corollary}
+For almost every base the only additional term when the difference
+1 is permitted is $b+1$. For every $m$, a positive density of bases
+admit a finite cover but require more than $m$ primes.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:density} with $S=\varnothing$ and use
+the interpretation in Section~1.
+\end{proof}
+
+\begin{corollary}
+Fix $m\ge1$ and a finite set of primes $S$. The bases admitting
+a genuine $m$-prime cover disjoint from $S$ have computable rational
+density. This density is positive precisely when some base has a
+minimum weak cover of size $m$ disjoint from $S$. One can compute
+a finite hypergraph whose finite transversals are exactly the sets
+meeting every such minimum weak cover across all bases, with no
+avoidance restriction on the covers.
+\end{corollary}
+\begin{proof}
+Put $W_0=\varnothing$. Use the compatible accepting nodes from
+Theorem~\ref{th:graph}. For each node take the progression defined
+by its fixed residues and remove $W_{m-1}$. On $b\ge4$ the result
+is a computable union of residue classes. Discard empty results
+and take the fixed prime sets of the surviving nodes as edges.
+
+For a node whose edge avoids $S$, almost every base in its remaining
+classes realizes the node by a proper cover avoiding $S$.
+Indeed each polynomial slot can use a prime divisor outside $S$
+by the splitting-prime argument above. On the uniform prefix all
+differences are composite almost everywhere, and the uniform test
+then applies. These covers are minimum even weakly by the removal
+of $W_{m-1}$. Conversely any minimum weak cover of size $m$ avoiding
+$S$ at $b\ge4$ traces one of these nodes. At 2 and 3 the minimum
+weak size is two, witnessed respectively by $\{3,5\}$ and
+$\{7,5\}$. The proof of the sharp two-prime test forces these
+pairs there, and the same patterns occur on progressions above 3.
+
+Finally $W_{m-1}\setminus C_{m-1}$ has density zero, taking
+$C_0=\varnothing$. Thus for genuine covers the density sought is
+exactly the density of the union of the remaining classes over nodes
+whose edges avoid $S$. It is positive if any such node survives.
+This proves the transversal assertion as well.
+\end{proof}
+
+\paragraph{The first densities.}
+The two-prime classification of~\cite{small} requires residue 2
+or 3 modulo 5 together with either residue 2 modulo 3 or residue
+3 or 5 modulo 7, apart from small bases. Thus
+\[
+ d(C_2)=\frac25\left(1-\frac23\frac57\right)=\frac{22}{105}.
+\]
+Using the genuine triple classification in the same paper gives
+\[
+ d(C_3)=\frac{406915131250481442}{953024515562184065}
+        \simeq 0.426972365.
+\]
+Here are details of the finite computation. Take the union of
+the two pair conditions, the six auxiliary rows for 5, the
+variable-prime family with 7 and 13, the seven fixed types
+containing 7, and the twelve residue classes avoiding 5 and 7.
+The variable prime required at $j=2$ or $3$ is available outside
+the other fixed primes on a set of density one, by the polynomial
+argument above applied to $F_{2,1}$ or $F_{3,1}$. The exclusion
+of smaller covers can be omitted within this union because both
+pair families are already included. The script \texttt{density.py}
+reads the three finite Lean tables, grouping residues only when
+the full Cartesian product is present. This gives 19 product
+conditions in all. It computes their union twice, by
+inclusion--exclusion and by conditioning successively on each
+prime residue. Each product has density equal to the product of
+the proportions of its allowed residues by CRT.
+
+\begin{corollary}
+The least period of $W_3$ on $b\ge2$ is
+\[
+ 3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29
+ \cdot41\cdot47\cdot61\cdot73\cdot103=2859073546686552195.
+\]
+This is also the least period of any periodic set agreeing with
+$C_3$ outside a set of density zero.
+\end{corollary}
+\begin{proof}
+Repeat the triple test, retaining only successful patterns.
+For the large anchor omit its residue condition entirely. Any
+prime divisor of $F_{2,1}(b)$ gives at least the two guaranteed
+progressions, by the zero remainders in Lemma~\ref{lem:anchor},
+even at 3 or 7. For a single uncovered index $j$ use any prime
+divisor of $F_{j,1}(b)$. Both values exceed one and repetition
+is allowed. Thus the resulting union is sufficient for every
+base. Necessity follows from the exhaustive branching above.
+
+The script \texttt{independent.py} discards conditions containing
+a smaller sufficient condition and finds 26 patterns up to inversion.
+Expanding them gives precisely the same 134 minimal partial residue
+assignments as the density tables. Their support consists of the
+displayed primes. This independently recovers the density.
+
+For each supported prime $p$ take a minimal assignment mentioning
+it. Set all other unspecified coordinates to zero by CRT. Changing
+the $p$ coordinate to zero destroys membership, since all prescribed
+residues are nonzero and no strict subassignment suffices.
+Any period coprime to $p$ would allow this change by a multiple
+of that period fixing all other coordinates. Thus every period is
+divisible by every displayed prime. Finally two periodic sets
+differing at even one base differ on a progression of positive
+density. Apply Theorem~\ref{th:density}.
+\end{proof}
+
+\section{The six-prime upper bound}
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrr@{\qquad}rrrrrr}
+\toprule
+\multicolumn{6}{c}{Additional primes}&\multicolumn{6}{c}{Additional primes}\\
+\midrule
+61 & 67 & 71 & 79 & 101 & 113 & 61 & 67 & 73 & 89 & 107 & 109 \\
+61 & 67 & 71 & 89 & 103 & 109 & 61 & 67 & 73 & 89 & 109 & 229 \\
+61 & 67 & 73 & 79 & 89 & 101 & 61 & 71 & 73 & 79 & 83 & 113 \\
+61 & 67 & 73 & 79 & 101 & 113 & 61 & 71 & 73 & 79 & 101 & 113 \\
+61 & 67 & 73 & 89 & 97 & 101 & 61 & 71 & 73 & 79 & 103 & 113 \\
+61 & 67 & 73 & 89 & 101 & 109 & 61 & 71 & 73 & 79 & 107 & 113 \\
+61 & 67 & 73 & 89 & 101 & 173 & 61 & 71 & 73 & 79 & 113 & 229 \\
+61 & 67 & 73 & 89 & 101 & 193 & 67 & 73 & 89 & 101 & 109 & 191 \\
+61 & 67 & 73 & 89 & 103 & 109 &  & & & & &  \\
+\bottomrule
+\end{tabular}
+\caption{Adjoin each group of six to all odd primes through 59.
+Each occupied half-row gives one minimum universal set.}
+\label{tab:answers}
+\end{table}
+
+For the practical computation we use a shorter tree than the one
+in Theorem~\ref{th:uniform}. Fix a target from Table~\ref{tab:answers}
+and suppose a cover of size at most six avoids it.
+We allow weak divisors for the upper bound. All differences are odd.
+Reserve a prime serving exponent 2. It exceeds 7 since the target
+contains 3, 5 and 7. By Lemma~\ref{lem:anchor} five slots must cover
+\[
+ E=\{4\}\cup\{3\le j\le180:j\bmod6\in\{0,1,3,5\}\}.
+\]
+
+At a node let $s$ be the number of unused slots and $M$ the
+indices in $E$ still missing. When $s>0$ select the first $s+1$
+members of $M$ in the list
+\[
+ 3,4,5,6,7,9,11,12,13,15,17,18,19,21,23,25,27,29,31,33.
+\]
+If there are too few, take instead the first $s+1$ members of
+$M$ up to 50 in increasing order, skipping 30 when 6 is present.
+The checker verifies that it always obtains $s+1$ indices.
+The skip avoids a zero resultant.
+
+One unused prime must serve two chosen indices $j,h$. For every
+pair and all eligible $k,t$ compute the integer Sylvester determinant
+of $\F$ and $F_{h,t}$ by fraction-free elimination, checking exact
+divisions and nonvanishing. Factor its absolute value by trial
+division. For each eligible prime factor compute the polynomial
+gcd over the prime field. Solve a linear gcd directly and enumerate
+residues for larger degrees. This accounts for all common roots.
+For each prime $p$ and root $x$, remove the indices served at $x$
+and recurse with $s-1$ slots. No prime is used twice.
+We can identify $x$ with $x^{-1}$ since
+$x^j F_{j,k}(x^{-1})=F_{j,j-k}(x)$. The same residue is retained
+throughout the branch.
+
+We process all targets at once, keeping the set of targets still
+avoided and removing those containing a newly chosen prime.
+A branch with none left is finished. At zero slots, if $M$ is
+empty, continue the power recurrence for the selected residues
+until an index missed also by the reserved prime is found.
+The checker fails if no such index is found by 100000.
+The largest first miss required is 20475.
+The following counts are for the shared tree.
+\[
+\begin{array}{c|rrrrrr}
+ s&5&4&3&2&1&0\\\hline
+ \text{nodes}&1&10&182&3555&66525&733791
+\end{array}
+\]
+There are 115 distinct pairs of outer indices. Every branch is
+excluded. Hence each displayed set meets even every weak cover
+of size at most six.
+
+\section{Exhausting the minimum sets}
+
+We construct a hypergraph of necessary hits. Each of 1801 rows
+supplies an integer base, six primes and six indices. We verify
+primality, $\max P<b^2-b+1$, pairwise coprimality of the six
+products, and coverage through $\max P$. The size bound ensures properness and the products exclude smaller covers even under weak divisibility.
+For the remaining tail we also need the following check.
+
+If $b$ is a primitive root at $p$, failure after the prefix requires
+$j\equiv(p-1)/2\bmod(p-1)$. Hence two such primes with distinct
+2-adic valuations of $p-1$ suffice. One row requires a more general
+test. For each prime list the powers in the cyclic subgroup and
+the phases for which adding one leaves it. Intersect the failure
+phases by generalized CRT. If the current progression is $a\bmod h$
+and the proposed phase is $r\bmod d$, keep it only if
+$\gcd(h,d)\mid r-a$, updating the period to $\operatorname{lcm}(h,d)$.
+No simultaneous miss survives.
+
+In 1457 rows the prime at 2 exceeds 7 and can be deleted by
+Corollary~\ref{cor:lift}. Keep all six primes in the remaining
+344 rows. Eight further five-element edges are supplied directly
+by residue pairs $(p,x)$ with separating indices
+\[
+ 2,\quad 3,\quad 6,\quad 18,\quad 54,\quad 162.
+\]
+For each row take a fresh sixth prime as in
+Corollary~\ref{cor:lift}, avoiding a proposed finite transversal.
+It serves just index 2 among these six. We check that each of the
+five residues serves exactly one of them and verify coverage by
+the prefix and primitive-root tests above, using the known phases
+of the sixth prime. For every pair of distinct separating indices
+and every pair of inner exponents we verify coprimality of the two
+monic trinomials modulo at least one of $2,1009,1013,1019$.
+A monic common integer factor would survive every reduction.
+Thus the cross-resultants are nonzero. Assign zero to all their
+prime factors outside the six and take a sufficiently large CRT
+lift. This gives the six coprime products and properness as before.
+
+There are now 1809 edges on 57 primes. To find all transversals
+of size at most 22, retain the unhit edges and the available
+vertices. An empty residual edge rejects the branch. A singleton
+forces its vertex. Greedily pack disjoint residual edges, shortest
+first, rejecting if the packing exceeds the budget. Otherwise
+branch on a vertex of highest remaining degree. Inclusion deletes
+all incident edges and consumes one unit. Exclusion removes that
+vertex from each edge. Record the chosen vertices whenever no
+edge remains. This search visits 1607737 nodes. There is no
+success below 22 and the solutions at 22 are precisely
+Table~\ref{tab:answers}. Projecting any proposed transversal to
+the support preserves all hits. Thus no other prime can occur
+in a minimum set. This proves Theorem~\ref{th:six}.
+
+\section{Verification and scope}
+From the root of the companion repository~\cite{code}, use Python
+3.10 or later with assertions enabled and run in sequence
+\begin{verbatim}
+python -B research/uniform-tests/cutoff.py
+python -B research/uniform-tests/density.py
+python -B research/uniform-tests/independent.py
+python -B research/uniform-tests/examples.py
+python -B research/six-covers/strengthened.py --classify
+python -B research/six-covers/upper_all.py
+\end{verbatim}
+The penultimate check constructs the finite answer list and compares
+it with \texttt{sets.txt}. The final check takes the list as input
+and proves its upper bounds. Neither calls a SAT solver.
+The statements on six primes are computer-assisted theorems,
+without a Lean formalization. The earlier five-prime Lean theorem
+uses native evaluation. Neither formal verification of that theorem
+nor the historical numerical searches are logical dependencies of
+Theorem~\ref{th:six}.
+
+It remains open here whether $\tau(m)=\sigma(m)$ for every $m\ge3$.
+In particular, the effective reduction in Theorem~\ref{th:graph}
+does not assert that all minimum covers for proper divisibility
+remain minimum for weak divisibility.
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with the mathematical arguments, computation,
+verification and writing. This draft is for author review.
+
+\begin{thebibliography}{9}
+\bibitem{ck} C.~K.~Caldwell and T.~Komatsu,
+\href{https://math.colgate.edu/~integers/k36/k36.pdf}{Powers of
+Sierpi\'nski numbers base $b$}, Integers 10 (2010), A36, 423--436.
+\bibitem{erdos} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1950-07.pdf}{On integers of
+the form $2^k+p$ and some related problems}, Summa Brasil. Math.
+2 (1950), 113--123.
+\bibitem{gp} A.~Granville and F.~Pappalardi,
+\href{https://arxiv.org/abs/2601.10296}{Two dimensional covering
+systems and possible prime producing $a^m-b^n$}, arXiv:2601.10296.
+\bibitem{cheb} A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}{Global
+class field theory, the Chebotarev density theorem},
+MIT 18.785, Lecture 28 (2021).
+\bibitem{small} A.~Whiteley, \href{https://zenodo.org/records/25700474}{Small
+modular covers for prime differences from powers}, version 8, 2026.
+\bibitem{finite} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/blob/21761c4/research/finite-universal.md}{A finite universal set for every cover size},
+research note, 2026.
+\bibitem{four} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/21761c4/research/four-covers}{Universal sets for genuine four-prime covers},
+proof files, 2026.
+\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/bbbfb1955c43b6ebb25029cc7276130e0aa3b3fe/research/six-covers}{Six-prime classification},
+companion files at revision \texttt{bbbfb19}, 2026.
+\end{thebibliography}
+\end{document}

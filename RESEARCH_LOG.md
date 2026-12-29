@@ -814,3 +814,9 @@ theorems passed compilation and leanchecker with the three standard
 axioms only. Index and exclusion claims are numerical. The 15 entries
 in RESULTS.md were checked against OEIS mirror 60567c3605c2f31af858d85360bd6401a7f0112d.
 No direct submission. The proposed b-file is included for review.
+
+## 2026-12-29 — uniform tests and natural densities
+
+Added [the separate follow-up draft and verification guide](research/uniform-tests/README.md). A finite tree with at most two transitions per prime gives a computable uniform prefix for arbitrary bases. Its accepting nodes also give finite transversal tests. Proper and weak cover existence at bounded size agree almost everywhere. Almost every base admits a finite proper cover avoiding any prescribed finite set. The exact least triple test is 4125. A clean three-module Lean kernel replay passed for its sharpness witness. Python checks passed for the upper bound, density, period and lifting examples. The 17 sets in the manuscript match sets.txt. General proofs await author review. No submission was made.
+
+The previously requested archives were already published as [v3](https://zenodo.org/records/25700416) and [v8](https://zenodo.org/records/25700474). Archive checksums were checked. These releases precede the six-prime and uniform-test work. Keep them intact.
