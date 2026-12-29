@@ -48,4 +48,4 @@ For an eventual math.NT submission, pin the companion files to the versioned arc
 
 ## Open questions
 
-Determine the sharp test for four primes. Decide whether a transversal for all minimum weak covers must meet every genuine proper cover of the same size. The density result alone cannot rule out exceptional bases. Reduce the remaining native checks in the five-prime proof and seek certificates for the six-prime computation.
+Determine the sharp test for four primes. Decide whether a transversal for all minimum weak covers must meet every genuine proper cover of the same size. The density result alone cannot rule out exceptional bases. Reduce the remaining native checks in the five-prime proof and the six-prime classification.

@@ -1,8 +1,8 @@
 # Six-prime covers and a counterexample to the triangular conjecture
 
 **16 ≤ τ(6) ≤ 23.** In particular τ(6) exceeds binom(6,2) = 15.
-These are computer-assisted bounds. The exact value and the optimal sets
-remain open. No Lean verification is claimed for this directory.
+These are computer-assisted bounds. This historical argument was superseded by the
+[exact classification](classification.md) and its [Lean proof](../LEAN_LOWER.md).
 
 For an integer b ≥ 2, a prime serves j ≥ 2 when it properly divides
 D(j,k) = b^j + 1 − b^k for some 1 ≤ k < j. A cover serves every j.

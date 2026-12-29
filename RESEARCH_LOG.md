@@ -850,3 +850,7 @@ Clean 22-module build and leanchecker replay passed for SixNecessary, with LEAN_
 ## 2026-12-29 - optimal 18-test theorem formalized
 
 Clean 15-module build and leanchecker replay passed for EighteenOptimal. The theorem ModularCovers.TestBound.optimal holds for either proper or weak service at every base and every set of at most three primes. The lower proof uses only standard axioms. The upper proof uses two native checks, verifying joint-root tables for 14 pairs and the finite branches. The 45401-byte certificate was regenerated and compared exactly. The minimum possible endpoints at budgets 18, 19 and 20 remain Python-assisted. Next address the universal upper bounds for the 17 six-prime candidates.
+
+## 2026-12-29 - both six-prime classifications verified in Lean
+
+SixOptimal proves both minimizer equivalences. The same 17 sets of size 22 work for genuine six-prime covers and all covers of size at most six. Regenerated six-joint.txt (1,493,577 bytes) and checked the upper bound in Lean with two native evaluations. The combined proofs use seven. See [proof guide](research/LEAN_LOWER.md) and [34-module replay](research/LEAN_REPLAY.txt). The kernel run was interrupted and restarted from the first module on the same completed build. All 34 passed. The optional acceleration was used for TransversalCore only. The upper sieve used the standard Lean toolchain without a custom plugin.

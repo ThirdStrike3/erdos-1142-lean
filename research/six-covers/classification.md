@@ -11,7 +11,7 @@ standard-library Python. It does not rely on Lean, native evaluation
 axioms or a SAT solver. The [first counterexample](initial.md) and
 [exact minimum proof](README.md) can still be replayed separately.
 
-The [Lean verification](../LEAN_LOWER.md) proves the lower bound 22 and the necessity of this list using five native checks. All 17 upper bounds are established by the Python computation below.
+The [Lean verification](../LEAN_LOWER.md) proves both directions using five native checks for necessity and two for sufficiency. The Python computation below gives an independent route to all 17 upper bounds.
 
 ## Verification
 

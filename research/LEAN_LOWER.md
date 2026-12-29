@@ -1,14 +1,14 @@
-# Lean verification of two lower bounds
+# Lean verification of the six-prime classification and optimal triple tests
 
 Run from the repository root with the pinned Lean 4.30.0 toolchain and Mathlib dependencies.
 
 ```
-lake env python research/replay.py SixNecessary EighteenOptimal
+lake env python research/replay.py SixOptimal EighteenOptimal
 ```
 
 For a faster search, set the environment variable `LEAN_FAST_SEARCH=1`. In PowerShell use `$env:LEAN_FAST_SEARCH='1'` before running the command. This optional path compiles [TransversalCore.lean](six-covers/TransversalCore.lean) via Lean and leanc into a temporary shared library for the two finite searches. It uses the same proof statements, algorithm and native evaluation trust assumption. The compiled path was tested on Windows.
 
-The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
+The [combined replay record](LEAN_REPLAY.txt) includes the axiom reports. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
 
 ## Universal sets for genuine six-prime covers
 
@@ -20,13 +20,23 @@ The script builds in a temporary directory with one Lean thread and runs leanche
 
 ## Full lower bound and exhaustive candidate list
 
-[SixNecessary.lean](six-covers/SixNecessary.lean) proves `ModularCovers.Six.twenty_two_le` and `ModularCovers.Six.necessary`. Every universal set has at least 22 elements. Every universal set of cardinality at most 22 equals a row in [sets.txt](six-covers/sets.txt). The kernel checks that the file gives 17 distinct sets, each containing 22 distinct primes. The converse, universality of each row, still relies on [upper_all.py](six-covers/upper_all.py).
+[SixNecessary.lean](six-covers/SixNecessary.lean) proves `ModularCovers.Six.twenty_two_le` and `ModularCovers.Six.necessary`. Every universal set has at least 22 elements. Every universal set of cardinality at most 22 equals a row in [sets.txt](six-covers/sets.txt). The kernel checks that the file gives 17 distinct sets, each containing 22 distinct primes. The converse is proved separately below.
 
 These two results depend on five native evaluations. Two verify the numerical rows and projections as described below. Two more establish the eight extra edges. The fifth runs [SixSearch.lean](six-covers/SixSearch.lean) on the 1,809 edges. The earlier 17-prime exclusion is logically unnecessary for these theorems and its native axiom does not appear in their reports.
 
 * [BoundedPairs.lean](six-covers/BoundedPairs.lean) proves a polynomial elimination procedure sound. At a common root reduce the larger polynomial by canceling its constant term, then divide out the variable and normalize the coefficients. A common root is nonzero since the trinomials have constant coefficient one. If the normalization divisor is a multiple of the prime, its checked size already bounds the prime. Otherwise the normalized equation remains valid. A nonzero constant ends the reduction.
 * [SpecialPairs.lean](six-covers/SpecialPairs.lean) checks all 14,036 inner-exponent pairs for separating indices 2, 3, 6, 18, 54, 162. The deliberately loose bound of 2^2048 suffices. This proof uses integer arithmetic and avoids expanding thousands of high-degree resultant identities in the repository.
 * [SixExtra.lean](six-covers/SixExtra.lean) verifies the eight residue rows, then uses CRT to impose zero at all other primes through the bound. No enumeration of those primes is required. Anchor replacement now supplies a genuine six-prime cover avoiding any proposed finite transversal disjoint from a row.
+
+## Sufficiency and both classifications
+
+[SixOptimal.lean](six-covers/SixOptimal.lean) proves that each row meets **every** cover by at most six distinct primes. In namespace `ModularCovers.Six`, `all_meet` is this upper bound and `attained` gives a set of size 22. The two equivalences `minimum_universal_iff` and `minimum_strong_iff` classify the minimizers for genuine six-prime covers and for all covers with at most six primes respectively. The theorem `exact_list` identifies the finite family and `seventeen` counts it using only standard axioms.
+
+1. Every row contains 3 and 7. A hypothetical avoiding cover must use a prime above 7 at index 2. The anchor pattern limits which other indices that prime can serve.
+2. [SieveSound.lean](six-covers/SieveSound.lean) proves the search in [SieveCore.lean](six-covers/SieveCore.lean) sound. With at most n primes left, some prime must serve two of any n+1 outstanding indices. Branch over all possible pairs and common roots, exclude forbidden or already used primes, and remove the indices credited to that root.
+3. [SixJoint.lean](six-covers/SixJoint.lean) checks completeness of the common-root tables using integer polynomial identities and exhaustive residue checks. The 115 index pairs involve 11,541 inner-exponent pairs. Run `python -B research/six-covers/generate_upper.py` to compare the stored certificate with a fresh generation. Lean checks the data independently.
+4. [SieveRules.lean](six-covers/SieveRules.lean) maps codes 181 through 188 to 351, 477, 697, 897, 924, 2856, 6732 and 20475. Every prime above 599 receives credit for all eight late indices. This can only make it harder to exclude a cover.
+5. [SixFinite.lean](six-covers/SixFinite.lean) checks all 17 rows. The two upper native evaluations check the joint tables and the search. Each final equivalence has seven native dependencies in total, including the five lower checks. The separate [Python proof](six-covers/classification.md) remains reproducible without Lean.
 
 ## Minimum number of test exponents
 

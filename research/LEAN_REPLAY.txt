@@ -1,0 +1,211 @@
+Lean 4.30.0 on Windows, 29 December 2026
+Targets SixOptimal and EighteenOptimal with LEAN_FAST_SEARCH=1.
+The first kernel run was interrupted after compilation. The full kernel
+phase restarted on the same 34 objects. Checkout paths shortened below.
+Native evaluation axioms remain trusted.
+
+Building PowerRelations
+'PowerRelations.A067528_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ModularCovers
+Building PeriodicSlots
+Building SixRows
+'ModularCovers.Six.all_genuine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.native_decide.ax_1_1]
+Building TransversalCore
+Building TransversalSearch
+Building SixDirect
+'ModularCovers.Six.eighteen_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ obstruct._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1]
+Building FourBezout
+Building CoverTables
+research\modular-covers\CoverTables.lean:55:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research\modular-covers\CoverTables.lean:63:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research\modular-covers\CoverTables.lean:71:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Building CoverBezout
+Building CoverClassification
+'ModularCovers.pair_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverFamilies
+'ModularCovers.strict_or_first_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.triple_below13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.exists_genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverUnbounded
+'ModularCovers.covers_5_11_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_cover_below_q' depends on axioms: [propext, Quot.sound]
+'ModularCovers.no_pair_for_unbounded_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AnchorPattern
+'ModularCovers.AnchorPattern.exact_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AnchorLift
+'ModularCovers.AnchorPattern.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixReplacement
+'ModularCovers.Six.remove_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.replace_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixProjected
+'ModularCovers.Six.projected_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.native_decide.ax_1_1,
+ checked._native.native_decide.ax_1_1]
+Building BoundedPairs
+'ModularCovers.Eliminate.bounded_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SpecialPairs
+'ModularCovers.Six.special_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ special_pairs._native.native_decide.ax_1_1]
+Building SixExtra
+'ModularCovers.Six.special_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ special_pairs._native.native_decide.ax_1_1,
+ specialVerified._native.native_decide.ax_1_1]
+Building SixSearch
+'ModularCovers.Six.classified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1]
+Building SixNecessary
+'ModularCovers.Six.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.specialVerified._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.twenty_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.specialVerified._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+Building SixJoint
+'ModularCovers.Sieve.joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ correct._native.native_decide.ax_1_1]
+Building FourMasks
+Building SieveCore
+Building TripleJoint
+'ModularCovers.TestBound.joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ correct._native.native_decide.ax_1_1]
+Building TripleCases
+'ModularCovers.TestBound.verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.native_decide.ax_1_1]
+Building SieveRules
+Building SixFinite
+'ModularCovers.Sieve.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked._native.native_decide.ax_1_1]
+Building SieveSound
+'ModularCovers.Sieve.impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.specialVerified._native.native_decide.ax_1_1✝,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.specialVerified._native.native_decide.ax_1_1✝,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+Building EighteenLower
+'ModularCovers.TestBound.eighteen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TripleProof
+'ModularCovers.TestBound.start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+Building EighteenOptimal
+'ModularCovers.TestBound.sufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+'ModularCovers.TestBound.optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+Kernel replay 34 modules
+replaying EighteenOptimal
+replaying TripleProof
+replaying EighteenLower
+replaying SixOptimal
+replaying SieveSound
+replaying SixFinite
+replaying SieveRules
+replaying TripleCases
+replaying TripleJoint
+replaying SieveCore
+replaying FourMasks
+replaying SixJoint
+replaying SixNecessary
+replaying SixSearch
+replaying SixExtra
+replaying SpecialPairs
+replaying BoundedPairs
+replaying SixProjected
+replaying SixReplacement
+replaying AnchorLift
+replaying AnchorPattern
+replaying CoverUnbounded
+replaying CoverFamilies
+replaying CoverClassification
+replaying CoverBezout
+replaying CoverTables
+replaying FourBezout
+replaying SixDirect
+replaying TransversalSearch
+replaying TransversalCore
+replaying SixRows
+replaying PeriodicSlots
+replaying ModularCovers
+replaying PowerRelations
+PASS
