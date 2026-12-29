@@ -865,8 +865,12 @@ python -B research/six-covers/upper_all.py
 The penultimate check constructs the finite answer list and compares
 it with \texttt{sets.txt}. The final check takes the list as input
 and proves its upper bounds. Neither calls a SAT solver.
-The statements on six primes are computer-assisted theorems,
-without a Lean formalization. The earlier five-prime Lean theorem
+The full six-prime classification is computer-assisted. A separate
+Lean proof in \texttt{SixDirect.lean} gives the lower bound 18 for
+$\tau(6)$ using the original 1801 numerical rows and two native
+checks. For the test problem \texttt{EighteenLower.lean} proves the
+unrestricted lower bound of 18 exponents by kernel reduction.
+The upper test and endpoint computations remain in Python. The earlier five-prime Lean theorem
 uses native evaluation. Neither formal verification of that theorem
 nor the historical numerical searches are logical dependencies of
 Theorem~\ref{th:six}.

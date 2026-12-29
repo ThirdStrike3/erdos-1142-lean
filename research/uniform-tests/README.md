@@ -33,7 +33,7 @@ For a given base and prime set of size at most three, test the following 16 expo
 | 19 | 4125, 22737, 27405 | 27405 |
 | 20 | 39, 1287, 1827, 4125 | 4125 |
 
-These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 4 for the proof. These are Python-assisted results.
+These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 4 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency and optimal endpoints are Python-assisted.
 
 ## Review of the earlier paper
 

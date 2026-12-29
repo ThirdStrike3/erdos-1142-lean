@@ -828,3 +828,7 @@ The previously requested archives were already published as [v3](https://zenodo.
 ## 2026-12-29 - exact unrestricted test size and endpoint tradeoff
 
 Resolved the open question in the preceding entry. For up to three primes the minimum number of exponent tests is 18. The least possible last exponents with budgets 18, 19 and 20 are 1876875, 27405 and 4125. [Verification guide and explicit tests](research/uniform-tests/README.md). The 18 disjoint examples, 16 auxiliary triples, endpoint search and upper tests all replayed with assertions enabled. Both service conventions are covered. The manuscript remains a review draft. A next formalization target is the disjoint-example lower bound.
+
+## 2026-12-29 - two distinct Lean lower bounds
+
+[Build guide and scope](research/LEAN_LOWER.md). The clean seven-module build and leanchecker replay passed for SixDirect and EighteenLower. Six.eighteen_le proves the six-prime universal-set lower bound 18 using the 1801 unmodified rows and two native evaluations. This refutes the triangular prediction in Lean. TestBound.eighteen_le proves the lower bound of 18 arbitrary test exponents for up to three primes, weak or proper, with only propext, Classical.choice and Quot.sound. The shared periodic checker prunes incompatible failures by gcd. Still to formalize are the strengthened six-prime edges, their full search, the universal upper bounds and the sufficient 18-test construction.
