@@ -13,6 +13,7 @@ EXAMPLE = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59,
 FIRST = K + (23, 25, 27, 29, 31, 33)
 TESTS = frozenset(j for j in range(3, 181) if j == 4 or j % 6 not in (2, 4))
 nodes = Counter()
+resultant_stats = Counter()
 
 
 def reserve():
@@ -47,7 +48,11 @@ def pair(j, h):
         f, g = polynomial(j, k), polynomial(h, t)
         r = resultant(f, g)
         assert r, (j, h, k, t)
-        for p in prime_divisors(r) - COMMON - {2}:
+        factors = prime_divisors(r)
+        resultant_stats['count'] += 1
+        resultant_stats['absolute maximum'] = max(resultant_stats['absolute maximum'], abs(r))
+        resultant_stats['largest prime'] = max(resultant_stats['largest prime'], max(factors, default=1))
+        for p in factors - COMMON - {2}:
             for x in common_roots(f, g, p):
                 hits = signature(p, x)
                 assert (hits >> j) & (hits >> h) & 1
@@ -124,4 +129,5 @@ if __name__ == "__main__":
     reserve()
     exclude(sum(1 << j for j in TESTS), 5, {}, ALL)
     print("Verified", len(sets), "upper bounds", sorted(nodes.items()))
+    print(dict(resultant_stats))
     print(pair.cache_info(), "last failure", max(failures, default=0))
