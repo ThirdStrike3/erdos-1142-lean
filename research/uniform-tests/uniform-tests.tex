@@ -964,7 +964,7 @@ python -B research/six-covers/strengthened.py --classify
 python -B research/six-covers/upper_all.py
 \end{verbatim}
 }
-On a single Windows run with CPython 3.14.7, the two six-prime
+\paragraph{Timing and factorization.} On a single Windows run with CPython 3.14.7, the two six-prime
 commands took approximately 36 and 26 seconds respectively,
 measured separately with a monotonic wall clock. The upper check
 computed 11541 nonzero integer resultants, the largest of absolute
@@ -977,25 +977,38 @@ Any cofactor above one at that point is prime.
 The penultimate Python check constructs the finite answer list and compares
 it with \texttt{sets.txt}. The final check takes the list as input
 and proves its upper bounds. Neither calls a SAT solver.
-The full six-prime classification is computer-assisted. A separate
-Lean proof in \texttt{SixDirect.lean} gives the lower bound 18 for
-$\tau(6)$ using the original 1801 numerical rows and two native
-checks. The projection of 1457 of those rows to five-element
-edges is also proved in \texttt{SixProjected.lean}, using a
-separate check of integer B\'ezout identities.
-For the test problem \texttt{EighteenLower.lean} proves the
+\paragraph{Six-prime verification.} In Lean, \texttt{SixOptimal.lean} proves both classifications.
+Five native evaluations establish necessity by checking the
+original rows, projections, high-degree polynomial reductions,
+eight additional rows and final search. The reductions cancel
+constant coefficients and divide out the variable at nonzero roots.
+The kernel checks the sizes and distinctness of the 17 sets
+and primality of their elements. Two further native evaluations
+verify common-root tables for 115 index pairs and the branching
+argument for sufficiency. With $n$ primes left, some prime must
+serve two of any $n+1$ remaining indices. The search credits
+primes above 599 with all eight extra indices beyond 180,
+which can only enlarge the set of surviving branches.
+Each classification thus uses seven native evaluations.
+\paragraph{Triple tests.} For the test problem \texttt{EighteenLower.lean} proves the
 unrestricted lower bound of 18 exponents by kernel reduction.
-The upper test and endpoint computations remain in Python.
-The Lean checks can be replayed separately with
+The matching sufficiency theorem in \texttt{EighteenOptimal.lean}
+uses two native checks, one for joint roots at 14 exponent pairs
+and one for the finite branches. The same method verifies the
+19- and 20-test sets in \texttt{TripleCutoff.lean}. The latter
+and the kernel-checked example at base 27730 give the sharp
+cutoff 4125. The stronger endpoint lower bounds for budgets
+18 and 19 still use Python.
+\paragraph{Replay.} Kernel replay checks the proofs conditional on the native results. Run
 \begin{verbatim}
-lake env python research/replay.py SixDirect EighteenLower SixProjected
+lake env python research/replay.py SixOptimal TripleCutoff
 \end{verbatim}
 The earlier five-prime Lean theorem
 uses native evaluation. Neither formal verification of that theorem
 nor the historical numerical searches are logical dependencies of
 Theorem~\ref{th:six}.
 
-It remains open here whether $\tau(m)=\sigma(m)$ for every $m\ge3$.
+\paragraph{Scope.} It remains open here whether $\tau(m)=\sigma(m)$ for every $m\ge3$.
 In particular, the effective reduction in Theorem~\ref{th:graph}
 does not assert that all minimum covers for proper divisibility
 remain minimum for weak divisibility.
@@ -1006,6 +1019,7 @@ proofs, the design and implementation of the computations, the
 Lean formalizations and the drafting of the manuscript. This is
 a working draft pending independent review by the author.
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{ck} C.~K.~Caldwell and T.~Komatsu,
 \href{https://math.colgate.edu/~integers/k36/k36.pdf}{Powers of
@@ -1030,7 +1044,7 @@ code archive v3}, 2026. See the research note on finite universal sets.
 \emph{Small modular covers for prime differences from powers}},
 version 8, 2026. See the directories \texttt{research/four-covers}
 and \texttt{research/five-covers}.
-\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/da802ca94ccdd554d3193a685879b953ab3d852a}{Uniform tests and six-prime classification},
-companion files at revision \texttt{da802ca}, 2026.
+\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/95dca52d7030f2d87e55435fb75c3b659106301f}{Uniform tests and six-prime classification},
+companion files at revision \texttt{95dca52}, 2026.
 \end{thebibliography}
 \end{document}

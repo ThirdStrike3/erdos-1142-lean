@@ -860,3 +860,7 @@ SixOptimal proves both minimizer equivalences. The same 17 sets of size 22 work 
 Generalized the branch checker to arbitrary test lists with the required early indices. cutoff_iff (namespace ModularCovers.TestBound, file TripleCutoff.lean) proves the sharp uniform cutoff 4125 for proper and weak service. The lower direction has no native checks. The upper direction uses two, as do the 18- and 19-test constructions separately. After the 34-module replay at 25eeb76, rebuilt and replayed TripleCases, TripleProof, EighteenOptimal, SharpTriple, TripleCutoff, SieveRules, SixFinite, SieveSound and SixOptimal. All nine passed. The two six-prime classifications retained seven native checks each. The combined command for a fresh 36-module replay is in research/LEAN_LOWER.md.
 
 Next formalization target is the lower bound on endpoints at budgets 18 and 19. The 16 extra triples in minimum.py constrain tests congruent to 3 modulo 6. The existing lower bound on total cardinality alone does not prove either constrained minimum.
+
+## 2026-12-29 - review draft aligned with 95dca52
+
+Pinned the computational companion to 95dca52. The 15-page review PDF builds with Tectonic. Checked the final verification section and bibliography visually. No overfull boxes or unresolved references. The two constrained endpoint lower bounds are explicitly marked Python-assisted. The general theory and the computational applications remain in one draft for author review.
