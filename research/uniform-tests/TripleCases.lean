@@ -70,27 +70,27 @@ theorem probe_of_hit {s : Slot} {j : Nat} (h : Hit s j) : probe s j := by
     simpa using ni
   · rfl
 
-def lastCheck (a v w : Slot) : Bool :=
-  !(tests.all fun j => [a,v,w].any fun s => probe s j) || allLate [a,v,w]
+def lastCheck (ts : List Nat) (a v w : Slot) : Bool :=
+  !(ts.all fun j => [a,v,w].any fun s => probe s j) || allLate [a,v,w]
 
-def middleCheck (a v : Slot) : Bool :=
+def middleCheck (ts : List Nat) (a v : Slot) : Bool :=
   let i := (two a v).1
   let j := (two a v).2
   allLate [a,v] ||
-    (decide (i ∈ tests ∧ i ≤ 9 ∧ j ∈ tests) &&
+    (decide (i ∈ ts ∧ i ≤ 9 ∧ j ∈ ts) &&
      gap [a,v] i && gap [a,v] j && known i j &&
-     (roots i j).all (lastCheck a v))
+     (roots i j).all (lastCheck ts a v))
 
-def pairCheck (a : Slot) (i j : Nat) : Bool :=
-  known i j && (roots i j).all (middleCheck a)
+def pairCheck (ts : List Nat) (a : Slot) (i j : Nat) : Bool :=
+  known i j && (roots i j).all (middleCheck ts a)
 
-def initial (a : Slot) : Bool :=
+def initial (ts : List Nat) (a : Slot) : Bool :=
   let (i,j,k) := first a
-  ([i,j,k].all fun t => decide (t ∈ tests ∧ t ≤ 9) && !test a t) &&
-  pairCheck a i j && pairCheck a i k && pairCheck a j k
+  ([i,j,k].all fun t => decide (t ∈ ts ∧ t ≤ 9) && !test a t) &&
+  pairCheck ts a i j && pairCheck ts a i k && pairCheck ts a j k
 
 set_option maxHeartbeats 10000000 in
-theorem verified : anchors.all initial = true := by native_decide
+theorem verified : anchors.all (initial tests) = true := by native_decide
 
 #print axioms verified
 end ModularCovers.TestBound

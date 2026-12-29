@@ -18,7 +18,7 @@ python -B research/uniform-tests/minimum.py
 python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py
-lake env python research/replay.py SharpTriple EighteenOptimal
+lake env python research/replay.py TripleCutoff
 ```
 
 * The last exponent needed for any given set of at most one, two or three primes is respectively 3, 6 or 4125, uniformly in the base. The same bounds hold for weak divisibility. The cutoff script uses the five-cover resultant routines, with 38 + 125 + 37 completed triple tests. Base 27730 and primes 7, 23, 251 pass properly through 4124 and fail even weakly at 4125. The three-module Lean 4.30.0 replay proves this last example. Both theorems use only propext, Classical.choice and Quot.sound.
@@ -38,7 +38,7 @@ For a given base and prime set of size at most three, test the following 16 expo
 | 19 | 4125, 22737, 27405 | 27405 |
 | 20 | 39, 1287, 1827, 4125 | 4125 |
 
-These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency proof in Lean uses two native checks. The optimal endpoints are Python-assisted.
+These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency proof in Lean uses two native checks. [TripleCutoff.lean](TripleCutoff.lean) proves the sharp cutoff 4125 and verifies the 19- and 20-test constructions. The endpoint lower bounds for budgets 18 and 19 remain Python-assisted.
 
 ## Review of the earlier paper
 

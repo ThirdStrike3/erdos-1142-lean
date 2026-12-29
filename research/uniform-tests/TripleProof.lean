@@ -6,8 +6,8 @@ open Periodic
 def Active (b : Nat) (ps : List Nat) (s : Slot) : Prop :=
   ∀ j, Hit s j → ∃ p ∈ ps, Four.Hit b p j ∧ ∃ i ≤ 9, Four.Hit b p i
 
-def Pass (b : Nat) (ss : List Slot) (rest : List Nat) : Prop :=
-  ∀ i ∈ tests, (∃ s ∈ ss, Hit s i) ∨ ∃ p ∈ rest, Four.Hit b p i
+def Pass (ts : List Nat) (b : Nat) (ss : List Slot) (rest : List Nat) : Prop :=
+  ∀ i ∈ ts, (∃ s ∈ ss, Hit s i) ∨ ∃ p ∈ rest, Four.Hit b p i
 
 def Done (b : Nat) (ps : List Nat) : Prop :=
   ∀ j, 10 ≤ j → ∃ p ∈ ps, Four.Hit b p j ∧ ∃ i ≤ 9, Four.Hit b p i
@@ -18,8 +18,10 @@ theorem finish {b : Nat} {ps : List Nat} {ss : List Slot}
   obtain ⟨s,hs,h⟩ := late_sound ok hj
   exact act s hs j h
 
+variable {ts : List Nat}
+
 theorem missing {b i : Nat} {ss : List Slot} {rest : List Nat}
-    (pass : Pass b ss rest) (hi : i ∈ tests) (no : gap ss i) :
+    (pass : Pass ts b ss rest) (hi : i ∈ ts) (no : gap ss i) :
     ∃ p ∈ rest, Four.Hit b p i := by
   rcases pass i hi with ⟨s,hs,h⟩|yes
   · have hit : ss.any (fun t => test t i) = true :=
@@ -29,8 +31,8 @@ theorem missing {b i : Nat} {ss : List Slot} {rest : List Nat}
     contradiction
   · exact yes
 
-theorem shift {b p : Nat} {ss : List Slot} {rest : List Nat} (h : Pass b ss rest) :
-    Pass b (ss ++ [atPrime b p]) (rest.erase p) := by
+theorem shift {b p : Nat} {ss : List Slot} {rest : List Nat} (h : Pass ts b ss rest) :
+    Pass ts b (ss ++ [atPrime b p]) (rest.erase p) := by
   intro i hi
   rcases h i hi with ⟨s,hs,t⟩|⟨q,hq,a⟩
   · exact .inl ⟨s,List.mem_append_left _ hs,t⟩
@@ -39,10 +41,10 @@ theorem shift {b p : Nat} {ss : List Slot} {rest : List Nat} (h : Pass b ss rest
     exact .inl ⟨_,List.mem_append_right _ (List.mem_singleton_self _),at_iff.mpr a⟩
   · exact .inr ⟨q,(List.mem_erase_of_ne eq).mpr hq,a⟩
 
-theorem final_case {b : Nat} {ps : List Nat} {a v w : Slot} (ok : lastCheck a v w)
-    (act : ∀ s ∈ [a,v,w], Active b ps s) (pass : Pass b [a,v,w] []) : Done b ps := by
+theorem final_case {b : Nat} {ps : List Nat} {a v w : Slot} (ok : lastCheck ts a v w)
+    (act : ∀ s ∈ [a,v,w], Active b ps s) (pass : Pass ts b [a,v,w] []) : Done b ps := by
   apply finish act
-  have h : tests.all (fun j => [a,v,w].any fun s => probe s j) = true := by
+  have h : ts.all (fun j => [a,v,w].any fun s => probe s j) = true := by
     apply List.all_eq_true.mpr
     intro j hj
     rcases pass j hj with ⟨s,hs,x⟩|⟨p,hp,_⟩
@@ -54,8 +56,8 @@ theorem final_case {b : Nat} {ps : List Nat} {a v w : Slot} (ok : lastCheck a v 
 
 theorem middle_case {b : Nat} {ps rest : List Nat} {a v : Slot}
     (pr : ∀ p ∈ ps, Nat.Prime p) (small : rest.length ≤ 1) (sub : rest ⊆ ps)
-    (ok : middleCheck a v) (aa : Active b ps a) (av : Active b ps v)
-    (pass : Pass b [a,v] rest) : Done b ps := by
+    (ok : middleCheck ts a v) (aa : Active b ps a) (av : Active b ps v)
+    (pass : Pass ts b [a,v] rest) : Done b ps := by
   simp only [middleCheck,Bool.or_eq_true,Bool.and_eq_true,decide_eq_true_eq] at ok
   rcases ok with yes|⟨⟨⟨⟨⟨hi,le,hj⟩,mi⟩,mj⟩,key⟩,more⟩
   · exact finish (by simp [aa,av]) yes
@@ -75,11 +77,11 @@ theorem middle_case {b : Nat} {ps rest : List Nat} {a v : Slot}
   rw [nil] at e
   exact final_case (List.all_eq_true.mp more _ mem) (by simp [aa,av,aw]) e
 
-theorem start {b : Nat} {ps rest : List Nat} {a : Slot}
+theorem start (verified : anchors.all (initial ts) = true) {b : Nat} {ps rest : List Nat} {a : Slot}
     (pr : ∀ p ∈ ps, Nat.Prime p) (small : rest.length ≤ 2) (sub : rest ⊆ ps)
-    (ha : a ∈ anchors) (aa : Active b ps a) (pass : Pass b [a] rest) : Done b ps := by
+    (ha : a ∈ anchors) (aa : Active b ps a) (pass : Pass ts b [a] rest) : Done b ps := by
   have ok := List.all_eq_true.mp verified a ha
-  have usePair (i j p : Nat) (ck : pairCheck a i j) (le : i ≤ 9)
+  have usePair (i j p : Nat) (ck : pairCheck ts a i j) (le : i ≤ 9)
       (hp : p ∈ rest) (x : Four.Hit b p i) (y : Four.Hit b p j) : Done b ps := by
     obtain ⟨key,all⟩ := Bool.and_eq_true_iff.mp ck
     have mem := joint (pr p (sub hp)) key x y

@@ -3,12 +3,12 @@
 Run from the repository root with the pinned Lean 4.30.0 toolchain and Mathlib dependencies.
 
 ```
-lake env python research/replay.py SixOptimal EighteenOptimal
+lake env python research/replay.py SixOptimal TripleCutoff
 ```
 
 For a faster search, set the environment variable `LEAN_FAST_SEARCH=1`. In PowerShell use `$env:LEAN_FAST_SEARCH='1'` before running the command. This optional path compiles [TransversalCore.lean](six-covers/TransversalCore.lean) via Lean and leanc into a temporary shared library for the two finite searches. It uses the same proof statements, algorithm and native evaluation trust assumption. The compiled path was tested on Windows.
 
-The [combined replay record](LEAN_REPLAY.txt) includes the axiom reports. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
+The [34-module replay record](LEAN_REPLAY.txt) at revision 25eeb76 includes the original axiom reports for SixOptimal and EighteenOptimal. TripleCutoff also imports SharpTriple, bringing the current total to 36. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
 
 ## Universal sets for genuine six-prime covers
 
@@ -49,6 +49,12 @@ Each of 18 explicit bases with its own list of primes fails at a specified index
 * [TripleJoint.lean](uniform-tests/TripleJoint.lean) verifies integer identities, the prime lists and all possible residue pairs for each of 14 joint tests. Run `python -B research/uniform-tests/generate_triple.py` to check the supplied data.
 * [TripleCases.lean](uniform-tests/TripleCases.lean) checks the finite cases. The probe for a large exponent can conservatively accept a hit when no period was verified. Only a proved miss can reject a case. For surviving cases the periodic argument must establish coverage at every exponent from 10 onward.
 * [TripleProof.lean](uniform-tests/TripleProof.lean) connects those checks to any three primes. A second prime must handle two of three anchor misses. If the first two primes leave any relevant gap, the remaining prime must handle two specified misses. All primes relied on after 9 have already divided a difference through 9. Strict growth then makes any later witness proper. Exponent 8 follows directly from the anchor.
+
+## Sharp cutoff and shorter endpoints
+
+[TripleCutoff.lean](uniform-tests/TripleCutoff.lean) proves `cutoff_iff`. For either service convention, testing all indices from 2 through N suffices for every set of at most three primes precisely when N ≥ 4125. The theorem `endpoint` uses only standard axioms. It applies [SharpTriple.lean](uniform-tests/SharpTriple.lean) at base 27730 to force at least one test ≥ 4125 in **any** sufficient set.
+
+The upper proof uses the 20-element subset ending at 4125. Theorems `nineteen` and `twenty` each use the same verified joint tables and one native check of the corresponding branches. The 19-element set ends at 27405. Only the stronger endpoint lower bounds at budgets 18 and 19 still rely on [minimum.py](uniform-tests/minimum.py) in this tradeoff.
 
 ## Shared periodic argument
 

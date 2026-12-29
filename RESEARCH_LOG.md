@@ -854,3 +854,9 @@ Clean 15-module build and leanchecker replay passed for EighteenOptimal. The the
 ## 2026-12-29 - both six-prime classifications verified in Lean
 
 SixOptimal proves both minimizer equivalences. The same 17 sets of size 22 work for genuine six-prime covers and all covers of size at most six. Regenerated six-joint.txt (1,493,577 bytes) and checked the upper bound in Lean with two native evaluations. The combined proofs use seven. See [proof guide](research/LEAN_LOWER.md) and [34-module replay](research/LEAN_REPLAY.txt). The kernel run was interrupted and restarted from the first module on the same completed build. All 34 passed. The optional acceleration was used for TransversalCore only. The upper sieve used the standard Lean toolchain without a custom plugin.
+
+## 2026-12-29 - sharp triple cutoff in Lean
+
+Generalized the branch checker to arbitrary test lists with the required early indices. cutoff_iff (namespace ModularCovers.TestBound, file TripleCutoff.lean) proves the sharp uniform cutoff 4125 for proper and weak service. The lower direction has no native checks. The upper direction uses two, as do the 18- and 19-test constructions separately. After the 34-module replay at 25eeb76, rebuilt and replayed TripleCases, TripleProof, EighteenOptimal, SharpTriple, TripleCutoff, SieveRules, SixFinite, SieveSound and SixOptimal. All nine passed. The two six-prime classifications retained seven native checks each. The combined command for a fresh 36-module replay is in research/LEAN_LOWER.md.
+
+Next formalization target is the lower bound on endpoints at budgets 18 and 19. The 16 extra triples in minimum.py constrain tests congruent to 3 modulo 6. The existing lower bound on total cardinality alone does not prove either constrained minimum.

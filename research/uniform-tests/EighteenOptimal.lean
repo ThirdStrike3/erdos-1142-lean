@@ -38,16 +38,17 @@ theorem activate {b p i j : Nat} {ps : List Nat} (proper : Bool)
 
 def optimalTests := tests.toFinset
 
-theorem sufficient (proper : Bool) : Sufficient proper optimalTests := by
+theorem sufficient_of_check {ts : List Nat} (proper : Bool)
+    (checked : anchors.all (initial ts) = true) (low : ∀ u ∈ ts, 2 ≤ u)
+    (earlyTests : ∀ u ∈ [2,3,4,5,6,7,9], u ∈ ts) : Sufficient proper ts.toFinset := by
   intro b hb ps size _ pr passes
-  have weak (t : Nat) (ht : t ∈ tests) : ∃ p ∈ ps, Four.Hit b p t := by
-    have low : ∀ u ∈ tests, 2 ≤ u := by decide
+  have weak (t : Nat) (ht : t ∈ ts) : ∃ p ∈ ps, Four.Hit b p t := by
     obtain ⟨p,hp,k,hk,l,e,_⟩ := passes t (List.mem_toFinset.mpr ht) (low _ ht)
     exact ⟨p,hp,k,hk,l,e⟩
-  obtain ⟨q,hq,h⟩ := weak 2 (by decide)
+  obtain ⟨q,hq,h⟩ := weak 2 (earlyTests 2 (by decide))
   obtain ⟨a,ha,eq⟩ := anchor_slot (pr q hq) h
   have first : Active b ps a := fun j x => ⟨q,hq,(eq j).mp x,2,by decide,h⟩
-  have avail : Pass b [a] (ps.erase q) := by
+  have avail : Pass ts b [a] (ps.erase q) := by
     intro t ht
     obtain ⟨p,hp,x⟩ := weak t ht
     by_cases e : p = q
@@ -62,12 +63,16 @@ theorem sufficient (proper : Bool) : Sufficient proper optimalTests := by
       exact activate proper hb hq (pr q hq) h ((eq 8).mp ((test_iff _ _).mp (ok a ha))) (by decide)
     · apply passes j _ hj
       apply List.mem_toFinset.mpr
-      simp [tests]
+      apply earlyTests
+      simp
       omega
-  have done := start pr (by rw [List.length_erase_of_mem hq]; omega)
+  have done := start checked pr (by rw [List.length_erase_of_mem hq]; omega)
     (fun _ hx => List.mem_of_mem_erase hx) ha first avail
   obtain ⟨p,hp,x,i,le,y⟩ := done j (by omega)
   exact activate proper hb hp (pr p hp) y x (by omega)
+
+theorem sufficient (proper : Bool) : Sufficient proper optimalTests :=
+  sufficient_of_check proper verified (by decide) (by decide)
 
 theorem optimal (proper : Bool) :
     Sufficient proper optimalTests ∧ optimalTests.card = 18 ∧
