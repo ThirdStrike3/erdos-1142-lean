@@ -3,18 +3,30 @@
 Run from the repository root with the pinned Lean 4.30.0 toolchain and Mathlib dependencies.
 
 ```
-lake env python research/replay.py SixDirect EighteenLower SixProjected
+lake env python research/replay.py SixNecessary EighteenLower
 ```
+
+For a faster search, set the environment variable `LEAN_FAST_SEARCH=1`. In PowerShell use `$env:LEAN_FAST_SEARCH='1'` before running the command. This optional path compiles [TransversalCore.lean](six-covers/TransversalCore.lean) via Lean and leanc into a temporary shared library for the two finite searches. It uses the same proof statements, algorithm and native evaluation trust assumption. The compiled path was tested on Windows.
 
 The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
 
 ## Universal sets for genuine six-prime covers
 
-[SixDirect.lean](six-covers/SixDirect.lean) proves `ModularCovers.Six.eighteen_le`. For every set of primes meeting every genuine six-prime cover, its extended cardinality is at least 18. In particular the prediction 15 fails. The argument uses only the 1,801 original numerical rows. The stronger result 22 and the classification of 17 minimizers still depend on the [separate computation](six-covers/classification.md).
+[SixDirect.lean](six-covers/SixDirect.lean) proves `ModularCovers.Six.eighteen_le`. For every set of primes meeting every genuine six-prime cover, its extended cardinality is at least 18. In particular the prediction 15 fails. The argument uses only the 1,801 original numerical rows. The full lower bound below uses the strengthened family.
 
 * [SixRows.lean](six-covers/SixRows.lean) checks the base, prime list, distinctness, proper divisibility at every exponent and six pairwise coprime products of differences. A list covering all exponents must supply a divisor greater than one for each product. The divisors are distinct, so no list of fewer than six can cover, even if its entries are allowed to be composite.
 * [TransversalSearch.lean](six-covers/TransversalSearch.lean) proves a generic branching algorithm sound for arbitrary finite lists of edges. A packing step removes all edges intersecting a chosen edge. A proposed hitting set loses at most one necessary element per step because the residual edges avoid that entire edge. The search branches on inclusion or exclusion and fails closed if its depth budget runs out. The vertex choice affects runtime only.
 * The conclusion uses two native evaluation axioms, one for the row checks and one for the finite search. Kernel replay verifies the reasoning around these calls and does not turn them into kernel reductions.
+
+## Full lower bound and exhaustive candidate list
+
+[SixNecessary.lean](six-covers/SixNecessary.lean) proves `ModularCovers.Six.twenty_two_le` and `ModularCovers.Six.necessary`. Every universal set has at least 22 elements. Every universal set of cardinality at most 22 equals a row in [sets.txt](six-covers/sets.txt). The kernel checks that the file gives 17 distinct sets, each containing 22 distinct primes. The converse, universality of each row, still relies on [upper_all.py](six-covers/upper_all.py).
+
+These two results depend on five native evaluations. Two verify the numerical rows and projections as described below. Two more establish the eight extra edges. The fifth runs [SixSearch.lean](six-covers/SixSearch.lean) on the 1,809 edges. The earlier 17-prime exclusion is logically unnecessary for these theorems and its native axiom does not appear in their reports.
+
+* [BoundedPairs.lean](six-covers/BoundedPairs.lean) proves a polynomial elimination procedure sound. At a common root reduce the larger polynomial by canceling its constant term, then divide out the variable and normalize the coefficients. A common root is nonzero since the trinomials have constant coefficient one. If the normalization divisor is a multiple of the prime, its checked size already bounds the prime. Otherwise the normalized equation remains valid. A nonzero constant ends the reduction.
+* [SpecialPairs.lean](six-covers/SpecialPairs.lean) checks all 14,036 inner-exponent pairs for separating indices 2, 3, 6, 18, 54, 162. The deliberately loose bound of 2^2048 suffices. This proof uses integer arithmetic and avoids expanding thousands of high-degree resultant identities in the repository.
+* [SixExtra.lean](six-covers/SixExtra.lean) verifies the eight residue rows, then uses CRT to impose zero at all other primes through the bound. No enumeration of those primes is required. Anchor replacement now supplies a genuine six-prime cover avoiding any proposed finite transversal disjoint from a row.
 
 ## Minimum number of test exponents
 

@@ -27,8 +27,22 @@ def check(targets, build):
         print("Building", name, flush=True)
         obj = build / (name + ".olean")
         if not obj.exists():
-            subprocess.run(["lean", "--root=" + str(source.parent), "-o", str(obj),
-                            str(source)], env=env, check=True)
+            command = ["lean", "--root=" + str(source.parent), "-o", str(obj)]
+            # Build only the closed search algorithm as a shared library.
+            # No downloaded binaries, cache, or changes to the proof terms.
+            fast = env.get("LEAN_FAST_SEARCH") == "1"
+            suffix = ".dll" if os.name == "nt" else (".dylib" if sys.platform == "darwin" else ".so")
+            plugin = build / ("TransversalCore" + suffix)
+            core = build / "TransversalCore.c"
+            if fast and name == "TransversalCore":
+                command.extend(["-c", str(core)])
+            if fast and name in {"SixSearch", "SixDirect"}:
+                command.append("--plugin=" + str(plugin))
+            subprocess.run(command + [str(source)], env=env, check=True)
+            if fast and name == "TransversalCore":
+                flags = [] if os.name == "nt" else ["-fPIC"]
+                subprocess.run(["leanc", "-shared", "-O3", *flags, "-o", str(plugin), str(core)],
+                               env=env, check=True)
         modules.append(name)
 
     for target in targets:
