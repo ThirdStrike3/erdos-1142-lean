@@ -864,3 +864,9 @@ Next formalization target is the lower bound on endpoints at budgets 18 and 19. 
 ## 2026-12-29 - review draft aligned with 95dca52
 
 Pinned the computational companion to 95dca52. The 15-page review PDF builds with Tectonic. Checked the final verification section and bibliography visually. No overfull boxes or unresolved references. The two constrained endpoint lower bounds are explicitly marked Python-assisted. The general theory and the computational applications remain in one draft for author review.
+
+## 2026-12-29 - verification details and two-prime density
+
+The abstract now states the sharp cutoff, minimum test count and size of the six-prime minimizers. It and Theorem 3 flag native evaluation. Section 1 restricts padding to sigma. The proof of Theorem 11 now supplies the two-prime classification used to compute d(C2). Checked the two pair patterns over all 105 residues through index 18 (prefix and full period), recovering exactly 22 residues.
+
+Reran upper_all.py for all 17 sets and inspected the failures set. The eight distinct late misses were 351, 477, 697, 897, 924, 2856, 6732, 20475. Section 6 lists them. Section 8 distinguishes Python leaf continuation from Lean's conservative credit above 599 and explains the recursive imports. No proof sources changed. The 15-page review draft still awaits the author's independent check.

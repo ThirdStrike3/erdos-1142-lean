@@ -25,9 +25,13 @@ computes every possible first failure of such a certificate.
 The same finite tree determines which finite sets of primes meet
 every certificate of bounded size. The bases admitting a certificate
 of bounded size have computable rational density, tending to one as
-the bound grows. Two computations illustrate the theory. For three
-primes we determine the minimum number of tests, and for six primes
-we classify all smallest sets meeting every minimum cover of that size.
+the bound grows. For sets of at most three primes, the sharp
+cutoff for consecutive tests is 4125, while 18 suitably chosen
+exponents are necessary and sufficient. The smallest sets meeting
+every genuine six-prime cover have size 22. Exactly 17 attain this
+minimum, and the same 17 solve the problem for all covers of size
+at most six. We verify both classifications in Lean using native
+evaluation.
 \end{abstract}
 
 \section{Two minimization problems}
@@ -118,21 +122,23 @@ The distinction between the two minima matters here. A change of
 base can introduce a smaller cover. We address this issue separately
 for the lower bounds.
 
-\begin{theorem}\label{th:six}
+\begin{theorem}[Verified in Lean using native evaluation]\label{th:six}
 We have $\tau(6)=\sigma(6)=22$. The two problems have exactly the same
 17 minimizers, given in Table~\ref{tab:answers}.
 \end{theorem}
 
 Sections~\ref{sec:tree}--\ref{sec:density} give the general theory.
 The computational applications start in Section~\ref{sec:sharp}.
-The proof of Theorem~\ref{th:six} is computer-assisted.
+The native checks in Theorem~\ref{th:six} rely on the Lean compiler and runtime.
 The earlier results are documented in the preprint~\cite{small}
 and its archived proof files~\cite{four}. They supply the historical
 comparison only. Together they give
 $\tau(m)=\sigma(m)=3,6,10,22$ for $m=3,4,5,6$, respectively.
-For clarity, a finite universal set for all size-$m$ covers also meets
-all smaller ones, since a smaller avoiding cover could be padded
-with fresh primes. The first three values suggest $\binom m2$. The fourth exceeds
+In computing $\sigma(m)$ it suffices to meet every cover of size
+exactly $m$. A smaller cover avoiding a finite set $S$ can be
+extended to size $m$ with fresh primes outside $S$. The extended
+cover is never genuine, so this argument does not apply to $\tau(m)$.
+The first three values suggest $\binom m2$. The fourth exceeds
 that prediction by seven.
 
 \section{A finite tree for arbitrary primes}\label{sec:tree}
@@ -519,7 +525,7 @@ would give 131479 for triples. The first-failure proof avoids this
 loss. Free slots are last used at indices 2, 3 and 6 respectively,
 so this implementation needs to factor polynomials only through
 degree six.
-\begin{theorem}
+\begin{theorem}\label{th:sharp}
 For either weak or proper divisibility,
 \[
  J(1)=3,\qquad J(2)=6,\qquad J(3)=4125.
@@ -752,13 +758,16 @@ from the sharp prefix example.
 \end{proof}
 
 \paragraph{The first densities.}
-The two-prime classification of~\cite{small} requires residue 2
-or 3 modulo 5 together with either residue 2 modulo 3 or residue
-3 or 5 modulo 7, apart from small bases. Thus
+The two-prime case in the proof of Theorem~\ref{th:sharp}
+leaves $(5,2)$ paired with $(3,2)$ or $(7,3)$, up to inversion.
+Restoring inverses gives $b\equiv2,3\pmod5$ together with either
+$b\equiv2\pmod3$ or $b\equiv3,5\pmod7$. For $b\ge4$ these weak
+witnesses are proper since $F_{j,k}(b)\ge b^2-b+1>7$. The two
+smaller bases do not affect density. By the Chinese remainder theorem,
 \[
  d(C_2)=\frac25\left(1-\frac23\frac57\right)=\frac{22}{105}.
 \]
-Using the genuine triple classification in the same paper gives
+Using the genuine triple classification of~\cite{small} gives
 \[
  d(C_3)=\frac{406915131250481442}{953024515562184065}
         \simeq 0.426972365.
@@ -820,7 +829,7 @@ differing at even one base differ on a progression of positive
 density. Apply Theorem~\ref{th:density}.
 \end{proof}
 
-\clearpage
+
 \section{The six-prime upper bound}
 \begin{table}[ht]
 \centering
@@ -884,7 +893,11 @@ A branch with none left is finished. At zero slots, if $M$ is
 empty, continue the power recurrence for the selected residues
 until an index missed also by the reserved prime is found.
 The checker fails if no such index is found by 100000.
-The largest first miss required is 20475.
+Across the leaves that need this continuation, the distinct first
+misses returned by \texttt{upper\_all.py} are
+\begin{equation}\label{eq:late}
+ 351,\ 477,\ 697,\ 897,\ 924,\ 2856,\ 6732,\ 20475.
+\end{equation}
 The following counts are for the shared tree.
 \[
 \begin{array}{c|rrrrrr}
@@ -948,6 +961,7 @@ Table~\ref{tab:answers}. Projecting any proposed transversal to
 the support preserves all hits. Thus no other prime can occur
 in a minimum set. This proves Theorem~\ref{th:six}.
 
+\clearpage
 \section{Verification and scope}
 From the root of the companion repository~\cite{code}, use Python
 3.10 or later with assertions enabled and run in sequence
@@ -986,9 +1000,14 @@ The kernel checks the sizes and distinctness of the 17 sets
 and primality of their elements. Two further native evaluations
 verify common-root tables for 115 index pairs and the branching
 argument for sufficiency. With $n$ primes left, some prime must
-serve two of any $n+1$ remaining indices. The search credits
-primes above 599 with all eight extra indices beyond 180,
-which can only enlarge the set of surviving branches.
+serve two of any $n+1$ remaining indices. Where Python continues the recurrence at surviving leaves,
+Lean adds the eight indices in~\eqref{eq:late} to $E$ from the outset.
+The cutoff 599 limits the cost of computing powers and periods.
+For $p\le599$ the order of a nonzero residue is at most 598, so
+a full period fits within 600 steps. Lean tests the two extra indices
+below 600 directly and uses a periodic test for the rest.
+For $p>599$ it credits all eight indices without testing them.
+This shortcut can retain extra branches but cannot exclude a cover.
 Each classification thus uses seven native evaluations.
 \paragraph{Triple tests.} For the test problem \texttt{EighteenLower.lean} proves the
 unrestricted lower bound of 18 exponents by kernel reduction.
@@ -999,10 +1018,18 @@ and one for the finite branches. The same method verifies the
 and the kernel-checked example at base 27730 give the sharp
 cutoff 4125. The stronger endpoint lower bounds for budgets
 18 and 19 still use Python.
-\paragraph{Replay.} Kernel replay checks the proofs conditional on the native results. Run
+\newpage
+\paragraph{Replay.} Kernel replay checks the proofs conditional on the native results.
+The script follows imports recursively. In particular,
+\texttt{TripleCutoff} imports \texttt{EighteenOptimal}, which
+imports \texttt{EighteenLower}. Run
 \begin{verbatim}
 lake env python research/replay.py SixOptimal TripleCutoff
 \end{verbatim}
+To reproduce~\eqref{eq:late} in Python, append
+\texttt{print(sorted(failures))} to \texttt{upper\_all.py}.
+The unmodified script prints only the largest such index.
+
 The earlier five-prime Lean theorem
 uses native evaluation. Neither formal verification of that theorem
 nor the historical numerical searches are logical dependencies of
@@ -1019,7 +1046,7 @@ proofs, the design and implementation of the computations, the
 Lean formalizations and the drafting of the manuscript. This is
 a working draft pending independent review by the author.
 
-\clearpage
+
 \begin{thebibliography}{9}
 \bibitem{ck} C.~K.~Caldwell and T.~Komatsu,
 \href{https://math.colgate.edu/~integers/k36/k36.pdf}{Powers of
