@@ -387,6 +387,80 @@ $-1$ modulo their respective primes. The file
 \texttt{SharpTriple.lean} verifies this example in the Lean kernel.
 \end{proof}
 
+\begin{corollary}
+For sets of at most three primes, the possible first failures,
+under either convention, are precisely
+\[
+\begin{gathered}
+2,3,4,5,6,7,9,11,13,15,18,21,27,30,33,39,42,45,51,63,\\
+78,87,99,165,429,4125.
+\end{gathered}
+\]
+Thus these 26 tests alone suffice. Above 99 the complete list of
+patterns, up to independent inversions, is
+\[
+\begin{array}{c|ccc}
+165 &(7,3)&(23,15)&(19381,7854)\\
+429 &(7,3)&(23,15)&(79,3)\\
+4125 &(7,3)&(23,15)&(251,120).
+\end{array}
+\]
+Each row is realized for all sufficiently large bases satisfying
+its congruences.
+\end{corollary}
+\begin{proof}
+The anchor always handles 8 once it has handled 2. Thus for a
+first failure beyond 9 a second prime has already served two of
+the three displayed anchor misses in the preceding proof. Both
+primes now give proper service whenever they divide a difference
+at a later index. For the pair, the script \texttt{spectrum.py}
+checks directly that the selected misses are the first two if
+two exist, and both are at most 33. If the failure is at or
+before the second miss it must be a selected miss. This also
+handles pairs with fewer than two misses. Otherwise the third
+prime has served both, so the first failure must be the first
+weak failure of a completed triple. Taking the union of the
+queried indices and the first failures gives the displayed list.
+Only the three stated patterns fail first above 99.
+
+For the reverse inclusion the script constructs a CRT witness
+for each index, taking the base at least the product of the primes
+to ensure properness. It checks each prefix and its failed endpoint
+by direct modular powers. Inverting residues preserves the weak
+pattern and taking large lifts again ensures properness.
+This argument gives all possible first failures without claiming
+that every sufficient set of tests must contain all 26 indices.
+\end{proof}
+
+\begin{corollary}
+Among subsets of the preceding list $Q$, the unique smallest
+sufficient test for either convention consists of the 21 indices
+\[
+ T=Q\setminus\{27,39,42,45,165\}.
+\]
+\end{corollary}
+\begin{proof}
+All anchor and pair queries are in $T$. For each completed triple
+that misses a member of $Q$, direct power tests find a miss in
+$T$. Passing $T$ thus gives weak coverage. In a completed branch
+each prime has already served properly by 33 if the tests were
+proper. Branches terminating with fewer than two pair misses
+require only the anchor, the second prime and possibly a witness
+for the one remaining miss. All have likewise been used by 33.
+Since $T$ contains every possible first failure through 33 except
+27, we must also check properness at 27. The anchor and second
+prime were used by 9. If neither handles 27 and the third prime
+has not yet served, then 27 is the first pair miss, contrary to
+the pair query list. Thus 27 is covered properly as well.
+
+For each $j\in T\setminus\{63\}$ there is a CRT example missing
+exactly $j$ within $Q$. Two further examples miss respectively
+$\{27,63\}$ and $\{39,63\}$ within $Q$. These assertions are
+checked in \texttt{spectrum.py} using large lifts. Thus 20 tests
+are forced and only 63 can complete them with one more test.
+The restriction to subsets of $Q$ is essential to this argument.
+\end{proof}
+
 \section{Natural densities of bases}
 
 Let $W_m$ and $C_m$ be the sets of bases admitting, respectively,
@@ -698,6 +772,7 @@ From the root of the companion repository~\cite{code}, use Python
 3.10 or later with assertions enabled and run in sequence
 \begin{verbatim}
 python -B research/uniform-tests/cutoff.py
+python -B research/uniform-tests/spectrum.py
 python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py

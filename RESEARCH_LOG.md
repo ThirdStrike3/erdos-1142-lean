@@ -820,3 +820,7 @@ No direct submission. The proposed b-file is included for review.
 Added [the separate follow-up draft and verification guide](research/uniform-tests/README.md). A finite tree with at most two transitions per prime gives a computable uniform prefix for arbitrary bases. Its accepting nodes also give finite transversal tests. Proper and weak cover existence at bounded size agree almost everywhere. Almost every base admits a finite proper cover avoiding any prescribed finite set. The exact least triple test is 4125. A clean three-module Lean kernel replay passed for its sharpness witness. Python checks passed for the upper bound, density, period and lifting examples. The 17 sets in the manuscript match sets.txt. General proofs await author review. No submission was made.
 
 The previously requested archives were already published as [v3](https://zenodo.org/records/25700416) and [v8](https://zenodo.org/records/25700474). Archive checksums were checked. These releases precede the six-prime and uniform-test work. Keep them intact.
+
+## 2026-12-29 - first failures and sparse tests
+
+[spectrum.py](research/uniform-tests/spectrum.py) and Section 4 of the draft give the exact 26 first failures for at most three primes. Above 99 only 165, 429 and 4125 occur. Each has one pattern up to inversion. Twenty singleton obstructions and two doubletons prove the unique minimum subset of the 26 has size 21. Its optimality over unrestricted exponents remains open. The upper arguments and CRT examples are computer-assisted.

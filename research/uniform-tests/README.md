@@ -8,6 +8,7 @@ Run sequentially from the repository root with Python 3.10 or newer and assertio
 
 ```
 python -B research/uniform-tests/cutoff.py
+python -B research/uniform-tests/spectrum.py
 python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py
@@ -15,6 +16,7 @@ lake env python research/replay.py SharpTriple
 ```
 
 * The last exponent needed for any given set of at most one, two or three primes is respectively 3, 6 or 4125, uniformly in the base. The same bounds hold for weak divisibility. The cutoff script uses the five-cover resultant routines, with 38 + 125 + 37 completed triple tests. Base 27730 and primes 7, 23, 251 pass properly through 4124 and fail even weakly at 4125. The three-module Lean 4.30.0 replay proves this last example. Both theorems use only propext, Classical.choice and Quot.sound.
+* The possible first failures form a set Q of size 26 for either convention. The spectrum script prints the first failure, base and primes for each example. It checks every late pattern above 99 and proves the finite checks for a unique smallest sufficient subset of Q. This subset has 21 members. Minimality among arbitrary tests remains open.
 * The density of bases admitting at most three primes is 406915131250481442/953024515562184065. Exactly three gives 621701412540928628/2859073546686552195. The first script for densities reads the earlier Lean residue tables and measures the union by two algorithms. The independent enumeration derives the conditions from the cutoff branches before comparing with the tables. It shares the partition routine. Both yield the same 134 minimal partial residue assignments. The least period for weak coverage is 2859073546686552195.
 * The examples check the hypotheses for prescribing the least possible largest prime at sizes four, five and six. The progression argument is in the paper.
 
