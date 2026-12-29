@@ -23,7 +23,9 @@ the existence of a proper prime divisor from the set for some
 $b^j+1-b^k$, $1\le k<j$, at each $2\le j\le J(m)$ suffices for all
 $j\ge2$. A finite tree of depth at most $2m$ also computes a finite
 hypergraph characterizing the finite prime sets meeting every such cover.
-For three primes the sharp last test exponent is 4125.
+For three primes the sharp prefix ends at 4125. Allowing arbitrary
+indices, exactly 18 tests suffice and the least possible largest
+index for 18 tests is 1876875.
 The bases admitting a cover of size at most $m$ have computable rational density. These densities tend to one, yet each is strictly below one.
 For six primes we prove by computation that the least size of a set
 meeting all covers at bases with minimum cover size six is 22.
@@ -461,6 +463,86 @@ are forced and only 63 can complete them with one more test.
 The restriction to subsets of $Q$ is essential to this argument.
 \end{proof}
 
+\begin{theorem}
+For sets of at most three primes, the minimum number of individual
+exponents in a fixed sufficient test is 18, for either convention.
+Among tests of this size the least possible largest exponent is
+1876875. One optimal choice is
+\[
+ U=\{2,3,4,5,6,7,9,11,13,15,18,21,30,33,78,99,13833,1876875\}.
+\]
+\end{theorem}
+\begin{proof}
+The finite checks below are in \texttt{minimum.py}.
+All anchor and pair queries belong to $U$. Every completed triple
+with a failure misses an index in $U$, by direct exponentiation.
+As before, properness follows since the anchor and second prime
+have served by 9 and the first index requiring the third prime,
+if any, is tested. All subsequent differences exceed those earlier
+witnesses. This proves sufficiency.
+
+For the lower bound take 18 examples with pairwise disjoint
+nonempty failure sets. All use CRT lifts at least as large as
+the product of the primes so weak and proper failures coincide.
+Thirteen examples have singleton failure sets, one for each of
+\[
+ 2,3,4,5,6,9,11,13,15,21,30,33,99.
+\]
+Two more have failure sets $\{18,54\}$ and $\{42,66,78,90\}$.
+The script specifies the residues and checks the complete prefix
+and one period for each. The last three rows are
+\[
+\begin{array}{ccc|r}
+\multicolumn{3}{c|}{(p,x)}&\text{First failure}\\
+(7,2)&(23,9)&(3,2)&7\\
+(7,3)&(23,13)&(47,6)&39\\
+(7,3)&(23,15)&(79,3)&429
+\end{array}
+\]
+They pass all indices in the preceding 15 failure sets.
+The first misses only nonmultiples of three and the others miss
+only multiples of three. The latter two never fail together,
+as verified over the joint prefix and period. Thus any sufficient
+test must meet 18 disjoint sets.
+
+To bound the last index, retain the completed triples that fail
+somewhere but pass $U\setminus\{13833,1876875\}$. After sorting
+and deduplication there are 16. Take large CRT lifts again.
+Every one passes the 13 forced indices and misses only indices
+congruent to 3 modulo 6. Thus neither of the two forced even
+choices nor the choice for the first of the last three rows can
+detect any of these failures. Only two tests remain.
+
+For each $j\equiv3\bmod6$ in increasing order record the subset
+of these 16 examples passing $j$, using their periodic tables.
+Two tests detect all 16 precisely when the corresponding subsets
+are disjoint. Upon encountering a new subset compare it with
+all subsets seen so far, including itself. Repeated subsets require
+no new comparisons. The first disjoint pair is obtained at
+$j=1876875$, proving the endpoint bound.
+\end{proof}
+
+\begin{corollary}
+For a budget of 19 tests the least endpoint is 27405.
+For any budget of at least 20 it is 4125.
+\end{corollary}
+\begin{proof}
+Keep the 16 members of $U$ through 99 and adjoin respectively
+\[
+ \{4125,22737,27405\}\qquad\text{or}\qquad
+ \{39,1287,1827,4125\}.
+\]
+The same branch checks prove sufficiency. With 19 tests at most
+three indices can detect failures among the 16 auxiliary examples.
+In the preceding scan store also all pairwise intersections of
+subsets seen so far. A new subset disjoint from one such
+intersection first occurs at 27405. This checks all triples since
+one can take the last subset as the new one. The scan also checks
+four tests by comparing a new pairwise intersection with the stored
+intersections. For 20 or more tests the lower bound already follows
+from the sharp prefix example.
+\end{proof}
+
 \section{Natural densities of bases}
 
 Let $W_m$ and $C_m$ be the sets of bases admitting, respectively,
@@ -773,6 +855,7 @@ From the root of the companion repository~\cite{code}, use Python
 \begin{verbatim}
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
+python -B research/uniform-tests/minimum.py
 python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py

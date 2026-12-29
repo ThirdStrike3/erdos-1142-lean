@@ -824,3 +824,7 @@ The previously requested archives were already published as [v3](https://zenodo.
 ## 2026-12-29 - first failures and sparse tests
 
 [spectrum.py](research/uniform-tests/spectrum.py) and Section 4 of the draft give the exact 26 first failures for at most three primes. Above 99 only 165, 429 and 4125 occur. Each has one pattern up to inversion. Twenty singleton obstructions and two doubletons prove the unique minimum subset of the 26 has size 21. Its optimality over unrestricted exponents remains open. The upper arguments and CRT examples are computer-assisted.
+
+## 2026-12-29 - exact unrestricted test size and endpoint tradeoff
+
+Resolved the open question in the preceding entry. For up to three primes the minimum number of exponent tests is 18. The least possible last exponents with budgets 18, 19 and 20 are 1876875, 27405 and 4125. [Verification guide and explicit tests](research/uniform-tests/README.md). The 18 disjoint examples, 16 auxiliary triples, endpoint search and upper tests all replayed with assertions enabled. Both service conventions are covered. The manuscript remains a review draft. A next formalization target is the disjoint-example lower bound.
