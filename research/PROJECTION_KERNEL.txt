@@ -1,0 +1,71 @@
+Lean 4.30.0, Windows. Incremental replay with one Lean thread.
+SixRows, SixReplacement, ProjectionBounds and SixProjected built before this log.
+All ten modules replayed below. Other compiled imports reused.
+The two searches used the optional TransversalCore library.
+For a clean build run lake env python research/replay.py SixOptimal.
+Native results listed in the reports remain trusted.
+
+Building SixDirect
+'ModularCovers.Six.eighteen_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ obstruct._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1]
+Building SixExtra
+'_private.SixExtra.0.ModularCovers.Six.specialVerified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.special_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ special_pairs._native.native_decide.ax_1_1]
+Building SixSearch
+'ModularCovers.Six.classified' depends on axioms: [propext, classified._native.native_decide.ax_1_1]
+Building SixNecessary
+'ModularCovers.Six.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1]
+'ModularCovers.Six.twenty_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1]
+Building SixFinite
+'ModularCovers.Sieve.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked._native.native_decide.ax_1_1]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1]
+replaying SixOptimal
+replaying SixFinite
+replaying SixNecessary
+replaying SixSearch
+replaying SixExtra
+replaying SixDirect
+replaying SixProjected
+replaying ProjectionBounds
+replaying SixReplacement
+replaying SixRows
+PASS

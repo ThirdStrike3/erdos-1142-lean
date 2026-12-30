@@ -98,10 +98,39 @@ private def readRows (s : String) : List (Nat × List Nat × List Nat) :=
     | b :: data => some (b, data.take 6, data.drop 6)
     | [] => none
 
-def rows :=
+private def parsedRows : List (Nat × List Nat × List Nat) :=
   readRows (include_str "witnesses.txt") ++
   readRows (include_str "extended.txt") ++
   readRows (include_str "additional.txt")
+
+abbrev Row := Nat × List Nat × List Nat
+
+open Lean Elab Tactic Command in
+elab "row_block " name:ident start:num : command => do
+  elabCommand (← `(def $name : List Row := by
+    run_tac closeMainGoal `rows (toExpr (((parsedRows.drop $start).take 100)))))
+
+row_block block0 0
+row_block block100 100
+row_block block200 200
+row_block block300 300
+row_block block400 400
+row_block block500 500
+row_block block600 600
+row_block block700 700
+row_block block800 800
+row_block block900 900
+row_block block1000 1000
+row_block block1100 1100
+row_block block1200 1200
+row_block block1300 1300
+row_block block1400 1400
+row_block block1500 1500
+row_block block1600 1600
+row_block block1700 1700
+row_block block1800 1800
+
+def rows := List.flatten [block0, block100, block200, block300, block400, block500, block600, block700, block800, block900, block1000, block1100, block1200, block1300, block1400, block1500, block1600, block1700, block1800]
 
 def edges := rows.map fun r => r.2.1
 

@@ -908,3 +908,7 @@ The 2,657,212-byte certificate regenerated exactly. Of 15,925 prime cases, 13,62
 The revised Theorem 15 combines the previous Corollary 15 and Theorem 16, retaining the conclusion for all budgets above 20. The abstract distinguishes the standard-axiom triple results from the six-prime proofs. Section 8 identifies both imports of EndpointOptimal.
 
 Ran upper_all.py --show-misses at the code revision fa1ac15. All 17 upper bounds passed and the eight misses matched equation (1). The independent branch calculation gave 406915131250481442/953024515562184065 before comparison with the old tables. Both lists of 134 minimal conditions agreed. The revised manuscript passed second.py and typeset in 17 pages.
+
+## 2026-12-30 - projections without native evaluation
+
+The kernel checks 87 pairs in 13 batches and the 72 index lists used by the projections. Both six-prime classifications now have four native dependencies. All ten rebuilt modules passed replay. See [the log](research/PROJECTION_KERNEL.txt). The new constant bound is deliberately loose and leaves the rows and classification unchanged.
