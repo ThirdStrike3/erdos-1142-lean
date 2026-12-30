@@ -1,4 +1,5 @@
 """Exact upper certificate. Recompute all resultants without search data."""
+from argparse import ArgumentParser
 from collections import Counter
 from functools import cache
 from itertools import combinations, product
@@ -112,6 +113,10 @@ def exclude(missing, slots, used, active):
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--show-misses", action="store_true",
+                        help="list distinct first misses beyond 180 at surviving leaves")
+    args = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions")
     sets = [set(map(int, line.split())) for line in
@@ -131,3 +136,5 @@ if __name__ == "__main__":
     print("Verified", len(sets), "upper bounds", sorted(nodes.items()))
     print(dict(resultant_stats))
     print(pair.cache_info(), "last failure", max(failures, default=0))
+    if args.show_misses:
+        print("First misses beyond 180:", sorted(failures))

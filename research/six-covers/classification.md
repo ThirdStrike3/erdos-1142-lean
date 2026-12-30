@@ -22,7 +22,7 @@ The second verifies every entry for unbounded bases and primes.
 
 ~~~sh
 python -B research/six-covers/strengthened.py --classify
-python -B research/six-covers/upper_all.py
+python -B research/six-covers/upper_all.py --show-misses
 ~~~
 
 ### Why the list is exhaustive
