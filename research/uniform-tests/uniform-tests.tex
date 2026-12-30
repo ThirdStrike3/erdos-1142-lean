@@ -1040,6 +1040,8 @@ From the root of the companion repository~\cite{code}, use Python
 3.10 or later with assertions enabled and run in sequence
 {\small
 \begin{verbatim}
+python -B research/uniform-tests/generate_triple.py
+python -B research/six-covers/generate_upper.py
 python -B research/uniform-tests/tree.py
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
@@ -1052,7 +1054,7 @@ python -B research/six-covers/strengthened.py --classify
 python -B research/six-covers/upper_all.py
 \end{verbatim}
 }
-\paragraph{Timing and factorization.} On a single Windows run with CPython 3.14.7, the two six-prime
+\paragraph{Timing and factorization.} On a single Windows run with CPython 3.14.7, the last two
 commands took approximately 36 and 26 seconds respectively,
 measured separately with a monotonic wall clock. The upper check
 computed 11541 nonzero integer resultants, the largest of absolute
@@ -1071,9 +1073,9 @@ original rows, projections, high-degree polynomial reductions
 and final search. The kernel checks the eight additional residue rows. The reductions cancel
 constant coefficients and divide out the variable at nonzero roots.
 The kernel checks the sizes and distinctness of the 17 sets
-and primality of their elements. Two further native evaluations
-verify common-root tables for 115 index pairs and the branching
-argument for sufficiency. With $n$ primes left, some prime must
+and primality of their elements. One further native evaluation
+checks the branching search for sufficiency. The kernel checks
+the common-root tables for 115 index pairs. With $n$ primes left, some prime must
 serve two of any $n+1$ remaining indices. Where Python continues the recurrence at surviving leaves,
 Lean adds the eight indices in~\eqref{eq:late} to $E$ from the outset.
 The cutoff 599 limits the cost of computing powers and periods.
@@ -1082,7 +1084,7 @@ a full period fits within 600 steps. Lean tests the two extra indices
 below 600 directly and uses a periodic test for the rest.
 For $p>599$ it credits all eight indices without testing them.
 This shortcut can retain extra branches but cannot exclude a cover.
-Each classification thus uses six native evaluations.
+Each classification thus uses five native evaluations.
 \paragraph{Triple tests.} For the test problem \texttt{EighteenLower.lean} proves the
 unrestricted lower bound of 18 exponents by kernel reduction.
 The lower bounds on the two largest exponents also use only
@@ -1092,10 +1094,48 @@ the long scan by short lists of odd multiples. For example, with
 both rows 5 and 6 of Theorem~\ref{th:second}, since the other must
 detect row 4, which excludes $11\bmod22$. This leaves only 17 odd
 multiples of 53625 to consider for the first test.
-The three sufficiency proofs share one native evaluation checking
-the joint roots for 14 exponent pairs and their tabulation.
-The kernel checks all three branching computations.
-\newpage
+All three sufficiency proofs, including the common-root checks
+for 14 index pairs, now use only standard Lean axioms.
+
+\paragraph{Checking common roots.}
+For each pair of trinomials $f,g$ the file \texttt{LinearRoots.lean}
+checks two integer polynomial identities
+\[
+ uf+vg=C,\qquad wf+zg=A+BX.
+\]
+Here $C$ divides the sixteenth power of the product of a supplied
+list of primes, checked by trial division through their square roots.
+Thus a common root modulo a prime $p$ requires $p$ to be on the
+list. If $p\nmid B$, a listed residue satisfying $A+Bx\equiv0\bmod p$
+is the only possible root. Otherwise the checker tests every residue
+modulo $p$ for this particular pair. Extra roots in the tables are
+harmless because the branching proof must account for them all.
+
+For example, take $f=X^3-X+1$ and $g=X^4-X^3+1$. The first
+table for triples contains the identities
+\[
+\begin{aligned}
+ (2-X-2X^2-X^3)f+(3+3X+X^2)g&=5,\\
+ (-1+X+X^2)f-(2+X)g&=X-3.
+\end{aligned}
+\]
+Thus the only candidate is $3\bmod 5$, and substitution shows
+it is a common root. The other residue in the table for indices
+3 and 4 comes from different inner exponents.
+
+The following counts include repeated primes for different inner
+exponents.
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{Inner pairs}&\text{Linear cases}&\text{Exceptions}&
+ \text{Residues scanned}\\\midrule
+ \text{Triple tests}&459&498&101&549\\
+ \text{Six-prime bound}&11541&13626&2299&18104\\
+\bottomrule
+\end{array}
+\]
+The largest exceptional primes are 59 and 373, respectively.
 \paragraph{Replay.} Kernel replay checks the proofs conditional on the native results.
 The script follows imports recursively. In particular,
 \texttt{EndpointSecond} imports \texttt{EndpointOptimal}, which imports
@@ -1104,6 +1144,13 @@ imports \texttt{EighteenLower}. Run
 \begin{verbatim}
 lake env python research/replay.py SixOptimal EndpointSecond
 \end{verbatim}
+The \texttt{\#print axioms} reports list each theorem’s dependencies. Here \texttt{attainable\_iff} has just
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The reports for \texttt{minimum\_universal\_iff} and
+\texttt{minimum\_strong\_iff} also list the five native results above.
+The two certificate generators supply data only. Lean checks the
+identities and completeness of the root lists independently.
+
 To reproduce~\eqref{eq:late} in Python, append
 \texttt{print(sorted(failures))} to \texttt{upper\_all.py}.
 The unmodified script prints only the largest such index.
@@ -1125,6 +1172,7 @@ Lean formalizations and the drafting of the manuscript. This is
 a working draft pending independent review by the author.
 
 
+\clearpage
 \begin{thebibliography}{9}
 \bibitem{ck} C.~K.~Caldwell and T.~Komatsu,
 \href{https://math.colgate.edu/~integers/k36/k36.pdf}{Powers of
@@ -1149,7 +1197,7 @@ code archive v3}, 2026. See the research note on finite universal sets.
 \emph{Small modular covers for prime differences from powers}},
 version 8, 2026. See the directories \texttt{research/four-covers}
 and \texttt{research/five-covers}.
-\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/1e3eefc1065a2cf84647b9382b58b5ee7e319983}{Uniform tests and six-prime classification},
-companion files at revision \texttt{1e3eefc}, 2026.
+\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/10e8269dc5daa6da2a6d709d2c82672614845b1f}{Uniform tests and six-prime classification},
+companion files at revision \texttt{10e8269}, 2026.
 \end{thebibliography}
 \end{document}
