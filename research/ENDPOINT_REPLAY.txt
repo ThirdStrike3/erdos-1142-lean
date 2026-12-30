@@ -1,0 +1,86 @@
+Lean 4.30.0 on Windows. Incremental build and kernel replay, 30 December 2026.
+The five endpoint modules and four affected six-prime modules were rebuilt
+from source against existing dependencies. SixSearch used the compiled
+TransversalCore. Native calls remain trusted. The three further results on
+second exponents were built and replayed separately after this run.
+For a fresh build use lake env python research/replay.py SixOptimal EndpointSecond.
+
+Building EndpointRows
+'ModularCovers.TestBound.Endpoints.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointData
+'ModularCovers.TestBound.Endpoints.v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointArithmetic
+Building EndpointLower
+'ModularCovers.TestBound.Endpoints.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.Endpoints.lower19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointOptimal
+'ModularCovers.TestBound.endpoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.attainable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ nineteen._native.native_decide.ax_1_1,
+ twenty._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+Building SixExtra
+'_private.SixExtra.0.ModularCovers.Six.specialVerified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.special_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ special_pairs._native.native_decide.ax_1_1]
+Building SixSearch
+'ModularCovers.Six.classified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1]
+Building SixNecessary
+'ModularCovers.Six.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.twenty_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+replaying SixOptimal
+replaying SixNecessary
+replaying SixSearch
+replaying SixExtra
+replaying EndpointOptimal
+replaying EndpointLower
+replaying EndpointArithmetic
+replaying EndpointData
+replaying EndpointRows
+PASS

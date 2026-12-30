@@ -1,6 +1,6 @@
 # The minimum universal sets for six-prime covers
 
-**Ï„(6) = 22. There are exactly 17 minimum sets.** The
+**τ(6) = 22. There are exactly 17 minimum sets.** The
 [full list](sets.txt) has one set per line in increasing order.
 Their intersection consists of all 16 odd primes through 59.
 Each set meets every cover of size at most six. Minimality and
@@ -11,7 +11,7 @@ standard-library Python. It does not rely on Lean, native evaluation
 axioms or a SAT solver. The [first counterexample](initial.md) and
 [exact minimum proof](README.md) can still be replayed separately.
 
-The [Lean verification](../LEAN_LOWER.md) proves both directions using five native checks for necessity and two for sufficiency. The Python computation below gives an independent route to all 17 upper bounds.
+The [Lean verification](../LEAN_LOWER.md) proves both directions using four native checks for necessity and two for sufficiency. The Python computation below gives an independent route to all 17 upper bounds.
 
 ## Verification
 

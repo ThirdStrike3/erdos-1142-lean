@@ -876,3 +876,11 @@ Reran upper_all.py for all 17 sets and inspected the failures set. The eight dis
 [Zenodo v1](https://doi.org/10.5281/zenodo.25770728) is a separate review preprint with [concept DOI](https://doi.org/10.5281/zenodo.25770727). It references paper v8 and software v3. The [GitHub prerelease](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/uniform-tests-v1) is pinned to 6b5c68aa4536be06306c07c08d251f6932e6714d. The PDF, ZIP and SHA256SUMS.txt matched the local files on both services. The draft awaits independent author review.
 
 Mirrored [paper v8](https://doi.org/10.5281/zenodo.25700474) at tag modular-covers-paper-v8 on 21761c4 and checked all three asset hashes. Kept [software v3](https://doi.org/10.5281/zenodo.25700416) as the latest stable GitHub release. Its notes now distinguish the historical five-prime bounds from the subsequent exact result. The root citation file identifies the software series. See the README for the separate paper DOIs.
+
+## 2026-12-30 - endpoint lower bounds and second-largest tests in Lean
+
+The lower bounds 1876875 and 27405 now use only standard axioms. EndpointOptimal proves the full budget versus endpoint equivalence for either service convention. The combined converse uses four native checks across the three constructions. Eleven explicit rows and short lists of odd multiples suffice for the new lower proofs. See [argument and commands](research/uniform-tests/endpoints.md).
+
+For the six-prime classification, reified the eight extra residue rows and checked them by kernel reduction. The two final equivalences now each use six native evaluations, down from seven in v1. Rebuilt and replayed the nine new or affected modules on the prior dependencies. See [replay record](research/ENDPOINT_REPLAY.txt).
+
+Then built and replayed EndpointRigidity, EndpointTwenty and EndpointSecond separately. With the largest exponent fixed at its minimum, the least second-largest exponents are 13833, 22737 and 1827. The 19-test maximum forces 22737. At the two 20-test optima all four of 39, 1287, 1827 and 4125 are necessary. The necessity statements use only standard axioms. Each sharp equivalence retains two native checks for sufficiency. No change to the historical Zenodo v1 preprint.

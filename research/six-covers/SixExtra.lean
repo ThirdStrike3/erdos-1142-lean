@@ -9,8 +9,13 @@ private def parse : List Nat → List Periodic.Slot
   | p::x::l => (x,p)::parse l
   | _ => []
 
-def specialRows := (((include_str "residues.txt").splitOn "\n").map fun s =>
+private def parsedRows : List (List Periodic.Slot) := (((include_str "residues.txt").splitOn "\n").map fun s =>
   parse ((s.trimAscii.toString.splitOn " ").filterMap String.toNat?)).filter (!·.isEmpty)
+
+-- Reify the input only. All properties of these rows are proved below.
+open Lean Elab Tactic in
+def specialRows : List (List Periodic.Slot) := by
+  run_tac closeMainGoal `specialRows (toExpr parsedRows)
 
 def specialEdges := specialRows.map fun ss => ss.map Prod.snd
 
@@ -23,10 +28,14 @@ private def readyExtra (ss : List Periodic.Slot) : Prop :=
     indices.Pairwise (fun i j => (Periodic.test s i && Periodic.test s j) = false)) ∧
   Periodic.check ((4,13)::ss) 200 = true
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
 private theorem specialVerified : specialRows.length = 8 ∧
     ∀ ss ∈ specialRows, readyExtra ss := by
   unfold readyExtra
-  native_decide
+  decide +kernel
+
+#print axioms specialVerified
 
 private theorem prescribe (M : Nat) (r : Nat → Nat) :
     ∃ b, ∀ p : Nat, p.Prime → p ≤ M → b ≡ r p [MOD p] := by

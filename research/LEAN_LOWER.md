@@ -3,12 +3,12 @@
 Run from the repository root with the pinned Lean 4.30.0 toolchain and Mathlib dependencies.
 
 ```
-lake env python research/replay.py SixOptimal TripleCutoff
+lake env python research/replay.py SixOptimal EndpointSecond
 ```
 
 For a faster search, set the environment variable `LEAN_FAST_SEARCH=1`. In PowerShell use `$env:LEAN_FAST_SEARCH='1'` before running the command. This optional path compiles [TransversalCore.lean](six-covers/TransversalCore.lean) via Lean and leanc into a temporary shared library for the two finite searches. It uses the same proof statements, algorithm and native evaluation trust assumption. The compiled path was tested on Windows.
 
-The [34-module replay record](LEAN_REPLAY.txt) at revision 25eeb76 includes the original axiom reports for SixOptimal and EighteenOptimal. TripleCutoff also imports SharpTriple, bringing the current total to 36. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
+The [34-module replay record](LEAN_REPLAY.txt) at revision 25eeb76 includes the original axiom reports for SixOptimal and EighteenOptimal. The current command builds 44 modules including the eight endpoint modules added after the v1 preprint. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow several minutes for the six-prime search. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
 
 ## Universal sets for genuine six-prime covers
 
@@ -22,11 +22,11 @@ The [34-module replay record](LEAN_REPLAY.txt) at revision 25eeb76 includes the 
 
 [SixNecessary.lean](six-covers/SixNecessary.lean) proves `ModularCovers.Six.twenty_two_le` and `ModularCovers.Six.necessary`. Every universal set has at least 22 elements. Every universal set of cardinality at most 22 equals a row in [sets.txt](six-covers/sets.txt). The kernel checks that the file gives 17 distinct sets, each containing 22 distinct primes. The converse is proved separately below.
 
-These two results depend on five native evaluations. Two verify the numerical rows and projections as described below. Two more establish the eight extra edges. The fifth runs [SixSearch.lean](six-covers/SixSearch.lean) on the 1,809 edges. The earlier 17-prime exclusion is logically unnecessary for these theorems and its native axiom does not appear in their reports.
+These two results depend on four native evaluations. Two verify the numerical rows and projections as described below. One checks the polynomial reductions for the extra edges. The fourth runs [SixSearch.lean](six-covers/SixSearch.lean) on the 1,809 edges. The earlier 17-prime exclusion is logically unnecessary for these theorems and its native axiom does not appear in their reports.
 
 * [BoundedPairs.lean](six-covers/BoundedPairs.lean) proves a polynomial elimination procedure sound. At a common root reduce the larger polynomial by canceling its constant term, then divide out the variable and normalize the coefficients. A common root is nonzero since the trinomials have constant coefficient one. If the normalization divisor is a multiple of the prime, its checked size already bounds the prime. Otherwise the normalized equation remains valid. A nonzero constant ends the reduction.
 * [SpecialPairs.lean](six-covers/SpecialPairs.lean) checks all 14,036 inner-exponent pairs for separating indices 2, 3, 6, 18, 54, 162. The deliberately loose bound of 2^2048 suffices. This proof uses integer arithmetic and avoids expanding thousands of high-degree resultant identities in the repository.
-* [SixExtra.lean](six-covers/SixExtra.lean) verifies the eight residue rows, then uses CRT to impose zero at all other primes through the bound. No enumeration of those primes is required. Anchor replacement now supplies a genuine six-prime cover avoiding any proposed finite transversal disjoint from a row.
+* [SixExtra.lean](six-covers/SixExtra.lean) reads the eight residue rows as a literal Lean list. The kernel checks the prime and residue conditions, separation and periodic coverage by reduction. The proof then uses CRT to impose zero at all other primes through the bound. No enumeration of those primes is required. Anchor replacement now supplies a genuine six-prime cover avoiding any proposed finite transversal disjoint from a row.
 
 ## Sufficiency and both classifications
 
@@ -36,11 +36,11 @@ These two results depend on five native evaluations. Two verify the numerical ro
 2. [SieveSound.lean](six-covers/SieveSound.lean) proves the search in [SieveCore.lean](six-covers/SieveCore.lean) sound. With at most n primes left, some prime must serve two of any n+1 outstanding indices. Branch over all possible pairs and common roots, exclude forbidden or already used primes, and remove the indices credited to that root.
 3. [SixJoint.lean](six-covers/SixJoint.lean) checks completeness of the common-root tables using integer polynomial identities and exhaustive residue checks. The 115 index pairs involve 11,541 inner-exponent pairs. Run `python -B research/six-covers/generate_upper.py` to compare the stored certificate with a fresh generation. Lean checks the data independently.
 4. [SieveRules.lean](six-covers/SieveRules.lean) maps codes 181 through 188 to 351, 477, 697, 897, 924, 2856, 6732 and 20475. Every prime above 599 receives credit for all eight late indices. This can only make it harder to exclude a cover.
-5. [SixFinite.lean](six-covers/SixFinite.lean) checks all 17 rows. The two upper native evaluations check the joint tables and the search. Each final equivalence has seven native dependencies in total, including the five lower checks. The separate [Python proof](six-covers/classification.md) remains reproducible without Lean.
+5. [SixFinite.lean](six-covers/SixFinite.lean) checks all 17 rows. The two upper native evaluations check the joint tables and the search. Each final equivalence has six native dependencies in total, including the four lower checks. The separate [Python proof](six-covers/classification.md) remains reproducible without Lean.
 
 ## Minimum number of test exponents
 
-[EighteenLower.lean](uniform-tests/EighteenLower.lean) proves `ModularCovers.TestBound.eighteen_le`. Every fixed finite set of exponents sufficient for all bases and sets of at most three primes has size at least 18. The Boolean parameter chooses weak or proper divisibility. The proof allows any exponents, including redundant indices below 2. The matching upper bound is also formalized. The [endpoint tradeoff](uniform-tests/README.md) remains Python-assisted.
+[EighteenLower.lean](uniform-tests/EighteenLower.lean) proves `ModularCovers.TestBound.eighteen_le`. Every fixed finite set of exponents sufficient for all bases and sets of at most three primes has size at least 18. The Boolean parameter chooses weak or proper divisibility. The proof allows any exponents, including redundant indices below 2. The matching upper bound is also formalized. The [endpoint tradeoff](uniform-tests/endpoints.md) is formalized for every budget.
 
 Each of 18 explicit bases with its own list of primes fails at a specified index. For any two examples, every exponent at least 2 succeeds for at least one of them. Each sufficient test must therefore contain a different failure for each example. The proof checks all 153 pairs by kernel reduction. Its only reported axioms are propext, Classical.choice and Quot.sound.
 
@@ -54,7 +54,9 @@ Each of 18 explicit bases with its own list of primes fails at a specified index
 
 [TripleCutoff.lean](uniform-tests/TripleCutoff.lean) proves `cutoff_iff`. For either service convention, testing all indices from 2 through N suffices for every set of at most three primes precisely when N ≥ 4125. The theorem `endpoint` uses only standard axioms. It applies [SharpTriple.lean](uniform-tests/SharpTriple.lean) at base 27730 to force at least one test ≥ 4125 in **any** sufficient set.
 
-The upper proof uses the 20-element subset ending at 4125. Theorems `nineteen` and `twenty` each use the same verified joint tables and one native check of the corresponding branches. The 19-element set ends at 27405. Only the stronger endpoint lower bounds at budgets 18 and 19 still rely on [minimum.py](uniform-tests/minimum.py) in this tradeoff.
+The upper proof uses the 20-element subset ending at 4125. Theorems `nineteen` and `twenty` each use the same verified joint tables and one native check of the corresponding branches. The 19-element set ends at 27405. [EndpointOptimal.lean](uniform-tests/EndpointOptimal.lean) proves the full budget versus endpoint equivalence. Its lower direction uses only standard axioms. The converse depends on four native evaluations across the three constructions. The [short proof](uniform-tests/endpoints.md) uses eleven auxiliary triples and small lists of odd multiples. The original [Python scan](uniform-tests/minimum.py) remains available for comparison.
+
+The [incremental replay log](ENDPOINT_REPLAY.txt) covers the original endpoint bounds and the six-prime reduction. [EndpointSecond.lean](uniform-tests/EndpointSecond.lean) also proves the sharp second-largest exponents when the largest exponent is minimized first. Each of the three equivalences uses the two checks of its own construction. The lower proofs in EndpointRigidity and EndpointTwenty use only standard axioms.
 
 ## Shared periodic argument
 
