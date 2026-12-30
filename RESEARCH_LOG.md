@@ -902,3 +902,9 @@ The new LinearRoots checker uses two integer polynomial identities per inner pai
 The 115 tables now use LinearRoots in 39 groups. Both classification theorems have five native dependencies, down from six on main and seven in the v1 paper. The four necessity checks remain. Only the branching search uses native evaluation for sufficiency. The [incremental replay](research/SIX_KERNEL.txt) passed for all five affected modules.
 
 The 2,657,212-byte certificate regenerated exactly. Of 15,925 prime cases, 13,626 use the linear equation. The other 2,299 cases require 18,104 residue tests in total. The largest exceptional prime is 373.
+
+## 2026-12-30 - reproducibility and endpoint exposition
+
+The revised Theorem 15 combines the previous Corollary 15 and Theorem 16, retaining the conclusion for all budgets above 20. The abstract distinguishes the standard-axiom triple results from the six-prime proofs. Section 8 identifies both imports of EndpointOptimal.
+
+Ran upper_all.py --show-misses at the code revision fa1ac15. All 17 upper bounds passed and the eight misses matched equation (1). The independent branch calculation gave 406915131250481442/953024515562184065 before comparison with the old tables. Both lists of 134 minimal conditions agreed. The revised manuscript passed second.py and typeset in 17 pages.

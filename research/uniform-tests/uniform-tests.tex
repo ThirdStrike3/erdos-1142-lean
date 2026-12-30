@@ -27,11 +27,12 @@ every certificate of bounded size. The bases admitting a certificate
 of bounded size have computable rational density, tending to one as
 the bound grows. For sets of at most three primes, the sharp
 cutoff for consecutive tests is 4125, while 18 suitably chosen
-exponents are necessary and sufficient. The smallest sets meeting
+exponents are necessary and sufficient. Lean verifies both sharp
+bounds using only standard axioms. The smallest sets meeting
 every genuine six-prime cover have size 22. Exactly 17 attain this
 minimum, and the same 17 solve the problem for all covers of size
-at most six. We verify both classifications in Lean using native
-evaluation.
+at most six. Lean verifies both six-prime classifications using
+native evaluation.
 \end{abstract}
 
 \section{Two minimization problems}
@@ -736,12 +737,26 @@ no new comparisons. The first disjoint pair is obtained at
 $j=1876875$, proving the endpoint bound.
 \end{proof}
 
-\begin{corollary}
-For a budget of 19 tests the least endpoint is 27405.
-For any budget of at least 20 it is 4125.
-\end{corollary}
+\begin{theorem}\label{th:second}
+For at most three primes, minimize the largest test exponent first
+and then the second largest. For either convention the optima are
+\[
+\begin{array}{c|rr}
+\text{Budget}&\text{Largest}&\text{Second largest}\\\hline
+18&1876875&13833\\
+19&27405&22737\\
+20&4125&1827
+\end{array}
+\]
+For every larger budget the least possible largest exponent remains 4125.
+Every 19-test optimum for the largest exponent contains 22737.
+For 20 tests attaining both minima, the four exponents
+$39,1287,1827,4125$ are compulsory.
+\end{theorem}
 \begin{proof}
-Keep the 16 members of $U$ through 99 and adjoin respectively
+\emph{Largest exponent.} The preceding theorem settles the 18-test case.
+For 19 and 20 tests, keep the 16 members of $U$ through 99 and adjoin,
+respectively,
 \[
  \{4125,22737,27405\}\qquad\text{or}\qquad
  \{39,1287,1827,4125\}.
@@ -755,25 +770,9 @@ one can take the last subset as the new one. The scan also checks
 four tests by comparing a new pairwise intersection with the stored
 intersections. For 20 or more tests the lower bound already follows
 from the sharp prefix example.
-\end{proof}
 
-\begin{theorem}\label{th:second}
-For at most three primes, minimize the largest test exponent first
-and then the second largest. For either convention the optima are
-\[
-\begin{array}{c|rr}
-\text{Budget}&\text{Largest}&\text{Second largest}\\\hline
-18&1876875&13833\\
-19&27405&22737\\
-20&4125&1827
-\end{array}
-\]
-Every 19-test optimum for the largest exponent contains 22737.
-For 20 tests attaining both minima, the four exponents
-$39,1287,1827,4125$ are compulsory.
-\end{theorem}
-\begin{proof}
-The constructions above attain the displayed values. Call a test
+\emph{Second-largest exponent.} The constructions attain the displayed
+values. Call a test
 $j$ a detection of a row if that row fails at $j$. Use the following
 nine auxiliary examples, checked by \texttt{second.py}. Each uses
 7 and the two primes shown. The last column gives a failure.
@@ -840,26 +839,19 @@ smaller bases do not affect density. By the Chinese remainder theorem,
 \[
  d(C_2)=\frac25\left(1-\frac23\frac57\right)=\frac{22}{105}.
 \]
-Using the genuine triple classification of~\cite{small} gives
+For triples, the branch enumeration in the next proof gives
 \[
  d(C_3)=\frac{406915131250481442}{953024515562184065}
         \simeq 0.426972365.
 \]
-Here are details of the finite computation. Take the union of
-the two pair conditions, the six auxiliary rows for 5, the
-variable-prime family with 7 and 13, the seven fixed types
-containing 7, and the twelve residue classes avoiding 5 and 7.
-The variable prime required at $j=2$ or $3$ is available outside
-the other fixed primes on a set of density one, by the polynomial
-argument above applied to $F_{2,1}$ or $F_{3,1}$. The exclusion
-of smaller covers can be omitted within this union because both
-pair families are already included. The script \texttt{density.py}
-reads the three finite Lean tables, grouping residues only when
-the full Cartesian product is present. This gives 19 product
-conditions in all. It computes their union twice, by
-inclusion--exclusion and by conditioning successively on each
-prime residue. Each product has density equal to the product of
-the proportions of its allowed residues by CRT.
+The script \texttt{independent.py} derives the residue conditions
+directly from the successful branches. It computes their union by
+conditioning on one prime at a time. By CRT the weight of each
+choice is the proportion of residues allowed at that prime.
+Theorem~\ref{th:density} lets us use the weak conditions for this
+density. As a cross-check, \texttt{density.py} groups the earlier
+Lean tables into 19 product conditions and obtains the same fraction
+by inclusion--exclusion and by the same conditioning routine.
 
 \begin{corollary}
 The least period of $W_3$ on $b\ge2$ is
@@ -889,7 +881,8 @@ The script \texttt{independent.py} discards conditions containing
 a smaller sufficient condition and finds 26 patterns up to inversion.
 Expanding them gives precisely the same 134 minimal partial residue
 assignments as the density tables. Their support consists of the
-displayed primes. This independently recovers the density.
+displayed primes. The comparison with the tables takes place only
+after the density has been computed.
 
 For each supported prime $p$ take a minimal assignment mentioning
 it. Set all other unspecified coordinates to zero by CRT. Changing
@@ -1051,7 +1044,7 @@ python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py
 python -B research/six-covers/strengthened.py --classify
-python -B research/six-covers/upper_all.py
+python -B research/six-covers/upper_all.py --show-misses
 \end{verbatim}
 }
 \paragraph{Timing and factorization.} On a single Windows run with CPython 3.14.7, the last two
@@ -1139,7 +1132,8 @@ The largest exceptional primes are 59 and 373, respectively.
 \paragraph{Replay.} Kernel replay checks the proofs conditional on the native results.
 The script follows imports recursively. In particular,
 \texttt{EndpointSecond} imports \texttt{EndpointOptimal}, which imports
-\texttt{TripleCutoff}. This in turn imports \texttt{EighteenOptimal}, which
+both \texttt{EndpointLower} and \texttt{TripleCutoff}.
+The latter imports \texttt{EighteenOptimal}, which
 imports \texttt{EighteenLower}. Run
 \begin{verbatim}
 lake env python research/replay.py SixOptimal EndpointSecond
@@ -1151,9 +1145,8 @@ The reports for \texttt{minimum\_universal\_iff} and
 The two certificate generators supply data only. Lean checks the
 identities and completeness of the root lists independently.
 
-To reproduce~\eqref{eq:late} in Python, append
-\texttt{print(sorted(failures))} to \texttt{upper\_all.py}.
-The unmodified script prints only the largest such index.
+The \texttt{--show-misses} option in the last Python command
+prints all eight indices in~\eqref{eq:late}.
 
 The earlier five-prime Lean theorem
 uses native evaluation. Neither formal verification of that theorem
@@ -1197,7 +1190,7 @@ code archive v3}, 2026. See the research note on finite universal sets.
 \emph{Small modular covers for prime differences from powers}},
 version 8, 2026. See the directories \texttt{research/four-covers}
 and \texttt{research/five-covers}.
-\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/10e8269dc5daa6da2a6d709d2c82672614845b1f}{Uniform tests and six-prime classification},
-companion files at revision \texttt{10e8269}, 2026.
+\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/fa1ac1569be20711de83b949b887552399f2691a}{Uniform tests and six-prime classification},
+companion files at revision \texttt{fa1ac15}, 2026.
 \end{thebibliography}
 \end{document}
