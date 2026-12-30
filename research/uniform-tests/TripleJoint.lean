@@ -1,36 +1,18 @@
-import FourBezout
+import LinearRoots
 import PeriodicSlots
 
 namespace ModularCovers.TestBound
-open Periodic
+open Periodic LinearRoots
 
-structure Table where
-  i : Nat
-  j : Nat
-  ps : List Nat
-  roots : List Slot
-  certs : List (List Four.Cert)
+private def parsed := LinearRoots.parse (include_str "triple-joint.txt")
 
-private def tuples : List Nat → List Slot
-  | x::p::l => (x,p)::tuples l
-  | _ => []
+set_option maxRecDepth 10000
+set_option maxHeartbeats 10000000
+open Lean Elab Tactic in
+noncomputable def tables : List (Key × Data) := by
+  run_tac closeMainGoal `tables (toExpr parsed)
 
-private def ints (s : String) := (s.splitOn " ").filterMap String.toInt?
-private def nums (s : String) := (s.splitOn " ").filterMap String.toNat?
-
-def tables : List Table := ((include_str "triple-joint.txt").splitOn "\n").filterMap fun s =>
-  match s.trimAscii.toString.splitOn ";" with
-  | a::b::c::l =>
-    let i := (nums a).headD 0
-    let j := ((nums a)[1]?).getD 0
-    let certs := l.map fun u =>
-      let parts := u.splitOn ":"
-      (ints (parts.headD ""), ints (parts[1]?.getD ""))
-    some ⟨i,j,nums b,tuples (nums c),
-      (List.range (i-1)).map fun k => (certs.drop (k*(j-1))).take (j-1)⟩
-  | _ => none
-
-private def summary := tables.map fun t => ((t.i,t.j),t.roots)
+private def summary := parsed.map Prod.fst
 
 open Lean Elab Tactic in
 def keys : List ((Nat × Nat) × List Slot) := by
@@ -42,11 +24,8 @@ def known (i j : Nat) : Bool := !(chosen i j).isEmpty
 
 def roots (i j : Nat) := (chosen i j).flatMap Prod.snd
 
-set_option maxHeartbeats 10000000 in
-private theorem correct : keys = summary ∧ ∀ t ∈ tables, (∀ p ∈ t.ps, Nat.Prime p) ∧
-    Four.tableOK t.ps t.i t.j t.certs = true ∧
-    (∀ p ∈ t.ps, ∀ x ∈ List.range p, test (x,p) t.i = true →
-      test (x,p) t.j = true → (x,p) ∈ t.roots) := by native_decide
+private theorem correct : keys = tables.map Prod.fst ∧ tables.all (fun t => validate t.1 t.2) = true := by
+  decide +kernel
 
 def atPrime (b p : Nat) : Slot := (b%p,p)
 
@@ -68,12 +47,9 @@ theorem joint {b p i j : Nat} (hp : p.Prime) (key : known i j)
   refine List.mem_flatMap.mpr ⟨t,ht,?_⟩
   obtain ⟨mem,h⟩ := List.mem_filter.mp ht
   rw [correct.1] at mem
-  obtain ⟨t,mt,rfl⟩ := List.mem_map.mp mem
+  obtain ⟨⟨⟨⟨u,v⟩,rs⟩,cs⟩,mt,rfl⟩ := List.mem_map.mp mem
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj (eq_of_beq h)
-  obtain ⟨pr,ok,r⟩ := correct.2 t mt
-  have h := Four.joint_of_table _ pr ok hp a c
-  exact r p h (b%p) (List.mem_range.mpr (Nat.mod_lt b hp.pos))
-    ((test_iff _ _).mpr (at_iff.mpr a)) ((test_iff _ _).mpr (at_iff.mpr c))
+  exact sound (key := ((u,v),rs)) hp a c (List.all_eq_true.mp correct.2 _ mt)
 
 #print axioms joint
 end ModularCovers.TestBound

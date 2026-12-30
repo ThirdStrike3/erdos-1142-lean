@@ -890,3 +890,9 @@ Then built and replayed EndpointRigidity, EndpointTwenty and EndpointSecond sepa
 Reified the exponent-pair keys and root lists from TripleJoint. The existing native certificate check also checks that this projection matches the full tables. The branch proofs for 18, 19 and 20 tests now reduce in the kernel. Each combined result and the whole attainable_iff theorem depend on just one native evaluation. All endpoint necessity results retain only standard axioms. Rebuilt and replayed the eleven affected modules including the downstream six-prime results. See [the log](research/BRANCH_REPLAY.txt). Both six-prime minimizer equivalences retain six native checks.
 
 The revised review draft adds Theorem 16. The separate second.py check reads the nine examples from the manuscript and verifies the short candidate lists and unique choice among 72. No uniqueness claim for entire test sets. The v1 DOI continues to identify the original review draft.
+
+## 2026-12-30 - triple tests without native evaluation
+
+The clean build and kernel replay of all 26 modules for EndpointSecond passed with Lean 4.30.0. The final reports for joint, optimal, cutoff_iff, attainable_iff and second18 through second20 contain only propext, Classical.choice and Quot.sound. See [the replay](research/TRIPLE_KERNEL.txt). The old CoverTables unused-variable warnings are retained.
+
+The new LinearRoots checker uses two integer polynomial identities per inner pair. One bounds the prime and the other forces a residue when its slope is nonzero modulo the prime. Of 599 prime cases, 498 use the linear identity and the other 101 require just 549 residue tests. The 81,144-byte input regenerated exactly. The proof checks the complete root lists needed for the branch argument. The archived v1 paper describes the earlier proof.

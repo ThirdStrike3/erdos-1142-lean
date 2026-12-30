@@ -1,0 +1,107 @@
+Lean 4.30.0 on Windows. Clean EndpointSecond build and kernel replay.
+Built into an empty directory with one Lean thread. Paths shortened.
+Reproduce from the repository root with lake env python research/replay.py EndpointSecond.
+
+Building PowerRelations
+'PowerRelations.A067528_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerRelations.base5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building ModularCovers
+Building PeriodicSlots
+Building EighteenLower
+'ModularCovers.TestBound.eighteen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointRows
+'ModularCovers.TestBound.Endpoints.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SharpTriple
+'ModularCovers.Sharp.coveredBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Sharp.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointData
+'ModularCovers.TestBound.Endpoints.v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointArithmetic
+Building EndpointLower
+'ModularCovers.TestBound.Endpoints.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.Endpoints.lower19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building FourBezout
+Building LinearRoots
+Building TripleJoint
+'ModularCovers.TestBound.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TripleCases
+'ModularCovers.TestBound.verified' depends on axioms: [propext, Quot.sound]
+Building TripleProof
+'ModularCovers.TestBound.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverTables
+research\modular-covers\CoverTables.lean:55:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research\modular-covers\CoverTables.lean:63:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+research\modular-covers\CoverTables.lean:71:9: warning: unused variable `r`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Building CoverBezout
+Building CoverClassification
+'ModularCovers.pair_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverFamilies
+'ModularCovers.strict_or_first_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.pair57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.triple_below13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.exists_genuine_triple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building CoverUnbounded
+'ModularCovers.covers_5_11_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.no_cover_below_q' depends on axioms: [propext, Quot.sound]
+'ModularCovers.no_pair_for_unbounded_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building AnchorPattern
+'ModularCovers.AnchorPattern.exact_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EighteenOptimal
+'ModularCovers.TestBound.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building TripleCutoff
+'_private.TripleCutoff.0.ModularCovers.TestBound.checked19' depends on axioms: [propext, Quot.sound]
+'_private.TripleCutoff.0.ModularCovers.TestBound.checked20' depends on axioms: [propext, Quot.sound]
+'ModularCovers.TestBound.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointOptimal
+'ModularCovers.TestBound.endpoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.attainable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointRigidity
+'ModularCovers.TestBound.Endpoints.rigidity18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.Endpoints.rigidity19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointTwenty
+'ModularCovers.TestBound.Endpoints.rigidity20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building EndpointSecond
+'ModularCovers.TestBound.second18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.second19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.second20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay 26 modules
+replaying EndpointSecond
+replaying EndpointTwenty
+replaying EndpointRigidity
+replaying EndpointOptimal
+replaying TripleCutoff
+replaying EighteenOptimal
+replaying AnchorPattern
+replaying CoverUnbounded
+replaying CoverFamilies
+replaying CoverClassification
+replaying CoverBezout
+replaying CoverTables
+replaying TripleProof
+replaying TripleCases
+replaying TripleJoint
+replaying LinearRoots
+replaying FourBezout
+replaying EndpointLower
+replaying EndpointArithmetic
+replaying EndpointData
+replaying SharpTriple
+replaying EndpointRows
+replaying EighteenLower
+replaying PeriodicSlots
+replaying ModularCovers
+replaying PowerRelations
+PASS EndpointSecond

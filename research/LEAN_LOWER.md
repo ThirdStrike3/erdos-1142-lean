@@ -8,7 +8,7 @@ lake env python research/replay.py SixOptimal EndpointSecond
 
 For a faster search, set the environment variable `LEAN_FAST_SEARCH=1`. In PowerShell use `$env:LEAN_FAST_SEARCH='1'` before running the command. This optional path compiles [TransversalCore.lean](six-covers/TransversalCore.lean) via Lean and leanc into a temporary shared library for the two finite searches. It uses the same proof statements, algorithm and native evaluation trust assumption. The compiled path was tested on Windows.
 
-The [34-module replay record](LEAN_REPLAY.txt) at revision 25eeb76 includes the original axiom reports for SixOptimal and EighteenOptimal. The current command builds 44 modules including the eight endpoint modules added after the v1 preprint. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow time and memory for the six-prime search and the three kernel branch checks. The eleven-module incremental replay alone took several minutes on Windows and used several GB of memory. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
+The [34-module replay record](LEAN_REPLAY.txt) at revision 25eeb76 includes the original axiom reports for SixOptimal and EighteenOptimal. The current command builds 45 modules including the eight endpoint modules added after the v1 preprint. The script builds in a temporary directory with one Lean thread and runs leanchecker. Allow time and memory for the six-prime search and the three kernel branch checks. The eleven-module incremental replay alone took several minutes on Windows and used several GB of memory. The rows are read at elaboration time by `include_str`. There are no generated proof files to download.
 
 ## Universal sets for genuine six-prime covers
 
@@ -44,9 +44,9 @@ These two results depend on four native evaluations. Two verify the numerical ro
 
 Each of 18 explicit bases with its own list of primes fails at a specified index. For any two examples, every exponent at least 2 succeeds for at least one of them. Each sufficient test must therefore contain a different failure for each example. The proof checks all 153 pairs by kernel reduction. Its only reported axioms are propext, Classical.choice and Quot.sound.
 
-[EighteenOptimal.lean](uniform-tests/EighteenOptimal.lean) proves `ModularCovers.TestBound.optimal` for both service conventions. The sufficient set is {2, 3, 4, 5, 6, 7, 9, 11, 13, 15, 18, 21, 30, 33, 78, 99, 13833, 1876875}. The combined theorem has one native evaluation dependency, on the sufficiency side.
+[EighteenOptimal.lean](uniform-tests/EighteenOptimal.lean) proves `ModularCovers.TestBound.optimal` for both service conventions. The sufficient set is {2, 3, 4, 5, 6, 7, 9, 11, 13, 15, 18, 21, 30, 33, 78, 99, 13833, 1876875}. Both directions use only standard Lean axioms. See the [clean 26-module replay](TRIPLE_KERNEL.txt). To verify just the triple results from a clean build, run `lake env python research/replay.py EndpointSecond`.
 
-* [TripleJoint.lean](uniform-tests/TripleJoint.lean) verifies integer identities, the prime lists and all possible residue pairs for each of 14 joint tests. This single native check also verifies that the compact list of keys and roots used by the kernel agrees with the certificate tables. Run `python -B research/uniform-tests/generate_triple.py` to check the supplied data.
+* [TripleJoint.lean](uniform-tests/TripleJoint.lean) verifies integer identities, the prime lists and all possible residue pairs for each of 14 joint tests. The kernel also checks that the compact list of keys and roots used for branching agrees with the certificate tables. Run `python -B research/uniform-tests/generate_triple.py` to check the supplied data.
 * [TripleCases.lean](uniform-tests/TripleCases.lean) checks the finite cases by kernel reduction. The probe for a large exponent can conservatively accept a hit when no period was verified. Only a proved miss can reject a case. For surviving cases the periodic argument must establish coverage at every exponent from 10 onward.
 * [TripleProof.lean](uniform-tests/TripleProof.lean) connects those checks to any three primes. A second prime must handle two of three anchor misses. If the first two primes leave any relevant gap, the remaining prime must handle two specified misses. All primes relied on after 9 have already divided a difference through 9. Strict growth then makes any later witness proper. Exponent 8 follows directly from the anchor.
 
@@ -54,9 +54,24 @@ Each of 18 explicit bases with its own list of primes fails at a specified index
 
 [TripleCutoff.lean](uniform-tests/TripleCutoff.lean) proves `cutoff_iff`. For either service convention, testing all indices from 2 through N suffices for every set of at most three primes precisely when N ≥ 4125. The theorem `endpoint` uses only standard axioms. It applies [SharpTriple.lean](uniform-tests/SharpTriple.lean) at base 27730 to force at least one test ≥ 4125 in **any** sufficient set.
 
-The upper proof uses the 20-element subset ending at 4125. Theorems `nineteen` and `twenty` share the same joint tables. Their finite branches are checked by kernel reduction. The 19-element set ends at 27405. [EndpointOptimal.lean](uniform-tests/EndpointOptimal.lean) proves the full budget versus endpoint equivalence. Its lower direction uses only standard axioms. The converse uses one shared native evaluation across all three constructions. The [short proof](uniform-tests/endpoints.md) uses eleven auxiliary triples and small lists of odd multiples. The original [Python scan](uniform-tests/minimum.py) remains available for comparison.
+The upper proof uses the 20-element subset ending at 4125. Theorems `nineteen` and `twenty` share the same joint tables. Their finite branches are checked by kernel reduction. The 19-element set ends at 27405. [EndpointOptimal.lean](uniform-tests/EndpointOptimal.lean) proves the full budget versus endpoint equivalence. Both directions and all three constructions use only standard axioms. The [short proof](uniform-tests/endpoints.md) uses eleven auxiliary triples and small lists of odd multiples. The original [Python scan](uniform-tests/minimum.py) remains available for comparison.
 
-The [updated replay log](BRANCH_REPLAY.txt) shows the final single native dependency shared by the triple constructions. The [first incremental replay log at 75b8872](ENDPOINT_REPLAY.txt) covers the original endpoint bounds and the six-prime reduction. [EndpointSecond.lean](uniform-tests/EndpointSecond.lean) also proves the sharp second-largest exponents when the largest exponent is minimized first. The three equivalences share the one native check of the joint tables. The lower proofs in EndpointRigidity and EndpointTwenty use only standard axioms.
+The [earlier branch replay](BRANCH_REPLAY.txt) records the single native dependency that remained at 1e3eefc. The [first incremental replay log at 75b8872](ENDPOINT_REPLAY.txt) covers the original endpoint bounds and the six-prime reduction. [EndpointSecond.lean](uniform-tests/EndpointSecond.lean) also proves the sharp second-largest exponents when the largest exponent is minimized first. All three equivalences use only standard axioms. The lower proofs in EndpointRigidity and EndpointTwenty use only standard axioms.
+
+## Checking common roots by two polynomial identities
+
+[LinearRoots.lean](modular-covers/LinearRoots.lean) checks certificates for each choice of outer and inner exponents. Let f and g be the two trinomials. The supplied integer polynomials give
+
+```
+u f + v g = C
+w f + z g = A + B X
+```
+
+The kernel checks both identities coefficient by coefficient using [FourBezout.lean](four-covers/FourBezout.lean). It checks that C divides the sixteenth power of the product of a supplied list of primes and checks primality by trial division through the square root. Thus every common root modulo a prime must occur at a listed prime p. The exponent 16 is only a divisibility check on the supplied data.
+
+If p does not divide B, a listed residue x with A + B x divisible by p is the only possible common root. Subtract the two linear congruences and cancel B modulo p. If this certificate is unavailable, the checker tests all p residues for this particular pair of trinomials. In either case extra entries in the root list are harmless because the subsequent proof must handle them too.
+
+For the 14 triple tables, the 459 inner pairs give 498 prime cases resolved by a linear congruence and 101 exceptional cases requiring only 549 residue tests in total. The largest exceptional prime is 59. The generator and the Lean elaborator supply data. No claim of completeness relies on trusting the parser, generator or native evaluation.
 
 ## Shared periodic argument
 

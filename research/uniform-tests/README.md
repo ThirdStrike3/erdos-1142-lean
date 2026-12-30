@@ -13,6 +13,7 @@ Theorem 1 now computes all first failures for each size bound. Query the least m
 Run sequentially from the repository root with Python 3.10 or newer and assertions enabled.
 
 ```
+python -B research/uniform-tests/generate_triple.py
 python -B research/uniform-tests/tree.py
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
@@ -41,7 +42,7 @@ For a given base and prime set of size at most three, test the following 16 expo
 | 19 | 4125, 22737, 27405 | 27405 |
 | 20 | 39, 1287, 1827, 4125 | 4125 |
 
-These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency proof in Lean uses one shared native check of the joint roots. The kernel checks the branches. [TripleCutoff.lean](TripleCutoff.lean) proves the sharp cutoff 4125 and verifies the 19- and 20-test constructions. Since v1, [EndpointOptimal.lean](EndpointOptimal.lean) proves the entire table. All endpoint lower bounds now use only standard Lean axioms. See the [short proof and reproduction commands](endpoints.md).
+These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The kernel checks both the joint-root certificates and the branches. The final triple-test theorems use only standard Lean axioms. [TripleCutoff.lean](TripleCutoff.lean) proves the sharp cutoff 4125 and verifies the 19- and 20-test constructions. Since v1, [EndpointOptimal.lean](EndpointOptimal.lean) proves the entire table. All endpoint lower bounds now use only standard Lean axioms. See the [short proof and reproduction commands](endpoints.md).
 
 Minimizing the largest exponent first, the **least possible second-largest exponents** are 13833, 22737 and 1827 for budgets of 18, 19 and 20 respectively. [EndpointSecond.lean](EndpointSecond.lean) proves all three equivalences. For 20 tests with both optima, 39, 1287, 1827 and 4125 are all compulsory.
 

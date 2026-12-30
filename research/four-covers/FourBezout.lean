@@ -8,7 +8,7 @@ def Hit (b p j : Nat) : Prop :=
 def Joint (ps : List Nat) (j h : Nat) : Prop :=
   ∀ {b p}, Nat.Prime p → Hit b p j → Hit b p h → p ∈ ps
 
-private def ev (x : Int) : List Int → Int
+def ev (x : Int) : List Int → Int
   | [] => 0
   | a::l => a + x * ev x l
 
@@ -54,7 +54,7 @@ private def good (n j h k t : Nat) (c : Cert) : Bool :=
   let w := plus (term j k c.1) (term h t c.2)
   w.tail.all (· == 0) && decide (w.headD 0 ∣ (n : Int))
 
-private theorem constant (x : Int) (w : List Int) (hw : w.tail.all (· == 0)) :
+theorem constant (x : Int) (w : List Int) (hw : w.tail.all (· == 0)) :
     ev x w = w.headD 0 := by
   have z (l : List Int) (hl : l.all (· == 0)) : ev x l = 0 := by
     induction l with
@@ -94,5 +94,25 @@ theorem joint_of_table {ps : List Nat} {j h : Nat} (cs : List (List Cert))
     rcases hp.dvd_mul.mp H with hq|hs
     · exact List.mem_cons.mpr (.inl ((Nat.prime_dvd_prime_iff_eq hp (prime q (by simp))).mp hq))
     · exact List.mem_cons.mpr (.inr (ih (fun r hr => prime r (by simp [hr])) hs))
+
+/-- Linear combinations for bounding both the prime and its residue. -/
+def combo (j h k t : Nat) (c : Cert) :=
+  plus (term j k c.1) (term h t c.2)
+
+theorem combo_dvd {b p j h k t : Nat} (c : Cert)
+    (a : b^j+1 ≡ b^k [MOD p]) (e : b^h+1 ≡ b^t [MOD p]) :
+    (p : Int) ∣ ev (b : Int) (combo j h k t c) := by
+  rw [combo,ev_plus,ev_term,ev_term]
+  have f : (p : Int) ∣ (b : Int)^j+1-(b : Int)^k := by
+    simpa using Nat.modEq_iff_dvd.mp a.symm
+  have g : (p : Int) ∣ (b : Int)^h+1-(b : Int)^t := by
+    simpa using Nat.modEq_iff_dvd.mp e.symm
+  exact Int.dvd_add (Int.dvd_mul_of_dvd_left f) (Int.dvd_mul_of_dvd_left g)
+
+theorem eval_low (x : Int) (w : List Int) (hw : w.tail.tail.all (· == 0)) :
+    ev x w = w.headD 0 + x * w.tail.headD 0 := by
+  cases w with
+  | nil => simp [ev]
+  | cons a l => simp [ev,constant x l hw]
 
 end ModularCovers.Four

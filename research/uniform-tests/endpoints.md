@@ -9,7 +9,7 @@ For any base and any set of at most three primes, a fixed test set must detect a
 | 19 | 27,405 |
 | 20 or more | 4,125 |
 
-[EndpointOptimal.lean](EndpointOptimal.lean) proves this entire table as `ModularCovers.TestBound.attainable_iff`. The lower direction `endpoint_lower` uses only standard Lean axioms. The converse uses one shared native evaluation of the joint-root certificate. The kernel checks the three branch computations. The explicit sets are in the [test table](README.md#optimal-tests-with-unrestricted-exponents).
+[EndpointOptimal.lean](EndpointOptimal.lean) proves this entire table as `ModularCovers.TestBound.attainable_iff`. The lower direction `endpoint_lower` uses only standard Lean axioms. The converse also uses only standard axioms. The kernel checks the joint-root certificates and the three branch computations. The explicit sets are in the [test table](README.md#optimal-tests-with-unrestricted-exponents).
 
 ## Reserving sixteen tests
 
@@ -77,7 +77,7 @@ For 20 tests suppose every exponent other than 4125 is at most 1827. Row 6 force
 
 [EndpointTwenty.lean](EndpointTwenty.lean) adds row 1 at base 10398 with primes 7, 11, 97 and row 12 at base 79201 with primes 7, 47, 137. Their certified failures are 45 and 51. Among the 72 choices above, only (1287, 1827, 39) also detects rows 0, 1, 12 and 14. This forces the four stated tests without claiming uniqueness of the entire 20-element set.
 
-The three lower proofs use only standard axioms. Each matching construction is the corresponding set in the original paper and uses the same single native evaluation.
+The three lower proofs use only standard axioms. Each matching construction is the corresponding set in the original paper and is verified in the kernel.
 
 ## Replay
 
