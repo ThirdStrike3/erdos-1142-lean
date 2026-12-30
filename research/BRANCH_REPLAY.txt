@@ -1,0 +1,74 @@
+Lean 4.30.0 on Windows. Incremental replay of the eleven affected modules.
+TripleJoint, TripleCases, TripleProof, EighteenOptimal and TripleCutoff
+were compiled first. The log starts with the six downstream builds.
+The remaining joint-root evaluation is trusted. The three branch
+computations use kernel reduction. Earlier unchanged dependencies were
+reused. To rebuild from source use the command in LEAN_LOWER.md.
+
+Building EndpointOptimal
+'ModularCovers.TestBound.endpoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.TestBound.attainable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+Building EndpointSecond
+'ModularCovers.TestBound.second18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+'ModularCovers.TestBound.second19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+'ModularCovers.TestBound.second20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ModularCovers.TestBound.correct._native.native_decide.ax_1_1✝]
+Building SieveRules
+Building SixFinite
+'ModularCovers.Sieve.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked._native.native_decide.ax_1_1]
+Building SieveSound
+'ModularCovers.Sieve.impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Sieve.correct._native.native_decide.ax_1_1✝,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+replaying SixOptimal
+replaying SieveSound
+replaying SixFinite
+replaying SieveRules
+replaying EndpointSecond
+replaying EndpointOptimal
+replaying TripleCutoff
+replaying EighteenOptimal
+replaying TripleProof
+replaying TripleCases
+replaying TripleJoint
+PASS

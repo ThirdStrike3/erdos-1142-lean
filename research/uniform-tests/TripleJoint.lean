@@ -30,14 +30,20 @@ def tables : List Table := ((include_str "triple-joint.txt").splitOn "\n").filte
       (List.range (i-1)).map fun k => (certs.drop (k*(j-1))).take (j-1)⟩
   | _ => none
 
-private def chosen (i j : Nat) := tables.filter fun t => (t.i,t.j) == (i,j)
+private def summary := tables.map fun t => ((t.i,t.j),t.roots)
+
+open Lean Elab Tactic in
+def keys : List ((Nat × Nat) × List Slot) := by
+  run_tac closeMainGoal `keys (toExpr summary)
+
+private def chosen (i j : Nat) := keys.filter fun t => t.1 == (i,j)
 
 def known (i j : Nat) : Bool := !(chosen i j).isEmpty
 
-def roots (i j : Nat) := (chosen i j).flatMap Table.roots
+def roots (i j : Nat) := (chosen i j).flatMap Prod.snd
 
 set_option maxHeartbeats 10000000 in
-private theorem correct : ∀ t ∈ tables, (∀ p ∈ t.ps, Nat.Prime p) ∧
+private theorem correct : keys = summary ∧ ∀ t ∈ tables, (∀ p ∈ t.ps, Nat.Prime p) ∧
     Four.tableOK t.ps t.i t.j t.certs = true ∧
     (∀ p ∈ t.ps, ∀ x ∈ List.range p, test (x,p) t.i = true →
       test (x,p) t.j = true → (x,p) ∈ t.roots) := by native_decide
@@ -61,8 +67,10 @@ theorem joint {b p i j : Nat} (hp : p.Prime) (key : known i j)
     | cons t l => exact ⟨t,by simp⟩
   refine List.mem_flatMap.mpr ⟨t,ht,?_⟩
   obtain ⟨mem,h⟩ := List.mem_filter.mp ht
+  rw [correct.1] at mem
+  obtain ⟨t,mt,rfl⟩ := List.mem_map.mp mem
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj (eq_of_beq h)
-  obtain ⟨pr,ok,r⟩ := correct t mem
+  obtain ⟨pr,ok,r⟩ := correct.2 t mt
   have h := Four.joint_of_table _ pr ok hp a c
   exact r p h (b%p) (List.mem_range.mpr (Nat.mod_lt b hp.pos))
     ((test_iff _ _).mpr (at_iff.mpr a)) ((test_iff _ _).mpr (at_iff.mpr c))

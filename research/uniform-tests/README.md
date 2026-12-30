@@ -1,8 +1,8 @@
 # Uniform tests for modular covers
 
-[Zenodo v1](https://doi.org/10.5281/zenodo.25770728) · [Review PDF and source archive](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/uniform-tests-v1) · [Manuscript source](uniform-tests.tex) · [Lean proof guide](../LEAN_LOWER.md)
+[Zenodo v1](https://doi.org/10.5281/zenodo.25770728) · [Review PDF and source archive](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/uniform-tests-v1) · [Revised manuscript source](uniform-tests.tex) · [Lean proof guide](../LEAN_LOWER.md)
 
-Independent author review is pending. This is a separate follow-up to [version 8](https://zenodo.org/records/25700474). Compile with Tectonic or run pdfLaTeX twice. The general theorems are paper proofs. The [six-prime result](../six-covers/classification.md) and the sharp triple upper bound are computer-assisted.
+The working revision adds Theorem 16 on second-largest exponents and reduces the reliance on native evaluation. The linked v1 archive is unchanged. Independent author review is pending. This is a separate follow-up to [version 8](https://zenodo.org/records/25700474). Compile with Tectonic or run pdfLaTeX twice. The general theorems are paper proofs. The [six-prime result](../six-covers/classification.md) and the sharp triple upper bound are computer-assisted.
 
 ## Exact first failures
 
@@ -17,6 +17,7 @@ python -B research/uniform-tests/tree.py
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
 python -B research/uniform-tests/minimum.py
+python -B research/uniform-tests/second.py
 python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py
@@ -40,7 +41,7 @@ For a given base and prime set of size at most three, test the following 16 expo
 | 19 | 4125, 22737, 27405 | 27405 |
 | 20 | 39, 1287, 1827, 4125 | 4125 |
 
-These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency proof in Lean uses two native checks. [TripleCutoff.lean](TripleCutoff.lean) proves the sharp cutoff 4125 and verifies the 19- and 20-test constructions. Since v1, [EndpointOptimal.lean](EndpointOptimal.lean) proves the entire table. All endpoint lower bounds now use only standard Lean axioms. See the [short proof and reproduction commands](endpoints.md).
+These tests work for either weak or proper service. No fixed sufficient test has fewer than 18 exponents. The lower bound in [minimum.py](minimum.py) uses 18 examples with pairwise disjoint failure sets, checked through their full periodic tails. A separate scan of 16 triples gives the endpoint bounds. See Section 5 for the proof. The [Lean proof](../LEAN_LOWER.md) of the 18-test lower bound uses kernel reduction. The matching sufficiency proof in Lean uses one shared native check of the joint roots. The kernel checks the branches. [TripleCutoff.lean](TripleCutoff.lean) proves the sharp cutoff 4125 and verifies the 19- and 20-test constructions. Since v1, [EndpointOptimal.lean](EndpointOptimal.lean) proves the entire table. All endpoint lower bounds now use only standard Lean axioms. See the [short proof and reproduction commands](endpoints.md).
 
 Minimizing the largest exponent first, the **least possible second-largest exponents** are 13833, 22737 and 1827 for budgets of 18, 19 and 20 respectively. [EndpointSecond.lean](EndpointSecond.lean) proves all three equivalences. For 20 tests with both optima, 39, 1287, 1827 and 4125 are all compulsory.
 

@@ -13,7 +13,7 @@
 \hypersetup{pdftitle={Uniform finite tests for modular covers of prime differences},pdfauthor={Adam Whiteley}}
 \title{Uniform finite tests for modular covers\\of prime differences}
 \author{Adam Whiteley}
-\date{29 December 2026 \quad Draft for review}
+\date{30 December 2026 \quad Revised draft for review}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -757,6 +757,79 @@ intersections. For 20 or more tests the lower bound already follows
 from the sharp prefix example.
 \end{proof}
 
+\begin{theorem}\label{th:second}
+For at most three primes, minimize the largest test exponent first
+and then the second largest. For either convention the optima are
+\[
+\begin{array}{c|rr}
+\text{Budget}&\text{Largest}&\text{Second largest}\\\hline
+18&1876875&13833\\
+19&27405&22737\\
+20&4125&1827
+\end{array}
+\]
+Every 19-test optimum for the largest exponent contains 22737.
+For 20 tests attaining both minima, the four exponents
+$39,1287,1827,4125$ are compulsory.
+\end{theorem}
+\begin{proof}
+The constructions above attain the displayed values. Call a test
+$j$ a detection of a row if that row fails at $j$. Use the following
+nine auxiliary examples, checked by \texttt{second.py}. Each uses
+7 and the two primes shown. The last column gives a failure.
+\[
+\begin{array}{r|r|rr|r}
+i&b&p&q&j\\\hline
+0&6394&11&43&27\\
+1&10398&11&97&45\\
+4&40148&23&193&27\\
+5&19358&23&79&429\\
+6&27730&23&251&4125\\
+9&35444&47&59&87\\
+11&66041&47&107&39\\
+12&79201&47&137&51\\
+14&135131&47&211&39
+\end{array}
+\]
+All primes are below the base. As above, only tests in the class
+$3\bmod 6$ outside $\{3,9,15,21,33,99\}$ can detect these rows.
+At most the budget minus 16 tests are available in this class.
+
+Here are details for reproducing the residue checks. For each prime
+compute the order $d$ of the base. At $j>d$ the prime misses
+precisely when $b^{j\bmod d}+1$ lies outside the powers with
+exponents 1 through $d$ modulo the prime. Check smaller indices
+directly. Thus rows 5 and 6 require odd multiples of 429 and 4125,
+respectively. Row 9 requires $j\equiv29\bmod58$, and row 11
+requires $j\equiv53\bmod106$ or $j\in\{39,63,81\}$.
+
+With 18 tests the largest, 1876875, detects none of rows 4, 9
+and 11. All three therefore require the same remaining test.
+The congruence for row 9 excludes the three exceptions for row 11,
+so this test is an odd multiple of 1537. None of the first four
+such multiples detects row 4. The fifth is 13833.
+
+With 19 tests the largest, 27405, detects none of rows 5, 6
+and 11. Row 6 requires 4125, 12375 or 20625, none of which
+detects 5 or 11. Of the 32 odd multiples of 429 below 27405,
+only 22737 detects row 11.
+
+Finally suppose the largest test is 4125 and every other test is
+at most 1827. The largest detects none of rows 5, 9 and 11.
+The remaining candidate lists for these rows are disjoint.
+\[
+\begin{array}{r|l}
+5&429,1287\\
+9&87,609,1305,1479,1653,1827\\
+11&39,63,81,477,795,1431
+\end{array}
+\]
+The largest also fails to detect rows 0, 1, 12 and 14.
+Of the $2\cdot6\cdot6$ choices only $(1287,1827,39)$ detects
+all four, by the same residue check. This proves both assertions
+for 20 tests.
+\end{proof}
+
 \paragraph{The first densities.}
 The two-prime case in the proof of Theorem~\ref{th:sharp}
 leaves $(5,2)$ paired with $(3,2)$ or $(7,3)$, up to inversion.
@@ -971,6 +1044,7 @@ python -B research/uniform-tests/tree.py
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
 python -B research/uniform-tests/minimum.py
+python -B research/uniform-tests/second.py
 python -B research/uniform-tests/density.py
 python -B research/uniform-tests/independent.py
 python -B research/uniform-tests/examples.py
@@ -992,9 +1066,9 @@ The penultimate Python check constructs the finite answer list and compares
 it with \texttt{sets.txt}. The final check takes the list as input
 and proves its upper bounds. Neither calls a SAT solver.
 \paragraph{Six-prime verification.} In Lean, \texttt{SixOptimal.lean} proves both classifications.
-Five native evaluations establish necessity by checking the
-original rows, projections, high-degree polynomial reductions,
-eight additional rows and final search. The reductions cancel
+Four native evaluations establish necessity by checking the
+original rows, projections, high-degree polynomial reductions
+and final search. The kernel checks the eight additional residue rows. The reductions cancel
 constant coefficients and divide out the variable at nonzero roots.
 The kernel checks the sizes and distinctness of the 17 sets
 and primality of their elements. Two further native evaluations
@@ -1008,23 +1082,27 @@ a full period fits within 600 steps. Lean tests the two extra indices
 below 600 directly and uses a periodic test for the rest.
 For $p>599$ it credits all eight indices without testing them.
 This shortcut can retain extra branches but cannot exclude a cover.
-Each classification thus uses seven native evaluations.
+Each classification thus uses six native evaluations.
 \paragraph{Triple tests.} For the test problem \texttt{EighteenLower.lean} proves the
 unrestricted lower bound of 18 exponents by kernel reduction.
-The matching sufficiency theorem in \texttt{EighteenOptimal.lean}
-uses two native checks, one for joint roots at 14 exponent pairs
-and one for the finite branches. The same method verifies the
-19- and 20-test sets in \texttt{TripleCutoff.lean}. The latter
-and the kernel-checked example at base 27730 give the sharp
-cutoff 4125. The stronger endpoint lower bounds for budgets
-18 and 19 still use Python.
+The lower bounds on the two largest exponents also use only
+standard axioms. The proof in \texttt{EndpointLower.lean} replaces
+the long scan by short lists of odd multiples. For example, with
+18 tests below 1876875 one of the two remaining tests must detect
+both rows 5 and 6 of Theorem~\ref{th:second}, since the other must
+detect row 4, which excludes $11\bmod22$. This leaves only 17 odd
+multiples of 53625 to consider for the first test.
+The three sufficiency proofs share one native evaluation checking
+the joint roots for 14 exponent pairs and their tabulation.
+The kernel checks all three branching computations.
 \newpage
 \paragraph{Replay.} Kernel replay checks the proofs conditional on the native results.
 The script follows imports recursively. In particular,
-\texttt{TripleCutoff} imports \texttt{EighteenOptimal}, which
+\texttt{EndpointSecond} imports \texttt{EndpointOptimal}, which imports
+\texttt{TripleCutoff}. This in turn imports \texttt{EighteenOptimal}, which
 imports \texttt{EighteenLower}. Run
 \begin{verbatim}
-lake env python research/replay.py SixOptimal TripleCutoff
+lake env python research/replay.py SixOptimal EndpointSecond
 \end{verbatim}
 To reproduce~\eqref{eq:late} in Python, append
 \texttt{print(sorted(failures))} to \texttt{upper\_all.py}.

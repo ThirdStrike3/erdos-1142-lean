@@ -884,3 +884,9 @@ The lower bounds 1876875 and 27405 now use only standard axioms. EndpointOptimal
 For the six-prime classification, reified the eight extra residue rows and checked them by kernel reduction. The two final equivalences now each use six native evaluations, down from seven in v1. Rebuilt and replayed the nine new or affected modules on the prior dependencies. See [replay record](research/ENDPOINT_REPLAY.txt).
 
 Then built and replayed EndpointRigidity, EndpointTwenty and EndpointSecond separately. With the largest exponent fixed at its minimum, the least second-largest exponents are 13833, 22737 and 1827. The 19-test maximum forces 22737. At the two 20-test optima all four of 39, 1287, 1827 and 4125 are necessary. The necessity statements use only standard axioms. Each sharp equivalence retains two native checks for sufficiency. No change to the historical Zenodo v1 preprint.
+
+## 2026-12-30 - one shared native check for all three triple constructions
+
+Reified the exponent-pair keys and root lists from TripleJoint. The existing native certificate check also checks that this projection matches the full tables. The branch proofs for 18, 19 and 20 tests now reduce in the kernel. Each combined result and the whole attainable_iff theorem depend on just one native evaluation. All endpoint necessity results retain only standard axioms. Rebuilt and replayed the eleven affected modules including the downstream six-prime results. See [the log](research/BRANCH_REPLAY.txt). Both six-prime minimizer equivalences retain six native checks.
+
+The revised review draft adds Theorem 16. The separate second.py check reads the nine examples from the manuscript and verifies the short candidate lists and unique choice among 72. No uniqueness claim for entire test sets. The v1 DOI continues to identify the original review draft.

@@ -89,8 +89,9 @@ def initial (ts : List Nat) (a : Slot) : Bool :=
   ([i,j,k].all fun t => decide (t ∈ ts ∧ t ≤ 9) && !test a t) &&
   pairCheck ts a i j && pairCheck ts a i k && pairCheck ts a j k
 
+set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-theorem verified : anchors.all (initial tests) = true := by native_decide
+theorem verified : anchors.all (initial tests) = true := by decide +kernel
 
 #print axioms verified
 end ModularCovers.TestBound
