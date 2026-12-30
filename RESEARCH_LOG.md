@@ -896,3 +896,9 @@ The revised review draft adds Theorem 16. The separate second.py check reads the
 The clean build and kernel replay of all 26 modules for EndpointSecond passed with Lean 4.30.0. The final reports for joint, optimal, cutoff_iff, attainable_iff and second18 through second20 contain only propext, Classical.choice and Quot.sound. See [the replay](research/TRIPLE_KERNEL.txt). The old CoverTables unused-variable warnings are retained.
 
 The new LinearRoots checker uses two integer polynomial identities per inner pair. One bounds the prime and the other forces a residue when its slope is nonzero modulo the prime. Of 599 prime cases, 498 use the linear identity and the other 101 require just 549 residue tests. The 81,144-byte input regenerated exactly. The proof checks the complete root lists needed for the branch argument. The archived v1 paper describes the earlier proof.
+
+## 2026-12-30 - six-prime joint roots checked in the kernel
+
+The 115 tables now use LinearRoots in 39 groups. Both classification theorems have five native dependencies, down from six on main and seven in the v1 paper. The four necessity checks remain. Only the branching search uses native evaluation for sufficiency. The [incremental replay](research/SIX_KERNEL.txt) passed for all five affected modules.
+
+The 2,657,212-byte certificate regenerated exactly. Of 15,925 prime cases, 13,626 use the linear equation. The other 2,299 cases require 18,104 residue tests in total. The largest exceptional prime is 373.

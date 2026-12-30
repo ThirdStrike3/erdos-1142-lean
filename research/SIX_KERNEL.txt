@@ -1,0 +1,45 @@
+Lean 4.30.0 on Windows, one thread. Incremental build and kernel replay.
+SixJoint and SieveRules were built from byte-identical staged copies.
+Other imports used existing compiled modules, including the clean triple build.
+Replay command: leanchecker -v SixJoint SieveRules SixFinite SieveSound SixOptimal
+For a fresh build from the repository use lake env python research/replay.py SixOptimal.
+The five remaining native results in each classification are trusted during replay.
+
+Building SixJoint
+'ModularCovers.Sieve.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SieveRules
+Building SixFinite
+'ModularCovers.Sieve.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ checked._native.native_decide.ax_1_1]
+Building SieveSound
+'ModularCovers.Sieve.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sieve.checked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ special_pairs._native.native_decide.ax_1_1,
+ verified._native.native_decide.ax_1_1,
+ ModularCovers.Six.checked._native.native_decide.ax_1_1✝]
+replaying SixOptimal
+replaying SieveSound
+replaying SixFinite
+replaying SieveRules
+replaying SixJoint
+PASS

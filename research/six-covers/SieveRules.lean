@@ -41,7 +41,7 @@ theorem possible_of_hit {s : Slot} {j : Nat} (h : Hit s j) : possible s j := by
 def mask (s : Slot) := Four.bits (codes.filter fun i => possible s (exponent i))
 
 def rule (t : Table) : Rule :=
-  (t.i,t.j,(t.roots.map fun s => (s.2, mask s)).eraseDups)
+  (t.1.1,t.1.2,(t.2.map fun s => (s.2, mask s)).eraseDups)
 
 def rules := tables.map rule
 
