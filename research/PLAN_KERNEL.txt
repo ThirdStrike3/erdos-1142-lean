@@ -1,0 +1,29 @@
+Lean 4.30.0 on Windows, incremental build with a single Lean thread.
+PlanSound and PlanMisses built before this log. Six modules replayed.
+The other compiled imports were reused. The lower search is still trusted.
+PlanSound produced one unnecessarySeqFocus style warning.
+Reproduce from scratch with lake env python research/replay.py SixOptimal.
+
+Building PlanFirst
+Building PlanSecond
+Building SixFinite
+'ModularCovers.Sieve.Plan.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Sieve.Plan.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classified._native.native_decide.ax_1_1]
+replaying SixOptimal
+replaying SixFinite
+replaying PlanSecond
+replaying PlanFirst
+replaying PlanMisses
+replaying PlanSound
+PASS

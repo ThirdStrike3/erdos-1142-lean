@@ -918,3 +918,7 @@ The kernel checks 87 pairs in 13 batches and the 72 index lists used by the proj
 The numerical witness rows, projections and all eight additional rows now use only standard Lean axioms. The kernel checked 771,980 gcd inequalities in place of the previous native high-degree elimination. The 55 sample points suffice because a common factor has degree at most 54. FastRows checks packed prefix witnesses, then uses bitsets for periodic coverage. All 1,801 rows passed.
 
 Both classification equivalences have two native dependencies, Six.classified and Sieve.checked. The separate preliminary bound of 18 uses an independent search outside those dependencies. See [the twelve-module incremental replay](research/ROWS_KERNEL.txt).
+
+## 2026-12-31 - six-prime sufficiency without native evaluation
+
+Replaced the native upper search with a kernel-checked proof using 2,163 reusable obstructions. The new generator reproduces the 143,949-byte misses.txt and 533,698-byte plans.txt. Both all_meet and the final obstruction now use only standard Lean axioms. Each classification has just one remaining native dependency from the lower hitting-set search. See [the incremental replay](research/PLAN_KERNEL.txt).

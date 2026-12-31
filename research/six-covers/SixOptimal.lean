@@ -1,6 +1,5 @@
 import SixNecessary
 import SixFinite
-import SieveSound
 import AnchorPattern
 
 namespace ModularCovers.Six
@@ -27,11 +26,11 @@ theorem all_meet {a : List Nat} (ha : a ∈ answers) {b : Nat} {ps : List Nat}
         (List.mem_range.mpr (Nat.mod_lt _ (pr q hq).pos)) eq with rfl|rfl
     · exact (mem a ha).1
     · exact (mem a ha).2
-  apply Sieve.impossible (b := b) (ps := ps.erase q) Sieve.checked ha
+  apply Sieve.Plan.impossible (b := b) (ps := ps.erase q) ha
     (by rw [List.length_erase_of_mem hq]; omega) (nd.erase q)
-    (fun _ h => pr _ (List.mem_of_mem_erase h)) (by simp)
+    (fun _ h => pr _ (List.mem_of_mem_erase h))
     (fun _ h => avoid _ (List.mem_of_mem_erase h))
-  intro i hi _
+  intro i hi
   have tests : ∀ t ∈ Sieve.codes, 2 ≤ Sieve.exponent t ∧ ¬ Pattern (Sieve.exponent t) := by
     unfold Pattern
     decide +kernel

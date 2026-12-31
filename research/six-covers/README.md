@@ -6,7 +6,7 @@
 
 This disproves the proposed formula τ(m) = binom(m,2), which predicts
 15 at m = 6. The result is computer-assisted. The checks below are
-standard-library Python, for the exact result. A [separate Lean proof](../LEAN_LOWER.md) proves both directions of the classification with two native checks, down from seven in the v1 review draft. The [full classification](classification.md) proves there are exactly 17 optimal sets. The [initial certificate](initial.md) proves 16 ≤ τ(6) ≤ 23
+standard-library Python, for the exact result. A [separate Lean proof](../LEAN_LOWER.md) proves both directions of the classification with one native check, down from seven in the v1 review draft. The [full classification](classification.md) proves there are exactly 17 optimal sets. The [initial certificate](initial.md) proves 16 ≤ τ(6) ≤ 23
 and gives a shorter independent route to the counterexample.
 
 We require a prime to divide b^j + 1 − b^k properly for some
