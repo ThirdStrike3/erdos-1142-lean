@@ -912,3 +912,9 @@ Ran upper_all.py --show-misses at the code revision fa1ac15. All 17 upper bounds
 ## 2026-12-30 - projections without native evaluation
 
 The kernel checks 87 pairs in 13 batches and the 72 index lists used by the projections. Both six-prime classifications now have four native dependencies. All ten rebuilt modules passed replay. See [the log](research/PROJECTION_KERNEL.txt). The new constant bound is deliberately loose and leaves the rows and classification unchanged.
+
+## 2026-12-31 - six-prime verification - two searches left
+
+The numerical witness rows, projections and all eight additional rows now use only standard Lean axioms. The kernel checked 771,980 gcd inequalities in place of the previous native high-degree elimination. The 55 sample points suffice because a common factor has degree at most 54. FastRows checks packed prefix witnesses, then uses bitsets for periodic coverage. All 1,801 rows passed.
+
+Both classification equivalences have two native dependencies, Six.classified and Sieve.checked. The separate preliminary bound of 18 uses an independent search outside those dependencies. See [the twelve-module incremental replay](research/ROWS_KERNEL.txt).

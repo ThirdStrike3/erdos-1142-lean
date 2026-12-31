@@ -50,12 +50,12 @@ private theorem nozero {p i : Nat} (hp : p.Prime) : ¬ Hit 0 p i := by
   rintro ⟨k,hk,lt,e⟩
   simp [zero_pow hk.ne',zero_pow (by omega : i ≠ 0),Nat.mod_eq_of_lt hp.one_lt] at e
 
-private theorem distinct {ss : List Periodic.Slot} {b : Nat}
-    (eq : ∀ p : Nat, p.Prime → p ≤ bigBound → b ≡ residue ss p [MOD p])
+private theorem distinct {M : Nat} (bd : indices.Pairwise (Bounded M)) {ss : List Periodic.Slot} {b : Nat}
+    (eq : ∀ p : Nat, p.Prime → p ≤ M → b ≡ residue ss p [MOD p])
     (dis : ∀ s ∈ ss, residue ss s.2 = s.1 ∧
       indices.Pairwise (fun i j => (Periodic.test s i && Periodic.test s j) = false)) :
     indices.Pairwise (Apart b) := by
-  have combine (js : List Nat) (bd : js.Pairwise (Bounded bigBound))
+  have combine (js : List Nat) (bd : js.Pairwise (Bounded M))
       (ds : ∀ s ∈ ss, js.Pairwise (fun i j => (Periodic.test s i && Periodic.test s j) = false)) :
       js.Pairwise (Apart b) := by
     induction js with
@@ -75,7 +75,7 @@ private theorem distinct {ss : List Periodic.Slot} {b : Nat}
       · have z : residue ss p = 0 := by simp [residue,mem]
         rw [z] at e
         exact nozero hp (transport e hi)
-  exact combine indices special_pairs fun s hs => (dis s hs).2
+  exact combine indices bd fun s hs => (dis s hs).2
 
 theorem special_hits {S : Set Nat} {N : Nat} (bound : ∀ p ∈ S, p ≤ N)
     (u : ∀ c qs, GenuineSix c qs → ∃ p ∈ qs, p ∈ S) :
@@ -83,9 +83,10 @@ theorem special_hits {S : Set Nat} {N : Nat} (bound : ∀ p ∈ S, p ≤ N)
   intro e he
   obtain ⟨ss,hss,rfl⟩ := List.mem_map.mp he
   obtain ⟨size,nd,pr,ok⟩ := specialVerified.2 ss hss
-  obtain ⟨b,eq⟩ := prescribe bigBound (residue ss)
+  obtain ⟨M,leM,bd⟩ := special_pairs
+  obtain ⟨b,eq⟩ := prescribe M (residue ss)
   refine forced (b := b) (js := indices) bound u (by simp [size]) nd ?_ ?_
-    (by decide) (by decide) special_pairs (distinct eq fun s hs => (pr s hs).2.2)
+    (by decide) (by decide) bd (distinct bd eq fun s hs => (pr s hs).2.2)
   · intro p hp
     obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hp
     exact (pr s hs).1
@@ -94,7 +95,7 @@ theorem special_hits {S : Set Nat} {N : Nat} (bound : ∀ p ∈ S, p ≤ N)
     rcases List.mem_cons.mp hs with rfl|hs
     · exact .inl ((exact_pattern (b := 4) (p := 13) (by decide) (by decide) (by decide)).mp h)
     · obtain ⟨hp,le,a,_⟩ := pr s hs
-      have z := eq _ hp le
+      have z := eq _ hp (le.trans leM)
       rw [a] at z
       exact .inr ⟨s.2,List.mem_map.mpr ⟨s,hs,rfl⟩,transport z.symm h⟩
 
