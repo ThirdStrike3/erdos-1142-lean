@@ -13,7 +13,7 @@
 \hypersetup{pdftitle={Uniform finite tests for modular covers of prime differences},pdfauthor={Adam Whiteley}}
 \title{Uniform finite tests for modular covers\\of prime differences}
 \author{Adam Whiteley}
-\date{30 December 2026 \quad Revised draft for review}
+\date{2 January 2027 \quad Revised draft for review}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,12 +27,11 @@ every certificate of bounded size. The bases admitting a certificate
 of bounded size have computable rational density, tending to one as
 the bound grows. For sets of at most three primes, the sharp
 cutoff for consecutive tests is 4125, while 18 suitably chosen
-exponents are necessary and sufficient. Lean verifies both sharp
-bounds using only standard axioms. The smallest sets meeting
+exponents are necessary and sufficient. The smallest sets meeting
 every genuine six-prime cover have size 22. Exactly 17 attain this
 minimum, and the same 17 solve the problem for all covers of size
-at most six. Lean verifies both six-prime classifications using
-native evaluation.
+at most six. Lean verifies the sharp triple bounds and both six-prime
+classifications using only standard axioms.
 \end{abstract}
 
 \section{Two minimization problems}
@@ -123,14 +122,14 @@ The distinction between the two minima matters here. A change of
 base can introduce a smaller cover. We address this issue separately
 for the lower bounds.
 
-\begin{theorem}[Verified in Lean using native evaluation]\label{th:six}
+\begin{theorem}[Verified in Lean using only standard axioms]\label{th:six}
 We have $\tau(6)=\sigma(6)=22$. The two problems have exactly the same
 17 minimizers, given in Table~\ref{tab:answers}.
 \end{theorem}
 
 Sections~\ref{sec:tree}--\ref{sec:density} give the general theory.
 The computational applications start in Section~\ref{sec:sharp}.
-The native checks in Theorem~\ref{th:six} rely on the Lean compiler and runtime.
+Section~8 explains how the kernel checks the finite certificates for Theorem~\ref{th:six}.
 The earlier results are documented in the preprint~\cite{small}
 and its archived proof files~\cite{four}. They supply the historical
 comparison only. Together they give
@@ -1035,6 +1034,9 @@ From the root of the companion repository~\cite{code}, use Python
 \begin{verbatim}
 python -B research/uniform-tests/generate_triple.py
 python -B research/six-covers/generate_upper.py
+python -B research/six-covers/generate_joint.py
+python -B research/six-covers/generate_plans.py
+python -B research/six-covers/generate_cuts.py
 python -B research/uniform-tests/tree.py
 python -B research/uniform-tests/cutoff.py
 python -B research/uniform-tests/spectrum.py
@@ -1060,24 +1062,51 @@ Any cofactor above one at that point is prime.
 The penultimate Python check constructs the finite answer list and compares
 it with \texttt{sets.txt}. The final check takes the list as input
 and proves its upper bounds. Neither calls a SAT solver.
-\paragraph{Six-prime verification.} In Lean, \texttt{SixOptimal.lean} proves both classifications.
-Four native evaluations establish necessity by checking the
-original rows, projections, high-degree polynomial reductions
-and final search. The kernel checks the eight additional residue rows. The reductions cancel
-constant coefficients and divide out the variable at nonzero roots.
-The kernel checks the sizes and distinctness of the 17 sets
-and primality of their elements. One further native evaluation
-checks the branching search for sufficiency. The kernel checks
-the common-root tables for 115 index pairs. With $n$ primes left, some prime must
-serve two of any $n+1$ remaining indices. Where Python continues the recurrence at surviving leaves,
-Lean adds the eight indices in~\eqref{eq:late} to $E$ from the outset.
-The cutoff 599 limits the cost of computing powers and periods.
-For $p\le599$ the order of a nonzero residue is at most 598, so
-a full period fits within 600 steps. Lean tests the two extra indices
-below 600 directly and uses a periodic test for the rest.
-For $p>599$ it credits all eight indices without testing them.
-This shortcut can retain extra branches but cannot exclude a cover.
-Each classification thus uses five native evaluations.
+\paragraph{Six-prime necessity.}
+For each of the 1801 rows, Lean checks a prime and an earlier
+exponent at each test through the largest period, then excludes
+simultaneous misses by the periodic argument. For the projections,
+4914 integer polynomial identities give nonzero constants of
+absolute value at most 65536. Any prime common to the corresponding
+pair of trinomials divides that constant.
+
+For the eight additional rows, \texttt{SampleBounds.lean} uses a
+different coprimality test from Python. For each of the 14036 pairs
+$f,g$, the smaller degree is at most 54. The kernel verifies
+\[
+  \gcd(f(b),g(b))<b-1\qquad (2^{24}\le b\le 2^{24}+54).
+\]
+A monic common factor $h\in\Z[X]$ has $h(0)=\pm1$. Hence
+$|h(b)-h(0)|<b$ and $b\mid h(b)-h(0)$, so $h(b)=h(0)$ at all 55
+points. Thus $h$ is constant. By Gauss's lemma the resultants are
+nonzero. Their maximum absolute value supplies a finite bound for
+the CRT argument without having to evaluate that maximum.
+
+The hitting-set certificate records binary decisions on membership
+of a prime. At a terminal node it gives either a listed set already
+chosen, an edge with no allowed prime, or more pairwise disjoint
+residual edges than the remaining budget. The checker verifies the
+edge references against the 1809 rows and checks both children of
+each split. The 17 listed sets are distinct and each consists of
+22 distinct primes.
+
+\paragraph{Six-prime sufficiency.}
+With $n$ primes left, some prime must serve two of any $n+1$
+remaining indices. Lean checks common roots for 115 pairs and
+reuses an exclusion whenever the new branch requires at least
+the same indices, forbids at least the same primes and retains
+only a subset of the candidate sets. The numbers of exclusions
+for $n=1,\ldots,5$ are $926,1065,161,10,1$.
+
+Where Python continues the recurrence at surviving leaves, Lean
+includes the eight indices in~\eqref{eq:late} from the outset.
+The generator allows primes above 599 to serve every index above
+90. For smaller primes the order is at most 598, so a period fits
+within 600 steps. Lean checks the two extra indices below 600
+directly and uses periodicity for the rest. It checks only the
+misses needed for each exclusion. Crediting a prime with extra
+indices can only make the exclusion harder.
+
 \paragraph{Triple tests.} For the test problem \texttt{EighteenLower.lean} proves the
 unrestricted lower bound of 18 exponents by kernel reduction.
 The lower bounds on the two largest exponents also use only
@@ -1129,7 +1158,7 @@ exponents.
 \end{array}
 \]
 The largest exceptional primes are 59 and 373, respectively.
-\paragraph{Replay.} Kernel replay checks the proofs conditional on the native results.
+\paragraph{Replay.} Use Lean 4.30.0 and the pinned Mathlib revision.
 The script follows imports recursively. In particular,
 \texttt{EndpointSecond} imports \texttt{EndpointOptimal}, which imports
 both \texttt{EndpointLower} and \texttt{TripleCutoff}.
@@ -1138,12 +1167,13 @@ imports \texttt{EighteenLower}. Run
 \begin{verbatim}
 lake env python research/replay.py SixOptimal EndpointSecond
 \end{verbatim}
-The \texttt{\#print axioms} reports list each theorem’s dependencies. Here \texttt{attainable\_iff} has just
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The reports for \texttt{minimum\_universal\_iff} and
-\texttt{minimum\_strong\_iff} also list the five native results above.
-The two certificate generators supply data only. Lean checks the
-identities and completeness of the root lists independently.
+The \texttt{\#print axioms} reports for the two classifications
+and the sharp triple tests list only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The generators supply data. The kernel verifies the mathematical
+conditions on those data, including completeness of the common-root
+tables. The separate preliminary bound of 18 for six primes uses
+native evaluation and is not a dependency of Theorem~\ref{th:six}.
 
 The \texttt{--show-misses} option in the last Python command
 prints all eight indices in~\eqref{eq:late}.
@@ -1165,7 +1195,6 @@ Lean formalizations and the drafting of the manuscript. This is
 a working draft pending independent review by the author.
 
 
-\clearpage
 \begin{thebibliography}{9}
 \bibitem{ck} C.~K.~Caldwell and T.~Komatsu,
 \href{https://math.colgate.edu/~integers/k36/k36.pdf}{Powers of
@@ -1190,7 +1219,7 @@ code archive v3}, 2026. See the research note on finite universal sets.
 \emph{Small modular covers for prime differences from powers}},
 version 8, 2026. See the directories \texttt{research/four-covers}
 and \texttt{research/five-covers}.
-\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/fa1ac1569be20711de83b949b887552399f2691a}{Uniform tests and six-prime classification},
-companion files at revision \texttt{fa1ac15}, 2026.
+\bibitem{code} A.~Whiteley, \href{https://github.com/ThirdStrike3/erdos-1142-lean/tree/f6d26fdd18334f662d9437b910e2ba555da9454f}{Uniform tests and six-prime classification},
+companion files at revision \texttt{f6d26fd}, 2027.
 \end{thebibliography}
 \end{document}

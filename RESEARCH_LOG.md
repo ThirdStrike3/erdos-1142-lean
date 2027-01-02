@@ -928,3 +928,5 @@ Replaced the native upper search with a kernel-checked proof using 2,163 reusabl
 The last native dependency, Six.classified, is gone. The kernel checked all 5,022 certificate entries covering 1,070,421 splits and 17 answer leaves. Both minimum_universal_iff and minimum_strong_iff now report only propext, Classical.choice and Quot.sound. The 28,625,116-byte certificate regenerated exactly. Moving the definition of Universal into its own file also keeps the earlier standalone exclusion of 17 out of the classification build.
 
 The [incremental replay](research/CUT_KERNEL.txt) covers thirteen modules, then three after the import cleanup. The full triple and six-prime build traverses 60 modules. The earlier published review draft describes the previous verification method.
+
+The revised 17-page working draft pins the proof files at f6d26fd. The abstract, Theorem 3 and Section 8 describe the standard-axiom results and explain both search certificates. The nine-row second.py manuscript check passed. The standalone historical SixDirect search was separately rebuilt and replayed with the default command. It is not imported by SixOptimal. The v1 preprint is unchanged.
