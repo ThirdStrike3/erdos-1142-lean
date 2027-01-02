@@ -922,3 +922,9 @@ Both classification equivalences have two native dependencies, Six.classified an
 ## 2026-12-31 - six-prime sufficiency without native evaluation
 
 Replaced the native upper search with a kernel-checked proof using 2,163 reusable obstructions. The new generator reproduces the 143,949-byte misses.txt and 533,698-byte plans.txt. Both all_meet and the final obstruction now use only standard Lean axioms. Each classification has just one remaining native dependency from the lower hitting-set search. See [the incremental replay](research/PLAN_KERNEL.txt).
+
+## 2027-01-02 - both six-prime classifications without native evaluation
+
+The last native dependency, Six.classified, is gone. The kernel checked all 5,022 certificate entries covering 1,070,421 splits and 17 answer leaves. Both minimum_universal_iff and minimum_strong_iff now report only propext, Classical.choice and Quot.sound. The 28,625,116-byte certificate regenerated exactly. Moving the definition of Universal into its own file also keeps the earlier standalone exclusion of 17 out of the classification build.
+
+The [incremental replay](research/CUT_KERNEL.txt) covers thirteen modules, then three after the import cleanup. The full triple and six-prime build traverses 60 modules. The earlier published review draft describes the previous verification method.

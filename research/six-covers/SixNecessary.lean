@@ -1,4 +1,4 @@
-import SixDirect
+import SixUniversal
 import SixSearch
 
 namespace ModularCovers.Six
@@ -48,12 +48,10 @@ theorem necessary {S : Set Nat} (u : Universal S) (small : S.encard ≤ 22) : Li
     rw [Set.Finite.coe_toFinset] at a
     rw [a] at small
     exact_mod_cast small
-  obtain ⟨a,ha,sub⟩ := Transversal.sound classified h bd
+  obtain ⟨a,ha,sub⟩ := classified h bd
   have inc : (↑a.toFinset : Set Nat) ⊆ S := by
     intro p hp
-    rcases sub p (List.mem_toFinset.mp hp) with m|m
-    · exact fin.mem_toFinset.mp m
-    · simp at m
+    exact fin.mem_toFinset.mp (sub p (List.mem_toFinset.mp hp))
   exact ⟨a,ha,a.toFinset.finite_toSet.eq_of_subset_of_encard_le inc
     (small.trans (listed_size ⟨a,ha,rfl⟩).ge)⟩
 

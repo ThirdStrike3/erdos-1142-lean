@@ -1,12 +1,8 @@
-import SixRows
+import SixUniversal
 import TransversalSearch
 
 namespace ModularCovers.Six
 open Transversal
-
-def Universal (S : Set Nat) : Prop :=
-  (∀ p ∈ S, Nat.Prime p) ∧
-    ∀ b ps, GenuineSix b ps → ∃ p ∈ ps, p ∈ S
 
 theorem obstruct : verify [] 60 17 edges [] := by native_decide
 

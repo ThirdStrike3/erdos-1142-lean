@@ -2,7 +2,7 @@
 
 [Zenodo v1](https://doi.org/10.5281/zenodo.25770728) · [Review PDF and source archive](https://github.com/ThirdStrike3/erdos-1142-lean/releases/tag/uniform-tests-v1) · [Revised manuscript source](uniform-tests.tex) · [Lean proof guide](../LEAN_LOWER.md)
 
-The working revision combines the largest and second-largest exponent bounds in Theorem 15 and reduces the reliance on native evaluation. The linked v1 archive is unchanged. Independent author review is pending. This is a separate follow-up to [version 8](https://zenodo.org/records/25700474). Compile with Tectonic or run pdfLaTeX twice. The general theorems are paper proofs. The [six-prime result](../six-covers/classification.md) and the sharp triple upper bound are computer-assisted.
+The working revision combines the largest and second-largest exponent bounds in Theorem 15 and eliminates native evaluation from both six-prime classifications. The linked v1 archive is unchanged. Independent author review is pending. This is a separate follow-up to [version 8](https://zenodo.org/records/25700474). Compile with Tectonic or run pdfLaTeX twice. The general theorems are paper proofs. The [six-prime result](../six-covers/classification.md) and the sharp triple upper bound are computer-assisted.
 
 ## Exact first failures
 

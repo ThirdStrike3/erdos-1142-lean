@@ -1,0 +1,61 @@
+Lean 4.30.0 on Windows, one thread. Incremental build and kernel replay.
+CutSound, SixFamily, CutPages and CutCommand built before the first log.
+All thirteen named modules replayed. Other compiled imports reused.
+After moving Universal out of SixDirect, rebuilt and replayed the final
+three modules in the second log. The classification no longer imports
+the preliminary native search. Both minimizer equivalences use only
+propext, Classical.choice and Quot.sound.
+
+For a clean build run lake env python research/replay.py SixOptimal.
+Reproduce the packed certificate with python -B research/six-covers/generate_cuts.py.
+SHA-256 of cuts.txt with LF endings
+f74fa51586194e8602e43b241b976a18209c3b4e215ce59bb3719fa83646d5f1
+
+Building CutBase0
+Building CutBase1
+Building CutBase2
+Building CutBase3
+Building CutNext
+Building CutLast
+Building SixSearch
+'ModularCovers.Six.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixNecessary
+'ModularCovers.Six.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.twenty_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SixOptimal
+replaying SixNecessary
+replaying SixSearch
+replaying CutLast
+replaying CutNext
+replaying CutBase3
+replaying CutBase2
+replaying CutBase1
+replaying CutBase0
+replaying CutCommand
+replaying CutPages
+replaying SixFamily
+replaying CutSound
+PASS
+
+After the import change
+
+Building SixUniversal
+Building SixNecessary
+'ModularCovers.Six.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.twenty_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building SixOptimal
+'ModularCovers.Six.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.all_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.minimum_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCovers.Six.minimum_strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SixOptimal
+replaying SixNecessary
+replaying SixUniversal
+PASS

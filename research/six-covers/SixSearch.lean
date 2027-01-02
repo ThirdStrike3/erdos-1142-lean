@@ -1,22 +1,17 @@
-import SixProjected
-import SixExtra
-import TransversalSearch
-
+import CutLast
 namespace ModularCovers.Six
-open Transversal
+set_option maxHeartbeats 0
+set_option maxRecDepth 24000
+set_option Elab.async false
 
-def fullFamily := projected ++ specialEdges
 
-private def parsed : List (List Nat) :=
-  (((include_str "sets.txt").splitOn "\n").map fun s =>
-    (s.trimAscii.toString.splitOn " ").filterMap String.toNat?).filter (!·.isEmpty)
-
-open Lean Elab Tactic in
-def answers : List (List Nat) := by
-  run_tac closeMainGoal `answers (toExpr parsed)
-
-set_option maxHeartbeats 80000000 in
-theorem classified : verify answers 60 22 fullFamily [] := by native_decide
+theorem classified {S : Finset Nat} (h : Transversal.Hits S fullFamily) (size : S.card ≤ 22) :
+    ∃ a ∈ answers, ∀ p ∈ a, p ∈ S := by
+  have root : Cut.Proved answers book (22,0,0) :=
+    level11Part0.proof _ (by decide +kernel)
+  exact root (S := S) (R := S) (Cut.index_ok book_ok h)
+    (by simp) (by simp) size (fun _ hp _ => hp)
 
 #print axioms classified
+
 end ModularCovers.Six
